@@ -1,0 +1,173 @@
+{% import "macros.html" as macros %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/fb-color.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  {% block canonical %}
+  <link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}">
+  {% endblock %}
+
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="title" content="{% block meta_title %}{{ config.title }}{% endblock %}">
+  <meta name="description" content="{% block meta_desc %}{{ config.description }}{% endblock %}">
+  {% block meta_keywords %}{% endblock %}
+  <meta name="author" content="{{ config.extra.author }}">
+  <meta name="robots" content="{% block robots %}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{% endblock %}">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="/rss.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}{{ config.description }}{% endblock %}">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) | safe }}">
+  <meta property="og:image" content="{% block og_image %}{{ config.base_url }}/{{ config.extra.og_image }}{% endblock %}">
+  <meta property="og:image:alt" content="{% block og_image_alt %}{{ config.title }}{% endblock %}">
+  {% block article_meta %}{% endblock %}
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}{{ config.title }}{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_desc %}{{ config.description }}{% endblock %}">
+  <meta name="twitter:image" content="{% block tw_image %}{{ config.base_url }}/{{ config.extra.og_image }}{% endblock %}">
+  <meta name="twitter:image:alt" content="{% block tw_image_alt %}{{ config.title }}{% endblock %}">
+  {% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ config.title }}",
+    "description": "{{ config.description }}",
+    "url": "{{ config.base_url | safe }}",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "{{ config.base_url | safe }}/search/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  {% endblock %}
+
+  <!-- Google Font: loaded non-blocking (print-media swap trick) so first paint isn't held up by the font request -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"></noscript>
+
+  <meta name="theme-color" content="">
+
+  <link id="giallo-theme" rel="stylesheet" href="/giallo-light.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/toggle-theme.js"></script>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a id="skip-to-content" href="#main-content">Skip to content</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- Status bar: mission-control strip -->
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="live"><i aria-hidden="true"></i>Online</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="utc">UTC <time id="utc">--:--:--</time></span>
+      <span class="statusbar-spacer"></span>
+      <a href="/rss.xml" class="statusbar-link">RSS feed</a>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="top-nav-wrap">
+        <a href="/" class="logo"><img src="/bayesian-logo.png" alt="" class="logo-mark" width="40" height="40"><span class="logo-word">{{ config.title }}</span></a>
+        <nav id="nav-menu" aria-label="Main">
+          <button class="hamburger-menu" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
+              <line x1="7" y1="12" x2="21" y2="12" class="line"></line>
+              <line x1="3" y1="6" x2="21" y2="6" class="line"></line>
+              <line x1="12" y1="18" x2="21" y2="18" class="line"></line>
+              <line x1="18" y1="6" x2="6" y2="18" class="close"></line>
+              <line x1="6" y1="6" x2="18" y2="18" class="close"></line>
+            </svg>
+          </button>
+          <ul id="menu-items" class="display-none">
+            <li><a href="/posts" {% if current_path is defined and current_path is starting_with("/posts") %}class="active"{% endif %}><span class="nav-i">01</span>Posts</a></li>
+            <li><a href="/tags" {% if current_path is defined and current_path is starting_with("/tags") %}class="active"{% endif %}><span class="nav-i">02</span>Tags</a></li>
+            <li><a href="/about" {% if current_path is defined and current_path is starting_with("/about") %}class="active"{% endif %}><span class="nav-i">03</span>About</a></li>
+            <li class="nav-tools">
+              <a href="/search" class="link-button{% if current_path is defined and current_path is starting_with("/search") %} active{% endif %}" aria-label="search" title="Search ( / )">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.023 16.977a35.13 35.13 0 0 1-1.367-1.384c-.372-.378-.596-.653-.596-.653l-2.8-1.337A6.962 6.962 0 0 0 16 9c0-3.859-3.14-7-7-7S2 5.141 2 9s3.14 7 7 7c1.763 0 3.37-.66 4.603-1.739l1.337 2.8s.275.224.653.596c.387.363.896.854 1.384 1.367l1.358 1.392.604.646 2.121-2.121-.646-.604c-.379-.372-.885-.866-1.391-1.36zM9 14c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5z"></path></svg>
+              </a>
+              <button id="theme-btn" title="Toggles light &amp; dark" aria-label="auto" aria-live="polite">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="moon-svg"><path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224zm-2.772 4.301a7.947 7.947 0 0 1-5.656 2.343 7.953 7.953 0 0 1-5.658-2.344c-3.118-3.119-3.118-8.195 0-11.314a7.923 7.923 0 0 1 2.06-1.483 10.027 10.027 0 0 0 2.89 7.848 9.972 9.972 0 0 0 7.848 2.891 8.036 8.036 0 0 1-1.484 2.059z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="sun-svg"><path d="M6.993 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007S14.761 6.993 12 6.993 6.993 9.239 6.993 12zM12 8.993c1.658 0 3.007 1.349 3.007 3.007S13.658 15.007 12 15.007 8.993 13.658 8.993 12 10.342 8.993 12 8.993zM10.998 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2h-3zm17 0h3v2h-3zM4.219 18.363l2.12-2.122 1.415 1.414-2.12 2.122zM16.24 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.342 7.759 4.22 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+{% block body %}{% endblock %}
+
+  <!-- Colophon -->
+  <footer class="colophon">
+    <div class="colophon-wordmark" aria-hidden="true"><span>Frequently</span> <em>Bayesian</em></div>
+    <div class="wrap colophon-grid">
+      <div>
+        <h2 class="colophon-h">Index</h2>
+        <ul>
+          <li><a href="/posts">Posts</a></li>
+          <li><a href="/tags">Tags</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/search">Search</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="colophon-h">Elsewhere</h2>
+        <ul>
+          {% if config.extra.social is defined %}{% for link in config.extra.social %}
+          <li><a href="{{ link.href }}" rel="me noopener">{{ link.name }}<span aria-hidden="true"> &#8599;</span></a></li>
+          {% endfor %}{% endif %}
+        </ul>
+      </div>
+      <div class="colophon-note">
+        <h2 class="colophon-h">Colophon</h2>
+        <p>Set in Cormorant Garamond and IBM Plex Mono. Built with Zola, light and dark on request.</p>
+      </div>
+    </div>
+    <div class="wrap colophon-base">
+      <span>Copyright &copy; {{ now() | date(format="%Y") }} &middot; All rights reserved.</span>
+      <a href="#top" class="to-top" onclick="window.scrollTo({top:0});return false;">Back to top <span aria-hidden="true">&#8593;</span></a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      const menuBtn = document.querySelector(".hamburger-menu");
+      const menuIcon = document.querySelector(".menu-icon");
+      const menuItems = document.querySelector("#menu-items");
+      menuBtn?.addEventListener("click", () => {
+        const menuExpanded = menuBtn.getAttribute("aria-expanded") === "true";
+        menuIcon?.classList.toggle("is-active");
+        menuBtn.setAttribute("aria-expanded", menuExpanded ? "false" : "true");
+        menuBtn.setAttribute("aria-label", menuExpanded ? "Open Menu" : "Close Menu");
+        menuItems?.classList.toggle("display-none");
+      });
+    }
+    toggleNav();
+  </script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

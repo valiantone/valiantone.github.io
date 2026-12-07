@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block meta_title %}{{ page.title }}{% endblock %}
+{% block meta_desc %}{{ page.description }}{% endblock %}
+{% block meta_keywords %}{% if page.taxonomies.tags is defined %}<meta name="keywords" content="{% for tag in page.taxonomies.tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}">{% endif %}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_desc %}{{ page.description }}{% endblock %}
+{% block og_image %}{% if page.extra.og_image is defined %}{{ config.base_url | safe }}/{{ page.extra.og_image }}{% else %}{{ config.base_url | safe }}/{{ config.extra.og_image }}{% endif %}{% endblock %}
+{% block og_image_alt %}{% if page.extra.og_image_alt is defined %}{{ page.extra.og_image_alt }}{% else %}{{ page.title }}{% endif %}{% endblock %}
+{% block article_meta %}
+<meta property="article:published_time" content="{{ page.date }}">
+<meta property="article:modified_time" content="{% if page.updated and page.updated != "" %}{{ page.updated }}{% else %}{{ page.date }}{% endif %}">
+<meta property="article:author" content="{% if page.extra.author is defined %}{{ page.extra.author }}{% else %}{{ config.extra.author }}{% endif %}">
+{% if page.taxonomies.tags is defined %}
+{% for tag in page.taxonomies.tags %}
+<meta property="article:tag" content="{{ tag }}">
+{% endfor %}
+{% endif %}
+{% endblock %}
+{% block tw_title %}{{ page.title }}{% endblock %}
+{% block tw_desc %}{{ page.description }}{% endblock %}
+{% block tw_image %}{% if page.extra.og_image is defined %}{{ config.base_url | safe }}/{{ page.extra.og_image }}{% else %}{{ config.base_url | safe }}/{{ config.extra.og_image }}{% endif %}{% endblock %}
+{% block tw_image_alt %}{% if page.extra.og_image_alt is defined %}{{ page.extra.og_image_alt }}{% else %}{{ page.title }}{% endif %}{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ page.title }}",
+  "description": "{{ page.description }}",
+  "datePublished": "{{ page.date }}",
+  "dateModified": "{% if page.updated and page.updated != "" %}{{ page.updated }}{% else %}{{ page.date }}{% endif %}",
+  "author": {
+    "@type": "Person",
+    "name": "{% if page.extra.author is defined %}{{ page.extra.author }}{% else %}{{ config.extra.author }}{% endif %}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ config.title }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ config.base_url | safe }}/assets/logo.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.permalink | safe }}"
+  },
+  "url": "{{ page.permalink | safe }}",
+  "image": "{% if page.extra.og_image is defined %}{{ config.base_url | safe }}/{{ page.extra.og_image }}{% else %}{{ config.base_url | safe }}/{{ config.extra.og_image }}{% endif %}",
+  "keywords": "{% if page.taxonomies.tags is defined %}{% for tag in page.taxonomies.tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}"
+}
+</script>
+{% endblock %}
+
+{% block body_class %}is-post{% endblock %}
+
+{% block body %}
+{% set blog = get_section(path="posts/_index.md") %}
+{% set total = blog.pages | length %}
+{% set_global post_no = 0 %}
+{% for p in blog.pages %}{% if p.permalink == page.permalink %}{% set_global post_no = total - loop.index0 %}{% endif %}{% endfor %}
+<main id="main-content" class="post">
+  <header class="post-head wrap">
+    <nav class="crumbs" aria-label="breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/posts">Archive</a><span aria-hidden="true">/</span><span aria-current="page">{% if post_no < 10 %}00{% elif post_no < 100 %}0{% endif %}{{ post_no }}</span>
+    </nav>
+    <p class="kicker">Dispatch {% if post_no < 10 %}00{% elif post_no < 100 %}0{% endif %}{{ post_no }} <span class="slash">//</span> {{ page.date | date(format="%B %Y") }}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
+    <dl class="byline">
+      <div><dt>Filed by</dt><dd>{% if page.extra.author is defined %}{{ page.extra.author }}{% else %}{{ config.extra.author }}{% endif %}</dd></div>
+      <div><dt>Date</dt><dd><time datetime="{{ page.date }}">{{ page.date | date(format="%b %d, %Y") }}</time></dd></div>
+      <div><dt>Reading</dt><dd>{{ page.reading_time }} min</dd></div>
+      <div><dt>Words</dt><dd>{{ page.word_count }}</dd></div>
+    </dl>
+  </header>
+
+  <div class="post-layout wrap{% if page.toc | length > 1 %} has-toc{% endif %}">
+    {% if page.toc | length > 1 %}
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <ol>
+        {% for h in page.toc %}<li><a href="#{{ h.id }}">{{ h.title | safe }}</a></li>{% endfor %}
+      </ol>
+    </aside>
+    {% endif %}
+
+    <div class="post-main">
+      <article id="article" role="article" class="prose">
+        {{ page.content | safe }}
+      </article>
+
+      <div class="eot" aria-hidden="true"><span>End of dispatch</span></div>
+
+      <footer class="post-foot">
+        {% if page.taxonomies.tags is defined %}
+        <ul class="tags-container">
+          {% for tag in page.taxonomies.tags %}
+            {{ macros::tag_item(name=tag) }}
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <button class="btn copy-link" type="button" data-copy="{{ page.permalink | safe }}">Copy link</button>
+      </footer>
+
+      <nav class="pager" aria-label="More dispatches">
+        {% if page.lower %}
+        <a class="pager-link pager-newer" href="{{ page.lower.permalink }}" rel="next">
+          <span class="pager-dir"><span aria-hidden="true">&larr;</span> Newer</span>
+          <span class="pager-title">{{ page.lower.title }}</span>
+        </a>
+        {% else %}<span></span>{% endif %}
+        {% if page.higher %}
+        <a class="pager-link pager-older" href="{{ page.higher.permalink }}" rel="prev">
+          <span class="pager-dir">Older <span aria-hidden="true">&rarr;</span></span>
+          <span class="pager-title">{{ page.higher.title }}</span>
+        </a>
+        {% else %}<span></span>{% endif %}
+      </nav>
+    </div>
+  </div>
+</main>
+{% endblock %}

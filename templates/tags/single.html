@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}Tag: {{ term.name }} | {{ config.title }}{% endblock %}
+
+{% block body %}
+<main id="main-content">
+  <header class="page-head wrap">
+    <p class="kicker"><a href="/tags">Topics</a> <span class="slash">//</span> {{ term.pages | length }} {% if term.pages | length == 1 %}dispatch{% else %}dispatches{% endif %}</p>
+    <h1 class="page-title"><span class="hash" aria-hidden="true">#</span><em>{{ term.name | lower }}</em></h1>
+    <p class="page-deck">All the articles with the tag &ldquo;{{ term.name }}&rdquo;.</p>
+  </header>
+  <div class="wrap">
+    <ol class="ledger">
+      {% for page in term.pages %}
+        {{ macros::entry(page=page, heading="h2") }}
+      {% endfor %}
+    </ol>
+  </div>
+</main>
+{% endblock %}

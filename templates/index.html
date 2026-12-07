@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block body_class %}is-home{% endblock %}
+
+{% block body %}
+{% set blog = get_section(path="posts/_index.md") %}
+{% set all_posts = blog.pages %}
+{% set total = all_posts | length %}
+{% set newest = all_posts | first %}
+{% set oldest = all_posts | last %}
+{% set tags = get_taxonomy(kind="tags") %}
+{% set post_limit = config.extra.post_per_index | default(value=4) %}
+<main id="main-content" class="home">
+
+  <section class="hero wrap">
+    <p class="hero-hello"><span class="live-dot" aria-hidden="true"></span>Mingalaba <span class="slash">//</span> a personal publication</p>
+    <h1 class="hero-title"><span class="hero-line">Frequently</span> <em>Bayesian</em><span class="cursor" aria-hidden="true"></span></h1>
+    <div class="hero-lower">
+      <p class="hero-deck">This blog features a variety of digital fundamentals ranging from career to code, data to design.</p>
+      <p class="hero-note">Frequently Bayesian is a cheeky, made up term that invokes an outdated, ideological debate in the field of probability and data science. With little meaning it serves as great name for a personal publication.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="/posts">Read the archive <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/rss.xml">Subscribe via RSS</a>
+      </div>
+    </div>
+
+    <dl class="telemetry">
+      <div><dt>Dispatches</dt><dd>{{ total }}</dd></div>
+      <div><dt>On the record</dt><dd>{{ oldest.year }}<span class="arrow" aria-hidden="true">&rarr;</span>{{ newest.year }}</dd></div>
+      <div><dt>Topics</dt><dd>{{ tags.items | length }}</dd></div>
+      <div><dt>Last transmission</dt><dd class="small">{{ newest.date | date(format="%b %d, %Y") }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="lead wrap" aria-labelledby="lead-label">
+    <p class="label" id="lead-label">Latest dispatch</p>
+    <a class="lead-card" href="{{ newest.permalink }}" data-reveal>
+      <span class="lead-no" aria-hidden="true">{% if total < 100 %}0{% endif %}{{ total }}</span>
+      <span class="lead-body">
+        <span class="lead-meta">
+          <time datetime="{{ newest.date }}">{{ newest.date | date(format="%B %d, %Y") }}</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ newest.reading_time }} min read</span>
+        </span>
+        <h2 class="lead-title">{{ newest.title }}</h2>
+        {% if newest.description %}<span class="lead-desc">{{ newest.description }}</span>{% endif %}
+        <span class="lead-foot">
+          {% if newest.taxonomies.tags is defined %}<span class="lead-tags">{% for tag in newest.taxonomies.tags %}<span>#{{ tag | lower }}</span>{% endfor %}</span>{% endif %}
+          <span class="lead-cta">Read the dispatch <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </span>
+    </a>
+  </section>
+
+  {% set_global featured_count = 0 %}
+  {% for page in all_posts %}{% if page.extra.featured is defined and page.extra.featured == true %}{% set_global featured_count = featured_count + 1 %}{% endif %}{% endfor %}
+  {% if featured_count > 0 %}
+  <section class="wrap block" aria-labelledby="featured-label">
+    <p class="label" id="featured-label">Featured</p>
+    <ol class="ledger">
+      {% for page in all_posts %}{% if page.extra.featured is defined and page.extra.featured == true %}
+        {{ macros::entry(page=page, n=total - loop.index0) }}
+      {% endif %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section class="wrap block" aria-labelledby="recent-label">
+    <div class="block-head">
+      <p class="label" id="recent-label">From the archive</p>
+      <a class="more" href="/posts">All {{ total }} dispatches <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ol class="ledger">
+      {% set_global shown = 0 %}
+      {% for page in all_posts %}
+        {% if loop.index0 > 0 and shown < post_limit %}
+          {{ macros::entry(page=page, n=total - loop.index0) }}
+          {% set_global shown = shown + 1 %}
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="topics-label">
+    <div class="block-head">
+      <p class="label" id="topics-label">Browse by topic</p>
+      <a class="more" href="/tags">All topics <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ul class="topics">
+      {% for tag in tags.items %}
+        <li class="tag tag-lg"><a href="{{ tag.permalink }}"><span class="tag-hash" aria-hidden="true">#</span>{{ tag.name | lower }}<sup>{{ tag.pages | length }}</sup></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}

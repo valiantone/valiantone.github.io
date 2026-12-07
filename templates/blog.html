@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}Posts | {{ config.title }}{% endblock %}
+
+{% block body %}
+{% set blog = get_section(path="posts/_index.md") %}
+{% set total = blog.pages | length %}
+{% set newest = blog.pages | first %}
+{% set oldest = blog.pages | last %}
+<main id="main-content">
+  <header class="page-head wrap">
+    <p class="kicker">Archive <span class="slash">//</span> {{ oldest.year }} &ndash; {{ newest.year }}</p>
+    <h1 class="page-title">The <em>archive</em></h1>
+    <p class="page-deck">Every dispatch I&rsquo;ve filed, newest first. {{ total }} entries and counting.</p>
+  </header>
+
+  <div class="wrap">
+    <ol class="ledger ledger-years">
+      {% set_global prev_year = 0 %}
+      {% for page in paginator.pages %}
+        {% if page.year != prev_year %}
+          <li class="year-mark" aria-hidden="true"><span>{{ page.year }}</span></li>
+          {% set_global prev_year = page.year %}
+        {% endif %}
+        {{ macros::entry(page=page, n=total - ((paginator.current_index - 1) * paginator.paginate_by + loop.index0), heading="h2") }}
+      {% endfor %}
+    </ol>
+
+    {% if paginator.number_pagers > 1 %}
+    <nav class="pagination-wrapper" aria-label="Pagination">
+      {% if paginator.current_index > 1 %}
+        <a class="btn" href="{{ paginator.previous }}" aria-label="Previous"><span aria-hidden="true">&larr;</span> Newer</a>
+      {% else %}<span></span>{% endif %}
+      <span class="page-count">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+      {% if paginator.current_index < paginator.number_pagers %}
+        <a class="btn" href="{{ paginator.next }}" aria-label="Next">Older <span aria-hidden="true">&rarr;</span></a>
+      {% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

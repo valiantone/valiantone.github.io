@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}Tags | {{ config.title }}{% endblock %}
+
+{% block body %}
+<main id="main-content">
+  <header class="page-head wrap">
+    <p class="kicker">Index <span class="slash">//</span> {{ terms | length }} topics</p>
+    <h1 class="page-title">Browse by <em>topic</em></h1>
+    <p class="page-deck">All the tags used in posts.</p>
+  </header>
+  <div class="wrap">
+    <ul class="topic-index">
+      {% for tag in terms %}
+      <li data-reveal>
+        <a href="{{ tag.permalink }}">
+          <span class="topic-name"><span class="tag-hash" aria-hidden="true">#</span>{{ tag.name | lower }}</span>
+          <span class="topic-count">{{ tag.pages | length }} {% if tag.pages | length == 1 %}dispatch{% else %}dispatches{% endif %}</span>
+          <span class="entry-go" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</main>
+{% endblock %}
