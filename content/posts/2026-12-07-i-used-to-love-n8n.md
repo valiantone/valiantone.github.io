@@ -23,7 +23,7 @@ By the numbers, it has. In May, [SAP invested at a $5.2 billion valuation](https
 
 So this weekend, I booted it up again. A job I used to finish in an afternoon ate most of my weekend. By Sunday night I had my verdict: n8n has become bloatware. It is heavier, harder and riskier than the jobs most people bring to it.
 
-![Bar chart of n8n's valuation: about $0.3 billion at Series B in March 2025, $2.5 billion at Series C in October 2025, and $5.2 billion at the SAP investment in May 2026, a 15 to 19 times increase](/images/n8n-valuation.png)
+{{ n8n_valuation() }}
 
 ## It's a different product now
 
@@ -49,7 +49,7 @@ That was tolerable when n8n was the best free option. In 2026, AI changed the ma
 
 n8n's founding promise was freedom: your code, your servers, your rules. But it has never been open source in the strict sense, and it has always been a little touchy about that. It launched under Apache 2.0 with the Commons Clause, which [an Open Source Initiative mailing-list member called](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2020-July/021812.html) "just a rebranding of the Commons Clause" that "cannot be made OSI-compliant." Since 2022 it has used its own [Sustainable Use License](https://docs.n8n.io/n8n-community-license/sustainable-use-license), which bars reselling or hosting n8n for others.
 
-![Side-by-side comparison of n8n's licenses (Apache 2.0 with Commons Clause, then the Sustainable Use License, no free cloud tier) and Activepieces (MIT community edition, 100 free cloud credits a day)](/images/n8n-license.png)
+{{ n8n_license() }}
 
 Meanwhile, the field caught up. [Activepieces](https://github.com/activepieces/activepieces) ships its community edition under the MIT license and can be self-hosted for free. n8n's own comparison page describes it as ["focused heavily on usability, rapid setup, and strict open-source licensing"](https://n8n.io/vs/activepieces/), which is a fair summary of exactly what I wanted this weekend. Developers who want code-first or AI-first tools point to [Windmill and Flowise](https://composio.dev/content/top-n8n-alternatives). And n8n still has [no free cloud tier](https://resources.rework.com/de/tools/automation/best-activepieces-alternatives).
 
@@ -66,11 +66,11 @@ To do its job, an automation platform has to hold the keys to everything it touc
 - **April:** Cisco Talos reported that [phishing emails containing n8n webhook links rose 686 percent](https://blog.talosintelligence.com/the-n8n-n8mare/), as attackers used n8n's cloud to deliver malware.
 - **May:** another [patch bypass](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-057/) meant some systems that had been patched could still be vulnerable.
 
-![Timeline of n8n security incidents from December 2025 to May 2026: a code-execution flaw, Ni8mare, malicious npm packages, a patch bypass, CISA confirming exploitation, a 686 percent rise in phishing via webhooks, and another patch bypass](/images/n8n-security-timeline.png)
+{{ n8n_timeline() }}
 
 The Cloud Security Alliance [laid out why this matters](https://labs.cloudsecurityalliance.org/research/csa-research-note-n8n-rce-ai-pipeline-attack-surface-2026031/). Once an attacker can run code on an n8n server, they can pull its encryption key and decrypt every stored credential. One compromised box becomes a skeleton key.
 
-![Diagram: an attacker exploits the n8n server, extracts its encryption key, and with it decrypts the credentials for a CRM, an email inbox, cloud accounts and AI providers](/images/n8n-skeleton-key.png)
+{{ n8n_skeleton_key() }}
 
 For a fractional CTO, that's the end of the conversation. I can't hand a client a tool and tell them to patch it every few weeks, and hope the patches hold.
 
