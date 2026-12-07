@@ -56,72 +56,64 @@
 </script>
 {% endblock %}
 
-{% block body_class %}is-post{% endblock %}
+{% block progress %}
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="progress-bar"></div></div>
+{% endblock %}
 
 {% block body %}
-{% set blog = get_section(path="posts/_index.md") %}
-{% set total = blog.pages | length %}
-{% set_global post_no = 0 %}
-{% for p in blog.pages %}{% if p.permalink == page.permalink %}{% set_global post_no = total - loop.index0 %}{% endif %}{% endfor %}
-<main id="main-content" class="post">
-  <header class="post-head wrap">
-    <nav class="crumbs" aria-label="breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/posts">Archive</a><span aria-hidden="true">/</span><span aria-current="page">{% if post_no < 10 %}00{% elif post_no < 100 %}0{% endif %}{{ post_no }}</span>
-    </nav>
-    <p class="kicker">Dispatch {% if post_no < 10 %}00{% elif post_no < 100 %}0{% endif %}{{ post_no }} <span class="slash">//</span> {{ page.date | date(format="%B %Y") }}</p>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
-    <dl class="byline">
-      <div><dt>Filed by</dt><dd>{% if page.extra.author is defined %}{{ page.extra.author }}{% else %}{{ config.extra.author }}{% endif %}</dd></div>
-      <div><dt>Date</dt><dd><time datetime="{{ page.date }}">{{ page.date | date(format="%b %d, %Y") }}</time></dd></div>
-      <div><dt>Reading</dt><dd>{{ page.reading_time }} min</dd></div>
-      <div><dt>Words</dt><dd>{{ page.word_count }}</dd></div>
-    </dl>
-  </header>
-
-  <div class="post-layout wrap{% if page.toc | length > 1 %} has-toc{% endif %}">
-    {% if page.toc | length > 1 %}
-    <aside class="toc" aria-label="On this page">
-      <p class="toc-label">On this page</p>
-      <ol>
-        {% for h in page.toc %}<li><a href="#{{ h.id }}">{{ h.title | safe }}</a></li>{% endfor %}
-      </ol>
-    </aside>
-    {% endif %}
-
-    <div class="post-main">
-      <article id="article" role="article" class="prose">
-        {{ page.content | safe }}
-      </article>
-
-      <div class="eot" aria-hidden="true"><span>End of dispatch</span></div>
-
-      <footer class="post-foot">
-        {% if page.taxonomies.tags is defined %}
-        <ul class="tags-container">
-          {% for tag in page.taxonomies.tags %}
-            {{ macros::tag_item(name=tag) }}
-          {% endfor %}
-        </ul>
-        {% endif %}
-        <button class="btn copy-link" type="button" data-copy="{{ page.permalink | safe }}">Copy link</button>
-      </footer>
-
-      <nav class="pager" aria-label="More dispatches">
-        {% if page.lower %}
-        <a class="pager-link pager-newer" href="{{ page.lower.permalink }}" rel="next">
-          <span class="pager-dir"><span aria-hidden="true">&larr;</span> Newer</span>
-          <span class="pager-title">{{ page.lower.title }}</span>
-        </a>
-        {% else %}<span></span>{% endif %}
-        {% if page.higher %}
-        <a class="pager-link pager-older" href="{{ page.higher.permalink }}" rel="prev">
-          <span class="pager-dir">Older <span aria-hidden="true">&rarr;</span></span>
-          <span class="pager-title">{{ page.higher.title }}</span>
-        </a>
-        {% else %}<span></span>{% endif %}
-      </nav>
+{% set author = page.extra.author | default(value=config.extra.author) %}
+{% set share_url = page.permalink | urlencode_strict %}
+{% set share_title = page.title | urlencode_strict %}
+<main id="main-content" class="article-main">
+  {% if config.extra.show_back_button | default(value=true) %}
+  <a href="javascript:history.back()" class="back-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="15 18 9 12 15 6"></polyline> </svg><span>Go back</span></a>
+  {% endif %}
+  <article>
+    <header class="article-header">
+      <h1 class="article-title">{{ page.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%b %-d, %Y") }}</time>
+        <span>·</span>
+        <span>{{ page.reading_time }} min read</span>
+        <span>·</span>
+        <span>by {{ author }}</span>
+      </div>
+      {% if page.taxonomies.tags %}
+      <div class="post-tags">
+        {% for tag in page.taxonomies.tags %}{{ macros::tag_chip(name=tag) }}{% endfor %}
+      </div>
+      {% endif %}
+    </header>
+    <div class="article-body prose">
+      {{ page.content | safe }}
     </div>
-  </div>
+    <div class="article-actions">
+      <div class="share-group">
+        <span class="share-label">Share this post on:</span>
+        <div class="share-links" aria-label="Share links">
+          <a href="https://x.com/intent/post?url={{ share_url }}&text={{ share_title }}" class="share-link" aria-label="Share on X" title="X" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M4 4l11.733 16h4.267l-11.733 -16z"/> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/> </svg></a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" class="share-link" aria-label="Share on LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <rect x="4" y="4" width="16" height="16" rx="2"/> <line x1="8" y1="11" x2="8" y2="16"/> <line x1="8" y1="8" x2="8" y2="8.01"/> <line x1="12" y1="16" x2="12" y2="11"/> <path d="M16 16v-3a2 2 0 0 0 -4 0"/> </svg></a>
+          <a href="https://bsky.app/intent/compose?text={{ share_title }}%20{{ share_url }}" class="share-link" aria-label="Share on Bluesky" title="Bluesky" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 568 501" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M123.121 33.664C188.241 82.553 258.281 181.68 284 234.873c25.719-53.192 95.759-152.32 160.879-201.21C491.866-1.611 568-28.906 568 57.947c0 17.346-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748C507.222 323.8 536.444 388.56 473.333 453.32c-119.86 122.992-172.272-30.859-185.702-70.281-2.463-7.158-3.614-10.49-3.631-7.647-.017 2.843-1.168 6.189-3.631 13.347-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.654-149.07-65.72 11.185-139.6-7.295-159.875-79.748C9.945 203.66 0 75.293 0 57.947 0-28.906 76.134-1.611 123.121 33.664z"/> </svg></a>
+          <a href="mailto:?subject={{ share_title }}&body={{ share_url }}" class="share-link" aria-label="Share via email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="3" y="5" width="18" height="14" rx="2"/> <polyline points="3 7 12 13 21 7"/> </svg></a>
+        </div>
+      </div>
+      <button type="button" class="back-to-top-btn" id="back-to-top"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="18 15 12 9 6 15"></polyline> </svg><span>Back to top</span></button>
+    </div>
+    {# Zola 0.22: page.higher is the older post, page.lower the newer one #}
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if page.higher %}
+      <a href="{{ page.higher.permalink | safe }}" class="post-nav-card" rel="prev">
+        <span class="post-nav-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="15 18 9 12 15 6"></polyline> </svg>Previous Post</span>
+        <span class="post-nav-title">{{ page.higher.title }}</span>
+      </a>
+      {% else %}<div aria-hidden="true"></div>{% endif %}
+      {% if page.lower %}
+      <a href="{{ page.lower.permalink | safe }}" class="post-nav-card post-nav-card--next" rel="next">
+        <span class="post-nav-label">Next Post</span>
+        <span class="post-nav-title">{{ page.lower.title }}</span>
+      </a>
+      {% else %}<div aria-hidden="true"></div>{% endif %}
+    </nav>
+  </article>
 </main>
 {% endblock %}

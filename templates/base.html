@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/fb-color.png">
@@ -19,7 +19,6 @@
   <meta name="author" content="{{ config.extra.author }}">
   <meta name="robots" content="{% block robots %}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{% endblock %}">
   <link rel="sitemap" href="/sitemap.xml">
-  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="/rss.xml">
 
   <!-- Open Graph -->
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
@@ -67,107 +66,29 @@
   <link id="giallo-theme" rel="stylesheet" href="/giallo-light.css">
   <link rel="stylesheet" href="/style.css">
   <script src="/toggle-theme.js"></script>
-  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="{% block body_class %}{% endblock %}">
-  <a id="skip-to-content" href="#main-content">Skip to content</a>
-  <div class="progress" aria-hidden="true"><i></i></div>
-
-  <!-- Status bar: mission-control strip -->
-  <div class="statusbar">
-    <div class="wrap statusbar-inner">
-      <span class="live"><i aria-hidden="true"></i>Online</span>
-      <span class="sep" aria-hidden="true">/</span>
-      <span class="utc">UTC <time id="utc">--:--:--</time></span>
-      <span class="statusbar-spacer"></span>
-      <a href="/rss.xml" class="statusbar-link">RSS feed</a>
-    </div>
+<body>
+  <a id="skip-to-content" class="sr-only" href="#main-content">Skip to content</a>
+  {% block progress %}{% endblock %}
+  <div class="container">
+    <header class="site-header">
+      <a href="/" class="brand">{{ config.title }}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/posts" class="nav-link{% if current_path is defined and current_path is starting_with("/posts") %} active{% endif %}">Posts</a>
+        <a href="/tags" class="nav-link{% if current_path is defined and current_path is starting_with("/tags") %} active{% endif %}">Tags</a>
+        <a href="/about" class="nav-link{% if current_path is defined and current_path is starting_with("/about") %} active{% endif %}">About</a>
+        <a href="/search" class="icon-btn{% if current_path is defined and current_path is starting_with("/search") %} active{% endif %}" aria-label="Search posts" title="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <line x1="21" y1="21" x2="16.65" y2="16.65"></line> </svg></a>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle light or dark mode" title="Toggle theme"><svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button>
+      </nav>
+    </header>
+    {% block body %}{% endblock %}
+    <footer class="site-footer">
+      <span>© {{ now() | date(format="%Y") }} {{ config.title }} · {{ config.extra.author }}. All rights reserved.</span>
+      <div class="footer-socials" aria-label="Social links">
+        {% if config.extra.social is defined %}{{ macros::social_links(links=config.extra.social, cls="footer-icon-link") }}{% endif %}
+      </div>
+    </footer>
   </div>
-
-  <!-- Masthead -->
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <div class="top-nav-wrap">
-        <a href="/" class="logo"><img src="/bayesian-logo.png" alt="" class="logo-mark" width="40" height="40"><span class="logo-word">{{ config.title }}</span></a>
-        <nav id="nav-menu" aria-label="Main">
-          <button class="hamburger-menu" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
-              <line x1="7" y1="12" x2="21" y2="12" class="line"></line>
-              <line x1="3" y1="6" x2="21" y2="6" class="line"></line>
-              <line x1="12" y1="18" x2="21" y2="18" class="line"></line>
-              <line x1="18" y1="6" x2="6" y2="18" class="close"></line>
-              <line x1="6" y1="6" x2="18" y2="18" class="close"></line>
-            </svg>
-          </button>
-          <ul id="menu-items" class="display-none">
-            <li><a href="/posts" {% if current_path is defined and current_path is starting_with("/posts") %}class="active"{% endif %}><span class="nav-i">01</span>Posts</a></li>
-            <li><a href="/tags" {% if current_path is defined and current_path is starting_with("/tags") %}class="active"{% endif %}><span class="nav-i">02</span>Tags</a></li>
-            <li><a href="/about" {% if current_path is defined and current_path is starting_with("/about") %}class="active"{% endif %}><span class="nav-i">03</span>About</a></li>
-            <li class="nav-tools">
-              <a href="/search" class="link-button{% if current_path is defined and current_path is starting_with("/search") %} active{% endif %}" aria-label="search" title="Search ( / )">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.023 16.977a35.13 35.13 0 0 1-1.367-1.384c-.372-.378-.596-.653-.596-.653l-2.8-1.337A6.962 6.962 0 0 0 16 9c0-3.859-3.14-7-7-7S2 5.141 2 9s3.14 7 7 7c1.763 0 3.37-.66 4.603-1.739l1.337 2.8s.275.224.653.596c.387.363.896.854 1.384 1.367l1.358 1.392.604.646 2.121-2.121-.646-.604c-.379-.372-.885-.866-1.391-1.36zM9 14c-2.757 0-5-2.243-5-5s2.243-5 5-5 5 2.243 5 5-2.243 5-5 5z"></path></svg>
-              </a>
-              <button id="theme-btn" title="Toggles light &amp; dark" aria-label="auto" aria-live="polite">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="moon-svg"><path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224zm-2.772 4.301a7.947 7.947 0 0 1-5.656 2.343 7.953 7.953 0 0 1-5.658-2.344c-3.118-3.119-3.118-8.195 0-11.314a7.923 7.923 0 0 1 2.06-1.483 10.027 10.027 0 0 0 2.89 7.848 9.972 9.972 0 0 0 7.848 2.891 8.036 8.036 0 0 1-1.484 2.059z"></path></svg>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="sun-svg"><path d="M6.993 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007S14.761 6.993 12 6.993 6.993 9.239 6.993 12zM12 8.993c1.658 0 3.007 1.349 3.007 3.007S13.658 15.007 12 15.007 8.993 13.658 8.993 12 10.342 8.993 12 8.993zM10.998 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2h-3zm17 0h3v2h-3zM4.219 18.363l2.12-2.122 1.415 1.414-2.12 2.122zM16.24 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.342 7.759 4.22 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z"></path></svg>
-              </button>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-{% block body %}{% endblock %}
-
-  <!-- Colophon -->
-  <footer class="colophon">
-    <div class="colophon-wordmark" aria-hidden="true"><span>Frequently</span> <em>Bayesian</em></div>
-    <div class="wrap colophon-grid">
-      <div>
-        <h2 class="colophon-h">Index</h2>
-        <ul>
-          <li><a href="/posts">Posts</a></li>
-          <li><a href="/tags">Tags</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/search">Search</a></li>
-          <li><a href="/rss.xml">RSS feed</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="colophon-h">Elsewhere</h2>
-        <ul>
-          {% if config.extra.social is defined %}{% for link in config.extra.social %}
-          <li><a href="{{ link.href }}" rel="me noopener">{{ link.name }}<span aria-hidden="true"> &#8599;</span></a></li>
-          {% endfor %}{% endif %}
-        </ul>
-      </div>
-      <div class="colophon-note">
-        <h2 class="colophon-h">Colophon</h2>
-        <p>Set in Cormorant Garamond and IBM Plex Mono. Built with Zola, light and dark on request.</p>
-      </div>
-    </div>
-    <div class="wrap colophon-base">
-      <span>Copyright &copy; {{ now() | date(format="%Y") }} &middot; All rights reserved.</span>
-      <a href="#top" class="to-top" onclick="window.scrollTo({top:0});return false;">Back to top <span aria-hidden="true">&#8593;</span></a>
-    </div>
-  </footer>
-
-  <script>
-    function toggleNav() {
-      const menuBtn = document.querySelector(".hamburger-menu");
-      const menuIcon = document.querySelector(".menu-icon");
-      const menuItems = document.querySelector("#menu-items");
-      menuBtn?.addEventListener("click", () => {
-        const menuExpanded = menuBtn.getAttribute("aria-expanded") === "true";
-        menuIcon?.classList.toggle("is-active");
-        menuBtn.setAttribute("aria-expanded", menuExpanded ? "false" : "true");
-        menuBtn.setAttribute("aria-label", menuExpanded ? "Open Menu" : "Close Menu");
-        menuItems?.classList.toggle("display-none");
-      });
-    }
-    toggleNav();
-  </script>
   <script src="/site.js" defer></script>
 </body>
 </html>

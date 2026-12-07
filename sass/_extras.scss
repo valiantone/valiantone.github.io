@@ -1,0 +1,140 @@
+/* Additions for markdown content that the Juice pages did not draw (lists,
+   h3, tables, images, rules, bare code blocks). They use only Juice tokens. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Theme toggle: show the moon in light mode and the sun in dark mode. */
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-sun { display: block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+a.icon-btn.active { border-color: var(--accent); color: var(--accent); }
+
+.article-body h3 {
+  margin: 28px 0 10px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text);
+}
+.article-body ul, .article-body ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.article-body li { margin-bottom: 6px; }
+.article-body li::marker { color: var(--secondary); }
+.article-body hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.article-body img { margin: 24px 0; border-radius: 6px; }
+.article-body strong { font-weight: 600; }
+.article-body li code, .article-body td code, .article-body h2 code, .article-body h3 code {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: var(--font-code);
+  font-size: 0.88em;
+}
+.article-body pre {
+  margin: 24px 0;
+  padding: 16px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+.article-body pre code { font-size: inherit; }
+.article-body table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.article-body th, .article-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.article-body th { background-color: var(--card); font-weight: 600; }
+
+/* Tag page and search results reuse .post-card; empty-state line. */
+.empty-note { font-size: 13px; color: var(--secondary); }
+
+/* A post that opens with a fully italic paragraph gets the standfirst treatment. */
+.article-body > p:first-child:has(> em:only-child) {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Figures are self-styled (_figures.scss); keep body-copy rules off their text. */
+.article-body .fig p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.article-body .fig a { color: inherit; }
+
+/* About page: markdown rendered with the Juice about styles. */
+.hero--page .about-intro p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.hero--page .about-intro p:last-child { margin-bottom: 0; }
+.about-body h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.about-body h2:not(:first-child) { margin-top: 32px; }
+.about-body p {
+  margin: 0 0 32px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.about-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+.about-body a:hover, .about-body a:focus-visible { text-decoration-style: solid; }
+.about-body ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.about-body ul li { font-weight: 500; }
+.about-body ul li::marker { color: var(--secondary); }
+.about-body ul ul {
+  margin: 8px 0 0;
+  list-style-type: circle;
+  gap: 6px;
+}
+.about-body ul ul li { font-weight: 400; font-size: 13px; }
+.about-body ul ul li::marker { color: var(--accent); }
+.about-body li > p { margin: 0; }

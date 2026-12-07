@@ -1,27 +1,24 @@
 {% extends "base.html" %}
-{% import "macros.html" as macros %}
 
 {% block title %}Tags | {{ config.title }}{% endblock %}
 
 {% block body %}
 <main id="main-content">
-  <header class="page-head wrap">
-    <p class="kicker">Index <span class="slash">//</span> {{ terms | length }} topics</p>
-    <h1 class="page-title">Browse by <em>topic</em></h1>
-    <p class="page-deck">All the tags used in posts.</p>
-  </header>
-  <div class="wrap">
-    <ul class="topic-index">
+  <section class="listing-section" aria-label="Tags">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Tags</h1>
+        <p class="page-subtitle">All the tags used in posts.</p>
+      </div>
+    </div>
+    <div class="tags-cloud">
       {% for tag in terms %}
-      <li data-reveal>
-        <a href="{{ tag.permalink }}">
-          <span class="topic-name"><span class="tag-hash" aria-hidden="true">#</span>{{ tag.name | lower }}</span>
-          <span class="topic-count">{{ tag.pages | length }} {% if tag.pages | length == 1 %}dispatch{% else %}dispatches{% endif %}</span>
-          <span class="entry-go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
+      <a href="{{ tag.permalink | safe }}" class="tag-index-chip">
+        <span class="tag-index-name">#{{ tag.name }}</span>
+        <span class="tag-index-count">({{ tag.pages | length }})</span>
+      </a>
       {% endfor %}
-    </ul>
-  </div>
+    </div>
+  </section>
 </main>
 {% endblock %}

@@ -1,0 +1,23 @@
+// Brand tokens. The Juice design uses the hex custom properties below.
+// The RGB-triplet properties exist for the post figures (_figures.scss).
+@function skin($var) { @return rgb(var(#{$var})); }
+@function skin-a($var, $alpha) { @return rgba(var(#{$var}), $alpha); }
+
+:root,
+html[data-theme="light"] {
+  --color-fill: 239, 237, 231;
+  --color-text-base: 3, 43, 34;
+  --color-accent: 191, 19, 112;
+  --color-accent-2: 0, 99, 77;
+  --color-card: 224, 221, 214;
+  --color-border: 0, 99, 77;
+}
+
+html[data-theme="dark"] {
+  --color-fill: 3, 43, 34;
+  --color-text-base: 239, 237, 231;
+  --color-accent: 255, 175, 218;
+  --color-accent-2: 64, 255, 181;
+  --color-card: 0, 99, 77;
+  --color-border: 64, 255, 181;
+}

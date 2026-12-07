@@ -5,17 +5,26 @@
 
 {% block body %}
 <main id="main-content">
-  <header class="page-head wrap">
-    <p class="kicker"><a href="/tags">Topics</a> <span class="slash">//</span> {{ term.pages | length }} {% if term.pages | length == 1 %}dispatch{% else %}dispatches{% endif %}</p>
-    <h1 class="page-title"><span class="hash" aria-hidden="true">#</span><em>{{ term.name | lower }}</em></h1>
-    <p class="page-deck">All the articles with the tag &ldquo;{{ term.name }}&rdquo;.</p>
-  </header>
-  <div class="wrap">
-    <ol class="ledger">
-      {% for page in term.pages %}
-        {{ macros::entry(page=page, heading="h2") }}
+  <section class="listing-section" aria-label="Tag {{ term.name }}">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">#{{ term.name }}</h1>
+        <p class="page-subtitle">All the articles with the tag "{{ term.name }}".</p>
+      </div>
+      <a href="/tags" class="section-count">All tags</a>
+    </div>
+    <div class="post-list">
+      {% for page in paginator.pages %}
+        {{ macros::post_card(page=page) }}
       {% endfor %}
-    </ol>
-  </div>
+    </div>
+    {% if paginator.number_pagers > 1 %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if paginator.previous %}<a href="{{ paginator.previous | safe }}" class="page-btn">← Prev</a>{% else %}<span class="page-btn" aria-disabled="true">← Prev</span>{% endif %}
+      <span class="page-indicator">{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+      {% if paginator.next %}<a href="{{ paginator.next | safe }}" class="page-btn primary">Next →</a>{% else %}<span class="page-btn" aria-disabled="true">Next →</span>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
 </main>
 {% endblock %}

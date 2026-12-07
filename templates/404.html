@@ -3,16 +3,11 @@
 {% block title %}404 Not Found | {{ config.title }}{% endblock %}
 
 {% block body %}
-<main id="main-content" class="lost">
-  <div class="wrap lost-inner">
-    <p class="kicker"><span class="live-dot warn" aria-hidden="true"></span>Signal lost <span class="slash">//</span> error 404</p>
-    <h1 class="lost-code" aria-label="404 Not Found">404</h1>
-    <p class="page-deck">Nothing is transmitting at this address. It may have moved, or never existed.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="/">Return to base <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn" href="/posts">Browse the archive</a>
-      <a class="btn" href="/search">Search</a>
-    </div>
-  </div>
+<main id="main-content">
+  <section class="not-found-section" aria-label="404 Page Not Found">
+    <p class="not-found-code">404</p>
+    <p class="not-found-text">Page Not Found</p>
+    <a href="/" class="all-posts-btn">Go back home</a>
+  </section>
 </main>
 {% endblock %}
