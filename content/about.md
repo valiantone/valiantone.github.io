@@ -9,10 +9,6 @@ This blog features a variety of digital fundamentals ranging from career to code
 
 This blog was primarily set up to support self-starters who would like to stay on top of latest developments in core CS topics (databases, algorithms, networks and operating systems) and data science. Additionally, I also curate posts pertaining to my experience in the realm of digital learning, volunteering and community projects.
 
-<div>
-  <img src="/assets/dev.svg" class="about-illustration" alt="coding dev illustration">
-</div>
-
 ## Our Audience
 
 For the last 3 years or so, I have been volunteering with [TechLabs Berlin](https://techlabs.org/location/berlin) in capacity as an instructor and teaching assistant; supporting students on their journey to acquire skills in Data Science & Deep Learning.

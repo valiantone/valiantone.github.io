@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block title %}Posts | {{ config.title }}{% endblock %}
+
+{% block body %}
+{% set blog = get_section(path="posts/_index.md") %}
+{% set all_posts = blog.pages %}
+<main id="main-content">
+  <section class="listing-section" aria-label="Posts">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Posts</h1>
+        <p class="page-subtitle">All the articles I've posted.</p>
+      </div>
+      <span class="section-count">{{ all_posts | length }} posts · {{ all_posts | last | get(key="date") | date(format="%Y") }}–{{ all_posts | first | get(key="date") | date(format="%Y") }}</span>
+    </div>
+    {% set_global year = "" %}
+    {% for page in paginator.pages %}
+      {% set y = page.date | date(format="%Y") %}
+      {% if y != year %}
+        {% if year != "" %}</div></div>{% endif %}
+        <div class="year-group">
+          <h2 class="year-heading">{{ y }}</h2>
+          <div class="post-list">
+        {% set_global year = y %}
+      {% endif %}
+      {{ macros::post_card(page=page) }}
+      {% if loop.last %}</div></div>{% endif %}
+    {% endfor %}
+    {% if paginator.number_pagers > 1 %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if paginator.previous %}<a href="{{ paginator.previous | safe }}" class="page-btn">← Prev</a>{% else %}<span class="page-btn" aria-disabled="true">← Prev</span>{% endif %}
+      <span class="page-indicator">{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+      {% if paginator.next %}<a href="{{ paginator.next | safe }}" class="page-btn primary">Next →</a>{% else %}<span class="page-btn" aria-disabled="true">Next →</span>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

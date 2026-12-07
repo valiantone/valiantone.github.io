@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ config.title }}{% endblock %}
+
+{% block body %}
+{% set parts = page.content | split(pat="<h2") %}
+{% set intro = parts | first %}
+<main id="main-content">
+  <section class="hero hero--page">
+    <div>
+      <h1 class="hero-greeting">{{ page.title }}</h1>
+      <div class="about-intro">{{ intro | safe }}</div>
+    </div>
+    <div class="hero-illustration">
+      <img src="/illustrations/butterfly.webp" alt="Hand-drawn ink butterfly illustration" class="cutout-img" width="180" height="160">
+    </div>
+  </section>
+  <section class="about-section about-body">
+    {{ page.content | replace(from=intro, to="") | safe }}
+  </section>
+</main>
+{% endblock %}

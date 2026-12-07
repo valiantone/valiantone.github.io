@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "macros.html" as macros %}
+
+{% block body %}
+{% set blog = get_section(path="posts/_index.md") %}
+{% set all_posts = blog.pages %}
+<main id="main-content">
+  <section class="hero">
+    <div>
+      <h1 class="hero-greeting">Mingalaba</h1>
+      <p class="hero-intro">Frequently Bayesian is a cheeky, made up term that invokes an outdated, ideological debate in the field of probability and data science. With little meaning it serves as great name for a personal publication.</p>
+      <p class="hero-intro">This blog features a variety of digital fundamentals ranging from career to code, data to design.</p>
+      {% if config.extra.social is defined %}
+      <div class="hero-meta">
+        <span class="social-label">Social Links:</span>
+        <div class="social-links" aria-label="Social links">
+          {{ macros::social_links(links=config.extra.social, cls="social-link") }}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="hero-illustration">
+      <img src="/illustrations/butterfly.webp" alt="Hand-drawn ink butterfly illustration" class="cutout-img" width="180" height="160">
+    </div>
+  </section>
+
+  {% set_global featured_count = 0 %}
+  {% for page in all_posts %}
+    {% if page.extra.featured is defined and page.extra.featured == true %}
+      {% set_global featured_count = featured_count + 1 %}
+    {% endif %}
+  {% endfor %}
+  {% if featured_count > 0 %}
+  <section class="posts-section" id="featured" aria-label="Featured">
+    <div class="section-header">
+      <h2 class="section-title">Featured</h2>
+    </div>
+    <div class="post-list">
+      {% for page in all_posts %}
+        {% if page.extra.featured is defined and page.extra.featured == true %}
+          {{ macros::post_card(page=page) }}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="posts-section" id="recent-posts" aria-label="Recent Posts">
+    <div class="section-header">
+      <h2 class="section-title">Recent Posts</h2>
+      <span class="section-count">{{ all_posts | length }} posts · {{ all_posts | last | get(key="date") | date(format="%Y") }}–{{ all_posts | first | get(key="date") | date(format="%Y") }}</span>
+    </div>
+    <div class="post-list">
+      {% set post_limit = config.extra.post_per_index | default(value=4) %}
+      {% for page in all_posts | slice(end=post_limit) %}
+        {{ macros::post_card(page=page) }}
+      {% endfor %}
+    </div>
+    <div class="all-posts-wrap">
+      <a href="/posts" class="all-posts-btn">All Posts →</a>
+    </div>
+  </section>
+
+  <section class="note-band" aria-label="RSS and illustration">
+    <div class="note-copy">
+      <p class="note-text">Writing things down for others to read has made me a clearer thinker and a better builder. Some stories here are technical, some are personal, and many are both.</p>
+      <a href="/rss.xml" class="rss-band-link" aria-label="RSS Feed"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M4 11a9 9 0 0 1 9 9"></path> <path d="M4 4a16 16 0 0 1 16 16"></path> <circle cx="5" cy="19" r="1"></circle> </svg><span>RSS</span></a>
+    </div>
+    <img src="/illustrations/teacup.webp" alt="Fine ink illustration of a handled tea cup with rising steam" class="cutout-img" width="110" height="100">
+  </section>
+</main>
+{% endblock %}

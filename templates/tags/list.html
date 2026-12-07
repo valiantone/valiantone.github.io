@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Tags | {{ config.title }}{% endblock %}
+
+{% block body %}
+<main id="main-content">
+  <section class="listing-section" aria-label="Tags">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Tags</h1>
+        <p class="page-subtitle">All the tags used in posts.</p>
+      </div>
+    </div>
+    <div class="tags-cloud">
+      {% for tag in terms %}
+      <a href="{{ tag.permalink | safe }}" class="tag-index-chip">
+        <span class="tag-index-name">#{{ tag.name }}</span>
+        <span class="tag-index-count">({{ tag.pages | length }})</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

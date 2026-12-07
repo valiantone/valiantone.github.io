@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Search | {{ config.title }}{% endblock %}
+
+{% block body %}
+<main id="main-content">
+  <section class="listing-section" aria-label="Search">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Search</h1>
+        <p class="page-subtitle">Search any article ...</p>
+      </div>
+    </div>
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8"></circle> <line x1="21" y1="21" x2="16.65" y2="16.65"></line> </svg></span>
+      <input type="search" id="search-input" class="search-input" placeholder="Search..." aria-label="Search any article" autocomplete="off" autofocus>
+    </label>
+    <p class="search-status" id="search-status" aria-live="polite"></p>
+    <div class="post-list" id="search-results"></div>
+  </section>
+</main>
+
+<script>
+  function debounce(fn, delay) {
+    let timer;
+    return function (...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay); };
+  }
+
+  async function initSearch() {
+    const resp = await fetch("/search_index.en.json");
+    const data = await resp.json();
+
+    // Zola emits a pre-built elasticlunr index (index_format = "elasticlunr_json");
+    // load it directly and read documents out of its documentStore.
+    const idx = elasticlunr.Index.load(data);
+    const docs = data.documentStore.docs;
+
+    const input = document.getElementById("search-input");
+    const resultsEl = document.getElementById("search-results");
+    const statusEl = document.getElementById("search-status");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("q")) { input.value = params.get("q"); doSearch(input.value); }
+
+    input.addEventListener("input", debounce(function () {
+      const q = input.value;
+      if (q.length > 0) {
+        const sp = new URLSearchParams(window.location.search);
+        sp.set("q", q);
+        history.replaceState(null, "", window.location.pathname + "?" + sp.toString());
+      } else {
+        history.replaceState(null, "", window.location.pathname);
+      }
+      doSearch(q);
+    }, 200));
+
+    function doSearch(query) {
+      resultsEl.innerHTML = "";
+      statusEl.textContent = "";
+      if (query.length < 2) return;
+
+      const results = idx.search(query, { expand: true });
+      statusEl.textContent = results.length + " result" + (results.length === 1 ? "" : "s") + " for \"" + query + "\"";
+
+      results.forEach(r => {
+        const doc = docs[r.ref];
+        if (!doc) return;
+        const card = document.createElement("article");
+        card.className = "post-card";
+        const h3 = document.createElement("h3");
+        h3.className = "post-title";
+        const a = document.createElement("a");
+        a.href = r.ref;
+        a.textContent = doc.title;
+        h3.appendChild(a);
+        card.appendChild(h3);
+        if (doc.description) {
+          const p = document.createElement("p");
+          p.className = "post-desc";
+          p.textContent = doc.description;
+          card.appendChild(p);
+        }
+        resultsEl.appendChild(card);
+      });
+    }
+  }
+
+  if (typeof elasticlunr === "undefined") {
+    const script = document.createElement("script");
+    script.src = "/elasticlunr.min.js";
+    script.onload = initSearch;
+    document.head.appendChild(script);
+  } else {
+    initSearch();
+  }
+</script>
+{% endblock %}
