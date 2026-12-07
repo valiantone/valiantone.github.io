@@ -1,0 +1,23 @@
+<figure class="fig fig-key" aria-labelledby="fig-key-title">
+<div class="fig-head">
+<p class="fig-kicker">How the breach spreads</p>
+<p class="fig-title" id="fig-key-title">One server, every key</p>
+<p class="fig-sub">An automation server stores the credentials for every app it touches.</p>
+</div>
+<div class="fig-flow">
+<div class="fig-node fig-node--attacker">Attacker</div>
+<div class="fig-link"><span>exploits</span></div>
+<div class="fig-node fig-node--server"><b>n8n server</b><span>Runs code through a critical flaw</span></div>
+<div class="fig-link"><span>extracts</span></div>
+<div class="fig-node fig-node--key"><b>Encryption key</b><span>Pulled from the server</span></div>
+<div class="fig-link fig-link--m"><span>decrypts</span></div>
+<div class="fig-fan">
+<div class="fig-target">CRM</div>
+<div class="fig-target">Email inbox</div>
+<div class="fig-target">Cloud accounts</div>
+<div class="fig-target">AI providers</div>
+</div>
+</div>
+<p class="fig-takeaway">Code execution on an n8n server can expose its encryption key, and with it <strong>every stored credential</strong>.</p>
+<figcaption class="fig-source">Source: Cloud Security Alliance research note, March 2026.</figcaption>
+</figure>
