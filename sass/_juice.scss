@@ -74,12 +74,21 @@ code {
   gap: 16px;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   white-space: nowrap;
+}
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 .site-nav {
   display: flex;

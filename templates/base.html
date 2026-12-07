@@ -72,7 +72,14 @@
   {% block progress %}{% endblock %}
   <div class="container">
     <header class="site-header">
-      <a href="/" class="brand">{{ config.title }}</a>
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6c-2.5-3.5-8-3-8 1.5 0 3 3.5 4.5 8 4.5 4.5 0 8-1.5 8-4.5 0-4.5-5.5-5-8-1.5z" />
+          <path d="M12 12c-3.5 0-6.5 2-6.5 5 0 2.5 3.5 3.5 6.5 1 3 2.5 6.5 1.5 6.5-1 0-3-3-5-6.5-5z" />
+          <line x1="12" y1="5" x2="12" y2="19" />
+        </svg>
+        <span>{{ config.title }}</span>
+      </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="/posts" class="nav-link{% if current_path is defined and current_path is starting_with("/posts") %} active{% endif %}">Posts</a>
         <a href="/tags" class="nav-link{% if current_path is defined and current_path is starting_with("/tags") %} active{% endif %}">Tags</a>
