@@ -138,3 +138,7 @@ a.icon-btn.active { border-color: var(--accent); color: var(--accent); }
 .about-body ul ul li { font-weight: 400; font-size: 13px; }
 .about-body ul ul li::marker { color: var(--accent); }
 .about-body li > p { margin: 0; }
+
+/* Tea cup band text, from Juice v2. */
+.note-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.note-text { margin: 0; font-size: 13px; line-height: 1.7; max-width: 520px; }
