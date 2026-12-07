@@ -3,7 +3,7 @@ title = "I used to love n8n. In 2026, I can't justify it."
 date = 2026-12-07T10:00:00Z
 slug = "i-used-to-love-n8n"
 description = "I spent two and a half years building my consulting practice on n8n. One weekend back inside and I'm out."
-draft = true
+draft = false
 
 [taxonomies]
 tags = ["n8n", "automation", "ai-agents", "security", "opinion"]
