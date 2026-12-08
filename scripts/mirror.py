@@ -155,6 +155,18 @@ def main():
             print(f"skip draft: {path.name}")
             continue
 
+        # Mirroring is opt-in per post: [extra] mirror = ["devto", "hackernoon", "substack"].
+        selected = meta.get("extra", {}).get("mirror", [])
+        bad = [p for p in selected if p not in ALL_PLATFORMS]
+        if bad:
+            print(f"ERROR {path.name}: unknown mirror platform(s) in [extra] mirror: {', '.join(bad)}", file=sys.stderr)
+            errors += 1
+            continue
+        post_platforms = [p for p in platforms if p in selected]
+        if not post_platforms:
+            print(f"skip (not selected for these platforms): {path.name}")
+            continue
+
         # Zola uses the front matter slug, or the file name without its date prefix.
         slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
         title = meta.get("title", path.stem)
@@ -166,11 +178,11 @@ def main():
             errors += 1
             continue
 
-        manual = [p for p in platforms if p != "devto"]
+        manual = [p for p in post_platforms if p != "devto"]
         if manual:
             write_manual(out_dir, slug, title, canon, md, manual)
 
-        if "devto" not in platforms:
+        if "devto" not in post_platforms:
             print(f"wrote manual copies: {path.name} -> {', '.join(manual)}")
             continue
 

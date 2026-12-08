@@ -27,6 +27,17 @@ python3.11 scripts/mirror.py path/to/post.md --platforms devto
 
 Output goes to `mirror-out/`. The script refuses to run live dev.to without `DEVTO_API_KEY`, and it does not read the key from any file in the repo.
 
+## Choosing where a post is mirrored
+
+Mirroring is opt-in per post. A post with no `mirror` list is never mirrored. Add the platforms to its front matter:
+
+```toml
+[extra]
+mirror = ["devto", "hackernoon", "substack"]
+```
+
+Use any subset. The script skips a post for any platform not in its list, and refuses unknown names.
+
 ## Where each step happens
 
 Drafting and posting of blog content go through PostPilot. Nothing is published to a platform directly from a chat or a local shell.
