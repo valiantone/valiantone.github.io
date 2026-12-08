@@ -23,7 +23,17 @@ By the numbers, it has. In May, [SAP invested at a $5.2 billion valuation](https
 
 So this weekend, I booted it up again. A job I used to finish in an afternoon ate most of my weekend. By Sunday night I had my verdict: n8n has become bloatware. It is heavier, harder and riskier than the jobs most people bring to it.
 
-{{ n8n_valuation() }}
+**From side project to $5.2 billion**
+
+n8n's valuation across its last three rounds, in US dollars.
+
+- **Series B**, Mar 2025: ~$0.3B\*
+- **Series C**, Oct 2025, led by Accel: $2.5B
+- **SAP investment**, May 2026: $5.2B
+
+That is growth of 15 to 19 times in about 14 months, depending on which Series B figure you use.
+
+\*Reported Series B valuations range from $270M (CB Insights) to $355M (Sifted). Sources: Bloomberg, Sifted, CB Insights, n8n.
 
 ## It's a different product now
 
@@ -49,7 +59,23 @@ That was tolerable when n8n was the best free option. In 2026, AI changed the ma
 
 n8n's founding promise was freedom: your code, your servers, your rules. But it has never been open source in the strict sense, and it has always been a little touchy about that. It launched under Apache 2.0 with the Commons Clause, which [an Open Source Initiative mailing-list member called](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2020-July/021812.html) "just a rebranding of the Commons Clause" that "cannot be made OSI-compliant." Since 2022 it has used its own [Sustainable Use License](https://docs.n8n.io/n8n-community-license/sustainable-use-license), which bars reselling or hosting n8n for others.
 
-{{ n8n_license() }}
+**Open source? Read the license.**
+
+n8n's code is public, but its license limits commercial use. Its closest self-hosted rival uses a standard open-source license.
+
+**n8n**
+
+- 2019 to Mar 2022: Apache 2.0 with the Commons Clause. Not open source by the Open Source Initiative's definition.
+- Mar 2022 to today: Sustainable Use License. Source-available. Free for internal use; no reselling or hosting n8n for others.
+- Free cloud tier: none
+
+**Activepieces**
+
+- Community edition: MIT license. Open source by the OSI definition. Free to self-host, modify and embed.
+- Enterprise features: a separate commercial license for the enterprise folder only.
+- Free cloud tier: 100 credits a day
+
+Sources: n8n documentation, Open Source Initiative license-discuss list, Activepieces GitHub repository, Rework. As of December 2026.
 
 Meanwhile, the field caught up. [Activepieces](https://github.com/activepieces/activepieces) ships its community edition under the MIT license and can be self-hosted for free. n8n's own comparison page describes it as ["focused heavily on usability, rapid setup, and strict open-source licensing"](https://n8n.io/vs/activepieces/), which is a fair summary of exactly what I wanted this weekend. Developers who want code-first or AI-first tools point to [Windmill and Flowise](https://composio.dev/content/top-n8n-alternatives). And n8n still has [no free cloud tier](https://resources.rework.com/de/tools/automation/best-activepieces-alternatives).
 
@@ -66,11 +92,33 @@ To do its job, an automation platform has to hold the keys to everything it touc
 - **April:** Cisco Talos reported that [phishing emails containing n8n webhook links rose 686 percent](https://blog.talosintelligence.com/the-n8n-n8mare/), as attackers used n8n's cloud to deliver malware.
 - **May:** another [patch bypass](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-057/) meant some systems that had been patched could still be vulnerable.
 
-{{ n8n_timeline() }}
+**Six months of critical flaws**
+
+n8n holds the keys to every app it connects. Here is how often those keys were at risk.
+
+- **Dec 2025:** Code-execution flaw patched. CVE-2025-68613, rated 9.9 out of 10.
+- **Jan 2026:** "Ni8mare" disclosed at the maximum score, 10.0. Cyera counted more than 100,000 vulnerable servers.
+- **Jan 2026:** Eight fake integrations on npm posed as n8n nodes to steal OAuth credentials.
+- **Feb 2026:** The December fix is bypassed. One batch adds six more critical flaws.
+- **Mar 2026:** CISA confirms attacks in the wild. 24,607 instances were still unpatched in February.
+- **Apr 2026:** Phishing via n8n webhooks up 686%, Cisco Talos reports, as attackers use n8n's cloud to deliver malware.
+- **May 2026:** Another patch bypass. Some systems that were already patched could still be vulnerable.
+
+Sources: n8n security advisories, Rapid7, Endor Labs, The Hacker News, The Register, SC World, Cisco Talos, Cyber Security Agency of Singapore.
 
 The Cloud Security Alliance [laid out why this matters](https://labs.cloudsecurityalliance.org/research/csa-research-note-n8n-rce-ai-pipeline-attack-surface-2026031/). Once an attacker can run code on an n8n server, they can pull its encryption key and decrypt every stored credential. One compromised box becomes a skeleton key.
 
-{{ n8n_skeleton_key() }}
+**One server, every key**
+
+An automation server stores the credentials for every app it touches.
+
+1. An attacker exploits a critical flaw to run code on an n8n server.
+2. The attacker pulls the server's encryption key.
+3. That key decrypts every stored credential: the CRM, the email inbox, cloud accounts and AI providers.
+
+Code execution on an n8n server can expose its encryption key, and with it every stored credential.
+
+Source: Cloud Security Alliance research note, March 2026.
 
 For a fractional CTO, that's the end of the conversation. I can't hand a client a tool and tell them to patch it every few weeks, and hope the patches hold.
 
