@@ -26,6 +26,13 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
+    # The dev.to key lives in this environment, not the repo. Its required reviewers
+    # must approve each run before the key is released to the job.
+    environment: devto
+    # One run at a time, so two pushes cannot both create the same dev.to article.
+    concurrency:
+      group: mirror-devto
+      cancel-in-progress: false
     steps:
       - name: Checkout with history
         uses: actions/checkout@v4
