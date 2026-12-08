@@ -13,3 +13,7 @@ public/
 
 # Environment variables
 .env
+
+# Mirror output (paste-ready files for HackerNoon and Substack)
+mirror-out/
+__pycache__/
