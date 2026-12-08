@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Mirror Zola posts to dev.to, and write paste-ready files for HackerNoon and Substack.
+
+The blog at BASE_URL is canonical. Every mirror points its canonical URL back at the post.
+
+- dev.to: created or updated through the dev.to API. Saved as drafts unless --publish is given.
+- HackerNoon, Substack: no public write API was found, so the post is written to
+  mirror-out/<platform>/<slug>.md to paste or import by hand.
+
+Posts with draft = true are skipped. Posts that still contain Zola shortcodes are refused,
+because the mirror would show the raw {{ ... }} text.
+"""
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.request
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 and older
+    import tomli as tomllib
+
+BASE_URL = "https://blog.bifunctional.xyz"
+DEVTO_API = "https://dev.to/api"
+REPO = pathlib.Path(__file__).resolve().parent.parent
+POSTS = REPO / "content" / "posts"
+
+SHORTCODE = re.compile(r"{{.*?}}|{%.*?%}", re.S)
+
+
+def canonical_url(slug):
+    return f"{BASE_URL}/posts/{slug}/"
+
+
+def load_post(path):
+    text = path.read_text(encoding="utf-8")
+    parts = text.split("+++", 2)
+    if len(parts) < 3 or parts[0].strip() != "":
+        raise ValueError("no +++ front matter")
+    return tomllib.loads(parts[1]), parts[2].lstrip("\n")
+
+
+def render_body(body, slug):
+    if SHORTCODE.search(body):
+        raise ValueError("contains Zola shortcodes; replace them with plain markdown before mirroring")
+    # Root-relative links and images (/images/x.png) need the blog domain to work off-site.
+    body = re.sub(r"\]\((/[^)]*)\)", lambda m: f"]({BASE_URL}{m.group(1)})", body)
+    footer = f"\n\n---\n\nOriginally published at [blog.bifunctional.xyz]({canonical_url(slug)})."
+    return body.rstrip() + footer + "\n"
+
+
+def devto_tags(tags):
+    out = []
+    for tag in tags:
+        clean = re.sub(r"[^a-z0-9]", "", tag.lower())
+        if clean and clean not in out:
+            out.append(clean)
+    return out[:4]  # dev.to allows at most four tags
+
+
+def devto_request(method, path, key, payload=None):
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(
+        DEVTO_API + path,
+        data=data,
+        method=method,
+        headers={
+            "api-key": key,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "blog-mirror",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def existing_devto_articles(key):
+    """Map canonical URL to dev.to article id, so reruns update instead of duplicating."""
+    found = {}
+    page = 1
+    while True:
+        batch = devto_request("GET", f"/articles/me/all?per_page=100&page={page}", key)
+        for article in batch:
+            if article.get("canonical_url"):
+                found[article["canonical_url"]] = article["id"]
+        if len(batch) < 100:
+            return found
+        page += 1
+
+
+def write_manual(out_dir, slug, title, canon, md):
+    for platform in ("hackernoon", "substack"):
+        folder = out_dir / platform
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{slug}.md").write_text(
+            f"Title: {title}\nCanonical: {canon}\n\n{md}", encoding="utf-8"
+        )
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="*", help="post files to mirror, e.g. content/posts/2026-12-07-x.md")
+    ap.add_argument("--all", action="store_true", help="mirror every post in content/posts")
+    ap.add_argument("--publish", action="store_true", help="publish on dev.to instead of saving drafts")
+    ap.add_argument("--dry-run", action="store_true", help="render and write manual files; no dev.to calls")
+    ap.add_argument("--out", default=str(REPO / "mirror-out"), help="output folder for manual files")
+    args = ap.parse_args()
+
+    paths = sorted(POSTS.glob("*.md")) if args.all else [pathlib.Path(f) for f in args.files]
+    if not paths:
+        print("nothing to mirror")
+        return 0
+
+    key = os.environ.get("DEVTO_API_KEY", "")
+    if not args.dry_run and not key:
+        sys.exit("DEVTO_API_KEY is not set (use --dry-run to test without it)")
+
+    existing = {} if args.dry_run else existing_devto_articles(key)
+    out_dir = pathlib.Path(args.out)
+    errors = 0
+
+    for path in paths:
+        path = path if path.is_absolute() else REPO / path
+        if path.name.startswith("_"):  # Zola section files such as _index.md are not posts
+            continue
+        try:
+            meta, body = load_post(path)
+        except (ValueError, tomllib.TOMLDecodeError) as exc:
+            print(f"ERROR {path.name}: {exc}", file=sys.stderr)
+            errors += 1
+            continue
+
+        if meta.get("draft"):
+            print(f"skip draft: {path.name}")
+            continue
+
+        # Zola uses the front matter slug, or the file name without its date prefix.
+        slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
+        title = meta.get("title", path.stem)
+        canon = canonical_url(slug)
+        try:
+            md = render_body(body, slug)
+        except ValueError as exc:
+            print(f"ERROR {path.name}: {exc}", file=sys.stderr)
+            errors += 1
+            continue
+
+        write_manual(out_dir, slug, title, canon, md)
+
+        if args.dry_run:
+            print(f"dry run: {path.name} -> canonical {canon}")
+            continue
+
+        payload = {
+            "article": {
+                "title": title,
+                "body_markdown": md,
+                "published": args.publish,
+                "description": meta.get("description", ""),
+                "tags": devto_tags(meta.get("taxonomies", {}).get("tags", [])),
+                "canonical_url": canon,
+            }
+        }
+        try:
+            if canon in existing:
+                res = devto_request("PUT", f"/articles/{existing[canon]}", key, payload)
+                verb = "updated"
+            else:
+                res = devto_request("POST", "/articles", key, payload)
+                verb = "created"
+            state = "published" if args.publish else "draft"
+            print(f"dev.to {verb} ({state}): {res.get('url')}")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode(errors="replace")[:300]
+            print(f"ERROR {path.name}: dev.to HTTP {exc.code}: {detail}", file=sys.stderr)
+            errors += 1
+
+    print(f"manual files written to {out_dir}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
