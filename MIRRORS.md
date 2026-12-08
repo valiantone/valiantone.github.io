@@ -10,6 +10,23 @@ The blog at blog.bifunctional.xyz is the canonical home for every post. Copies o
 | Substack | Manual | Pasted from the `manual-mirrors` workflow artifact. Substack has no public publishing API. |
 | HackerNoon | Manual | Imported from the `manual-mirrors` workflow artifact through the writer dashboard. HackerNoon has no public write API that we could find. |
 
+## Running locally
+
+Requires Python 3.11 or newer (for `tomllib`). From the repo root:
+
+```bash
+# Render every post and write the HackerNoon and Substack copies. No network calls.
+python3.11 scripts/mirror.py --all --dry-run
+
+# Only the copies for hand import
+python3.11 scripts/mirror.py --all --platforms hackernoon,substack
+
+# Live dev.to drafts for changed posts. Needs DEVTO_API_KEY in the environment.
+python3.11 scripts/mirror.py path/to/post.md --platforms devto
+```
+
+Output goes to `mirror-out/`. The script refuses to run live dev.to without `DEVTO_API_KEY`, and it does not read the key from any file in the repo.
+
 ## Where each step happens
 
 Drafting and posting of blog content go through PostPilot. Nothing is published to a platform directly from a chat or a local shell.

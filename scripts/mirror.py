@@ -93,8 +93,13 @@ def existing_devto_articles(key):
         page += 1
 
 
-def write_manual(out_dir, slug, title, canon, md):
-    for platform in ("hackernoon", "substack"):
+ALL_PLATFORMS = ("devto", "hackernoon", "substack")
+
+
+def write_manual(out_dir, slug, title, canon, md, platforms):
+    for platform in platforms:
+        if platform == "devto":
+            continue
         folder = out_dir / platform
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{slug}.md").write_text(
@@ -109,18 +114,29 @@ def main():
     ap.add_argument("--publish", action="store_true", help="publish on dev.to instead of saving drafts")
     ap.add_argument("--dry-run", action="store_true", help="render and write manual files; no dev.to calls")
     ap.add_argument("--out", default=str(REPO / "mirror-out"), help="output folder for manual files")
+    ap.add_argument(
+        "--platforms",
+        default=",".join(ALL_PLATFORMS),
+        help="comma-separated subset of: devto, hackernoon, substack (default: all three)",
+    )
     args = ap.parse_args()
+
+    platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    unknown = [p for p in platforms if p not in ALL_PLATFORMS]
+    if unknown:
+        sys.exit(f"unknown platform(s): {', '.join(unknown)}")
 
     paths = sorted(POSTS.glob("*.md")) if args.all else [pathlib.Path(f) for f in args.files]
     if not paths:
         print("nothing to mirror")
         return 0
 
+    use_devto = "devto" in platforms and not args.dry_run
     key = os.environ.get("DEVTO_API_KEY", "")
-    if not args.dry_run and not key:
-        sys.exit("DEVTO_API_KEY is not set (use --dry-run to test without it)")
+    if use_devto and not key:
+        sys.exit("DEVTO_API_KEY is not set (run with --platforms hackernoon,substack or --dry-run to skip dev.to)")
 
-    existing = {} if args.dry_run else existing_devto_articles(key)
+    existing = existing_devto_articles(key) if use_devto else {}
     out_dir = pathlib.Path(args.out)
     errors = 0
 
@@ -150,10 +166,16 @@ def main():
             errors += 1
             continue
 
-        write_manual(out_dir, slug, title, canon, md)
+        manual = [p for p in platforms if p != "devto"]
+        if manual:
+            write_manual(out_dir, slug, title, canon, md, manual)
+
+        if "devto" not in platforms:
+            print(f"wrote manual copies: {path.name} -> {', '.join(manual)}")
+            continue
 
         if args.dry_run:
-            print(f"dry run: {path.name} -> canonical {canon}")
+            print(f"dry run: {path.name} -> dev.to canonical {canon}")
             continue
 
         payload = {
