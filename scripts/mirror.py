@@ -93,13 +93,35 @@ def existing_devto_articles(key):
         page += 1
 
 
-def write_manual(out_dir, slug, title, canon, md):
-    for platform in ("hackernoon", "substack"):
+ALL_PLATFORMS = ("devto", "hackernoon", "substack")
+
+
+def markdown_to_html(md):
+    try:
+        import markdown
+    except ModuleNotFoundError:
+        raise RuntimeError("the markdown package is needed for --html; run with: uv run --python 3.11 --with markdown scripts/mirror.py ...")
+    return markdown.markdown(md, extensions=["tables", "fenced_code"])
+
+
+def write_manual(out_dir, slug, title, canon, md, platforms, html=False):
+    for platform in platforms:
+        if platform == "devto":
+            continue
         folder = out_dir / platform
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{slug}.md").write_text(
             f"Title: {title}\nCanonical: {canon}\n\n{md}", encoding="utf-8"
         )
+        if html:
+            # Open this file in a browser, select all, copy, and paste into the platform editor.
+            # Pasting HTML keeps headings, links and emphasis that plain Markdown would lose.
+            page = (
+                f"<!doctype html><meta charset='utf-8'><title>{title}</title>"
+                f"<p><b>{title}</b><br>Canonical: <a href='{canon}'>{canon}</a></p><hr>"
+                f"{markdown_to_html(md)}"
+            )
+            (folder / f"{slug}.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -109,18 +131,30 @@ def main():
     ap.add_argument("--publish", action="store_true", help="publish on dev.to instead of saving drafts")
     ap.add_argument("--dry-run", action="store_true", help="render and write manual files; no dev.to calls")
     ap.add_argument("--out", default=str(REPO / "mirror-out"), help="output folder for manual files")
+    ap.add_argument("--html", action="store_true", help="also write formatted HTML for copy and paste (needs markdown)")
+    ap.add_argument(
+        "--platforms",
+        default=",".join(ALL_PLATFORMS),
+        help="comma-separated subset of: devto, hackernoon, substack (default: all three)",
+    )
     args = ap.parse_args()
+
+    platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    unknown = [p for p in platforms if p not in ALL_PLATFORMS]
+    if unknown:
+        sys.exit(f"unknown platform(s): {', '.join(unknown)}")
 
     paths = sorted(POSTS.glob("*.md")) if args.all else [pathlib.Path(f) for f in args.files]
     if not paths:
         print("nothing to mirror")
         return 0
 
+    use_devto = "devto" in platforms and not args.dry_run
     key = os.environ.get("DEVTO_API_KEY", "")
-    if not args.dry_run and not key:
-        sys.exit("DEVTO_API_KEY is not set (use --dry-run to test without it)")
+    if use_devto and not key:
+        sys.exit("DEVTO_API_KEY is not set (run with --platforms hackernoon,substack or --dry-run to skip dev.to)")
 
-    existing = {} if args.dry_run else existing_devto_articles(key)
+    existing = existing_devto_articles(key) if use_devto else {}
     out_dir = pathlib.Path(args.out)
     errors = 0
 
@@ -139,6 +173,18 @@ def main():
             print(f"skip draft: {path.name}")
             continue
 
+        # Mirroring is opt-in per post: [extra] mirror = ["devto", "hackernoon", "substack"].
+        selected = meta.get("extra", {}).get("mirror", [])
+        bad = [p for p in selected if p not in ALL_PLATFORMS]
+        if bad:
+            print(f"ERROR {path.name}: unknown mirror platform(s) in [extra] mirror: {', '.join(bad)}", file=sys.stderr)
+            errors += 1
+            continue
+        post_platforms = [p for p in platforms if p in selected]
+        if not post_platforms:
+            print(f"skip (not selected for these platforms): {path.name}")
+            continue
+
         # Zola uses the front matter slug, or the file name without its date prefix.
         slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
         title = meta.get("title", path.stem)
@@ -150,10 +196,21 @@ def main():
             errors += 1
             continue
 
-        write_manual(out_dir, slug, title, canon, md)
+        manual = [p for p in post_platforms if p != "devto"]
+        if manual:
+            try:
+                write_manual(out_dir, slug, title, canon, md, manual, html=args.html)
+            except RuntimeError as exc:
+                print(f"ERROR {path.name}: {exc}", file=sys.stderr)
+                errors += 1
+                continue
+
+        if "devto" not in post_platforms:
+            print(f"wrote manual copies: {path.name} -> {', '.join(manual)}")
+            continue
 
         if args.dry_run:
-            print(f"dry run: {path.name} -> canonical {canon}")
+            print(f"dry run: {path.name} -> dev.to canonical {canon}")
             continue
 
         payload = {
