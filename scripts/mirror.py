@@ -96,7 +96,15 @@ def existing_devto_articles(key):
 ALL_PLATFORMS = ("devto", "hackernoon", "substack")
 
 
-def write_manual(out_dir, slug, title, canon, md, platforms):
+def markdown_to_html(md):
+    try:
+        import markdown
+    except ModuleNotFoundError:
+        raise RuntimeError("the markdown package is needed for --html; run with: uv run --python 3.11 --with markdown scripts/mirror.py ...")
+    return markdown.markdown(md, extensions=["tables", "fenced_code"])
+
+
+def write_manual(out_dir, slug, title, canon, md, platforms, html=False):
     for platform in platforms:
         if platform == "devto":
             continue
@@ -105,6 +113,15 @@ def write_manual(out_dir, slug, title, canon, md, platforms):
         (folder / f"{slug}.md").write_text(
             f"Title: {title}\nCanonical: {canon}\n\n{md}", encoding="utf-8"
         )
+        if html:
+            # Open this file in a browser, select all, copy, and paste into the platform editor.
+            # Pasting HTML keeps headings, links and emphasis that plain Markdown would lose.
+            page = (
+                f"<!doctype html><meta charset='utf-8'><title>{title}</title>"
+                f"<p><b>{title}</b><br>Canonical: <a href='{canon}'>{canon}</a></p><hr>"
+                f"{markdown_to_html(md)}"
+            )
+            (folder / f"{slug}.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -114,6 +131,7 @@ def main():
     ap.add_argument("--publish", action="store_true", help="publish on dev.to instead of saving drafts")
     ap.add_argument("--dry-run", action="store_true", help="render and write manual files; no dev.to calls")
     ap.add_argument("--out", default=str(REPO / "mirror-out"), help="output folder for manual files")
+    ap.add_argument("--html", action="store_true", help="also write formatted HTML for copy and paste (needs markdown)")
     ap.add_argument(
         "--platforms",
         default=",".join(ALL_PLATFORMS),
@@ -180,7 +198,12 @@ def main():
 
         manual = [p for p in post_platforms if p != "devto"]
         if manual:
-            write_manual(out_dir, slug, title, canon, md, manual)
+            try:
+                write_manual(out_dir, slug, title, canon, md, manual, html=args.html)
+            except RuntimeError as exc:
+                print(f"ERROR {path.name}: {exc}", file=sys.stderr)
+                errors += 1
+                continue
 
         if "devto" not in post_platforms:
             print(f"wrote manual copies: {path.name} -> {', '.join(manual)}")
