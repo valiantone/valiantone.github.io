@@ -9,6 +9,7 @@ draft = false
 tags = ["n8n", "automation", "ai-agents", "security", "opinion"]
 
 [extra]
+mirror = ["devto"]
 featured = false
 author = "Zubin J"
 +++
