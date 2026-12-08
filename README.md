@@ -78,6 +78,10 @@ featured = false
 Post content goes here.
 ```
 
+## Mirrors
+
+Posts are mirrored to dev.to, Substack and HackerNoon, each pointing its canonical URL back at the blog. Publishing goes through PostPilot, and account credentials stay in NordPass. See [MIRRORS.md](MIRRORS.md) for the policy and the one known exception.
+
 ## Deployment
 
 The site is automatically built and deployed to GitHub Pages on push to `main` via the workflow in `.github/workflows/deploy.yml` using [shalzz/zola-deploy-action](https://github.com/shalzz/zola-deploy-action).
