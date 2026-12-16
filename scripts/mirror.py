@@ -44,12 +44,25 @@ def load_post(path):
     return tomllib.loads(parts[1]), parts[2].lstrip("\n")
 
 
-def render_body(body, slug):
+SERIES_NOTE = re.compile(r"\A\s*(\*Part (\d+) of [^\n]*\*)\s*\n", re.S)
+
+
+def render_body(body, slug, title=None):
     if SHORTCODE.search(body):
         raise ValueError("contains Zola shortcodes; replace them with plain markdown before mirroring")
     # Root-relative links and images (/images/x.png) need the blog domain to work off-site.
     body = re.sub(r"\]\((/[^)]*)\)", lambda m: f"]({BASE_URL}{m.group(1)})", body)
-    footer = f"\n\n---\n\nOriginally published at [blog.bifunctional.xyz]({canonical_url(slug)})."
+    # A series note at the top ("*Part 2 of a short series ... Part 1 is [..](..).*") moves to the
+    # footer on a mirror, with a link to this part, so the post opens on its own first line.
+    series = ""
+    note = SERIES_NOTE.match(body)
+    if note:
+        body = body[note.end():].lstrip("\n")
+        text = note.group(1).rstrip("*").rstrip()
+        if title:
+            text += f" Part {note.group(2)} is [{title}]({canonical_url(slug)})."
+        series = f"\n\n*{text.lstrip('*')}*"
+    footer = f"\n\n---\n\nOriginally published at [blog.bifunctional.xyz]({canonical_url(slug)}).{series}"
     return body.rstrip() + footer + "\n"
 
 
@@ -190,7 +203,7 @@ def main():
         title = meta.get("title", path.stem)
         canon = canonical_url(slug)
         try:
-            md = render_body(body, slug)
+            md = render_body(body, slug, title)
         except ValueError as exc:
             print(f"ERROR {path.name}: {exc}", file=sys.stderr)
             errors += 1

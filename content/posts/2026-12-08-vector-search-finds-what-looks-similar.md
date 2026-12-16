@@ -12,7 +12,6 @@ tags = ["agents", "memory", "knowledge-graphs", "evaluation"]
 featured = false
 reading_time = 7
 author = "Zubin J"
-mirror = ["devto"]
 +++
 
 **Agent memory, part 1.** This part covers the index. [Part 2](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/) covers the mapping.
