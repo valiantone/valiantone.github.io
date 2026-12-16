@@ -14,13 +14,15 @@ reading_time = 11
 author = "Zubin J"
 +++
 
-*Part 2 of a short series on agent memory: the mapping. Part 1 is [Agents need a memory OS. A vector index is one part of it.](https://blog.bifunctional.xyz/posts/vector-search-finds-what-looks-similar/), about the index.*
+**Agent memory, part 2.** [Part 1](https://blog.bifunctional.xyz/posts/vector-search-finds-what-looks-similar/) covered the index. This part covers the mapping.
 
-Ask a memory-backed agent what a supplier was paid last quarter, and it answers from whatever its store could find. Whether that answer is right depends on a step most people never look at: the moment the record was written.
+*Before an agent can remember anything, a memory tool has to decide what each record means and what it connects to. We watched five tools do that on the same 500 conversations. That one step set the bill, the recall, and how much the answers depended on the model.*
 
-Most memory tools for agents work the same way. They turn each piece of text into a vector, a list of numbers that places the text near similar text. Some also build a graph of people, companies and events on top. At question time they search that store and hand the results to a language model, which writes the answer.
+Cognee made an average of 283 calls to AI models for every conversation we gave it. None of them answered anything. Nobody had asked a question yet. It was filing.
 
-The step people skip is the first one. When a record is written, the tool maps it into that space and decides what it connects to. That happens once per record, long before anyone asks a question. By the time you do ask, most of the answer is already set.
+That filing is the part of agent memory almost nobody looks at. Every memory tool for agents does two jobs. When a record comes in, it turns the text into a vector, a list of numbers that places the text near similar text. Some tools also build a graph of the people, companies and events it mentions. When a question comes in, the tool searches what it filed and hands the best matches to a language model, which writes the answer.
+
+The second job gets the demos. The first job decides how good the second can be. I call it the mapping: where each record sits, and what it connects to. It happens once per record, long before anyone asks anything. If the mapping went wrong, search can only return the mistake, quickly.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -116,17 +118,17 @@ The step people skip is the first one. When a record is written, the tool maps i
 <figcaption>Figure 1. Memory is written once, at write time. Questions only read what was stored.</figcaption>
 </figure>
 
-We ran four of these tools on the same 500 chat histories, on one machine: [Cognee](https://github.com/topoteretes/cognee), [Mem0](https://github.com/mem0ai/mem0), [OpenViking](https://github.com/volcengine/OpenViking) and [Hindsight](https://github.com/vectorize-io/hindsight). We added a few simple baselines and one store we build ourselves, [HotMem](https://docs.knowguardai.com/retrieval-quality/), so read its rows with that in mind. We were not looking for a winner. These are serious tools built by people working on a hard, young problem, and we learned something from every one of them. What we wanted to know was simpler: what does the mapping step cost, and what does it do to the answers?
+We fed the same 500 chat histories from the [LongMemEval](https://arxiv.org/abs/2410.10813) benchmark to four of these tools on one machine: [Cognee](https://github.com/topoteretes/cognee), [Mem0](https://github.com/mem0ai/mem0), [OpenViking](https://github.com/volcengine/OpenViking) and [Hindsight](https://github.com/vectorize-io/hindsight). We added a few simple baselines and [HotMem](https://docs.knowguardai.com/retrieval-quality/), an open-source store we build, so read its numbers knowing that. These are serious projects working on a young problem, and each one taught us something. Our question was narrower than a ranking: what does the mapping cost, and what does it do to the answers?
 
-What we found is that the mapping step carries most of the cost and most of the risk, and that tying it to a language model makes both worse. Our bet is that memory should be its own layer, outside the model. Here is how the piece runs: five problems first, with numbers. Then the way out we are betting on, and a straight list of what we have not yet proved. The method sits at the end, for anyone who wants to check our working.
+The short version: the mapping carries most of the cost and most of the risk, and tying it to a language model makes both worse. My view is that memory should be its own layer, outside the model. Below are five problems, each with a number. Then the case for that layer, and what we have not proved. The method is at the end.
 
 ## The problems
 
 ### 1. The mapping decides what can be found
 
-Take one memory store and one set of questions. Change only how text becomes a vector.
+Here is the smallest experiment we ran. One store, one set of questions. We changed only how text became numbers.
 
-HotMem, with its default hash embedder (64 numbers per text, built from character fragments), found every needed session in the top five for 25% of [LongMemEval](https://arxiv.org/abs/2410.10813) questions. With a small local embedding model, [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (256 numbers, no language model), it did so for 85%. The swap added about 20 milliseconds per history.
+With HotMem's old default, a hash that turns each text into 64 numbers built from character fragments, every session needed to answer a question landed in the top five for 25% of questions. With [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), a small local embedding model that produces 256 numbers and involves no language model, that rose to 85%. The swap cost about 20 milliseconds per history.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -186,13 +188,13 @@ HotMem, with its default hash embedder (64 numbers per text, built from characte
 <figcaption>Figure 2. Same store, same questions, same scoring. Only the embedder changes. Source: our benchmark runs on LongMemEval, session recall at five.</figcaption>
 </figure>
 
-Nothing after the mapping step can repair this. If the right session is not in the top five, the best reader in the world starts from the wrong page. It is a humbling result for how small the change was: a few lines of setup, and a threefold difference in what could be found.
+Nothing downstream fixes this. If the right session is not in the top five, the smartest model in the world starts from the wrong page. A few lines of configuration moved recall more than threefold.
 
-### 2. A graph pays for the mapping with model calls, one record at a time
+### 2. A graph pays for the mapping in model calls, one record at a time
 
-Tools that build a graph do not stop at vectors. They ask a language model to pull out entities and links, then embed what they find. They do this at write time, for every record, so the bill grows with the number of records, not the number of questions.
+Graph-building tools go further. They ask a language model to read every record and pull out who did what to whom, then embed what it found. That is a good idea. It is why these tools can answer questions a keyword search cannot. It also means the bill grows with every record you store, not with every question you ask.
 
-To be fair, this is a clever trade. Asking a model to read each record and pull out who did what to whom is why these tools can answer questions a keyword search never could. It just comes with a bill. This is what it took to ingest the same 500 histories:
+Here is what ingesting the same 500 histories took:
 
 | Tool | Chat calls per history | Embedding calls per history | Store per history (average, largest) |
 |---|---|---|---|
@@ -202,13 +204,15 @@ To be fair, this is a clever trade. Asking a model to read each record and pull 
 | OpenViking | 104 | 218 | 9 MB, 9.5 MB |
 | HotMem | 0 | 0 (embeds locally) | 0.7 MB at most |
 
-"Matched" means every tool used the same models, gpt-oss-120b and Titan embeddings. "Default" means the tool's own default models.
+"Matched" means every tool used the same models, gpt-oss-120b and Titan embeddings. "Default" means the tool's own defaults.
 
-Median time to ingest one history was 208 seconds for Cognee, 171 for Mem0, 478 for Hindsight and 64 for OpenViking. HotMem took 0.31 seconds. Those timings ran in parallel jobs, so read them as an order of magnitude, not a clean speed test.
+The median history took 208 seconds to ingest in Cognee, 171 in Mem0, 478 in Hindsight and 64 in OpenViking. HotMem took 0.31 seconds. Those jobs ran in parallel, so treat the timings as orders of magnitude, not a clean speed test.
 
 ### 3. The mapping inherits the model
 
-Cognee ran twice on the same histories. With one pair of models (Luna and OpenAI embeddings), it found every needed session in the top five for 96% of questions. With another pair (gpt-oss-120b and Titan embeddings), it did so for 51%. Both models changed at once, so this cannot say which one mattered. It does show that the same tool on the same data lands in very different places, depending on the models behind it. We find that oddly fascinating: the memory was never the whole story.
+We ran Cognee twice on the same histories. With its defaults, Luna for chat and OpenAI's large embedding model, it found every needed session in the top five for 96% of questions. With gpt-oss-120b and Amazon's Titan embeddings, it managed 51%.
+
+Same tool, same data, a different pair of models, and recall nearly halved. Both models changed at once, so we cannot say which one did the damage.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -310,11 +314,11 @@ Cognee ran twice on the same histories. With one pair of models (Luna and OpenAI
 <figcaption>Figure 3. Left: chat and embedding calls per history for each tool. Right: the same tool with two model stacks. Source: our benchmark runs, 500 histories.</figcaption>
 </figure>
 
-The stores differ in size too: 12.7 GB against 6.3 GB for the same 500 histories. What got written was different, not just how well it was read.
+What got written changed too, not only how well it was read. The default run's store took 12.7 GB. The matched run's took 6.3 GB.
 
-Under gpt-oss, almost every extraction reply (98% for Cognee, all of them for Mem0) was not valid JSON until our test proxy cleaned it up. Under Luna, none needed it. That is probably part of the story. We did not test it.
+One clue: under gpt-oss, almost every extraction reply (98% for Cognee, all of them for Mem0) came back as broken JSON that our test proxy had to repair. Under Luna, none did. That is probably part of the story. We did not test it.
 
-Here is what this means in practice. Memory built by one model does not move when you change the model. You rebuild it and pay for the calls again. If the model that built it got a link wrong, the link stays wrong until someone notices.
+The practical upshot is that memory built by one model does not travel when you switch models. You rebuild it, and you pay for every call again. If the model that built it got a link wrong, the link stays wrong until someone notices.
 
 ### 4. The links are where it hurts, and nobody is counting
 
@@ -327,15 +331,15 @@ one bad entity match =
 → wrong multi-hop evidence  
 → plausible but unsupported answer
 
-Here is a made-up example. One record says: "Paid 12,400 to Acme Ltd under contract C-118." Another says: "Contract C-118 amended: maximum raised to 40,000. Supplier: ACME Limited (UK)." The question is whether the payment was within the contract's maximum on 3 March.
+Take two invented records. One says: "Paid 12,400 to Acme Ltd under contract C-118." The other: "Contract C-118 amended: maximum raised to 40,000. Supplier: ACME Limited (UK)." Was the payment within the cap on 3 March?
 
-A vector search finds records that look like the question. The link between the payment and the amendment is not about looks. A graph builder tries to write that link at ingestion. If it links Acme Ltd to the wrong supplier, or misses the amendment, no reader can recover it later.
+The two records do not read alike, so a vector search will not pair them. The link between them is a fact about the world, not about wording. A graph builder tries to write that link when the records arrive. If it decides Acme Ltd and ACME Limited are different companies, or misses the amendment, no reader can recover the link later.
 
-Our runs recorded cost and recall. They did not record how often a link was right, or how often two records were merged that should have stayed apart. We do not have that number for any tool, ours included. Measuring it is the first thing on our list, and we are looking forward to it.
+Our runs measured cost and recall. They did not measure how often a link was right, or how often two records were merged that should have stayed apart. We have no such number for any tool, ours included. It is the first thing we plan to measure.
 
 ### 5. Keeping the graph and the vectors in step
 
-A graph store and a vector store are two systems that have to agree. That creates consistency problems:
+A graph store and a vector store are two systems that have to agree, every time, about every record. That raises questions every team running one eventually has to answer:
 
 * What happens when a source document is deleted?
 * Are graph edges tombstoned immediately?
@@ -344,7 +348,7 @@ A graph store and a vector store are two systems that have to agree. That create
 * How are partial ingestion failures recovered?
 * Can a query observe graph and vector versions from different ingestion epochs?
 
-Credit where it is due: the Cognee team wrote many of these limits down themselves, in their public documentation and in comments in their own code. That is how we found them. We keep the two apart.
+Cognee is unusually candid about these. Its team has written many of the limits down, in public documentation and in comments in its own code, which is how we found them. We keep the two sources apart.
 
 **What the public documentation says:**
 
@@ -361,11 +365,11 @@ Credit where it is due: the Cognee team wrote many of these limits down themselv
 
 The code references are in the sources list at the end.
 
-These are not faults peculiar to Cognee. They follow from the mapping itself: one write goes to two stores, identity is settled when the record is written, and the lock is a stop-gap. Any graph-plus-vector design carries them. We use Cognee as the example because we ran it end to end under two model stacks, so we can show what the mapping costs in numbers. Our runs did not exercise these failure paths directly.
+None of this is peculiar to Cognee. It follows from the mapping itself: one write goes to two stores, identity is settled when the record arrives, and the lock is a stop-gap. Any graph-plus-vector design carries the same risks. Cognee is the example because we ran it end to end under two model stacks, so we can put numbers on what the mapping costs. Our runs did not exercise these failure paths directly.
 
 ## A better path: memory as its own layer
 
-The problems share a cause. The mapping is written once, by a model, into a store shaped by that model's habits, and nothing outside can see it or fix it. The way out is to move the mapping out of the model and into a layer the owner controls.
+The five problems share a cause. The mapping is written once, by a model, into a store shaped by that model's habits, and nothing outside the store can inspect it or fix it. The way out is to move the mapping out of the model and into a layer the owner controls.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -445,33 +449,33 @@ The problems share a cause. The mapping is written once, by a model, into a stor
 <figcaption>Figure 4. Same records. The difference is where the mapping lives. Schematic, no data.</figcaption>
 </figure>
 
-Four things follow.
+That buys four things.
 
-**Changing the model does not rewrite memory.** The Cognee swing from 96% to 51% shows what happens when the mapping is tied to the models behind it. A layer that does not depend on a model has no such swing to suffer.
+**Changing the model does not rewrite memory.** Cognee's drop from 96% to 51% is what happens when the mapping is tied to the models behind it. A layer that does not depend on a model has no such drop to suffer.
 
-**The mapping becomes cheap enough to redo.** HotMem took 2.6 minutes of ingestion in total for all 500 histories, 16 CPU minutes for the whole run, no model calls, and at most 0.7 MB per history. When writing is that cheap, a wrong mapping is a rerun, not a project.
+**The mapping becomes cheap enough to redo.** HotMem ingested all 500 histories in 2.6 minutes, used 16 CPU minutes for the whole run, made no model calls, and stored at most 0.7 MB per history. When writing is that cheap, a wrong mapping is a rerun, not a project.
 
 **Links can be owned, checked and corrected.** When the layer holds the links, you can test them and fix one in place without rebuilding the rest. We have not measured this. It is the direction, not a result.
 
-**Models are used where they help.** At question time, when a question needs one, rather than per record at write time.
+**Models are used where they help.** At question time, when a question needs one, not once per record at write time.
 
-The mapping is the one part of memory that nobody reads back, which is why it is the part most likely to be wrong, and the part we most want to get right.
+The mapping is the one part of memory nobody reads back. That is why it is the part most likely to be wrong.
 
 ### What we did not measure
 
-Here is the honest list, and the one we are keenest to shorten.
+This list matters as much as the results.
 
 * How often a link is right, or how often a wrong merge happens. We have no link accuracy for any tool.
 * Correction in real time. Nothing we ran tests it.
 * Clean timing for every tool on one isolated lane. The model-based timings came from parallel runs.
-* Which model mattered in the Cognee swing. Two models changed together.
-* Whether the layer holds up on a public benchmark with the same reader that the others were given. That comparison has not been run.
+* Which model mattered in the Cognee drop. Two models changed together.
+* Whether the layer holds up on a public benchmark with the same reader the others were given. That comparison has not been run.
 
-Each of these is an experiment we would happily run next. If you have already run one, we would love to compare notes.
+Each of these is an experiment worth running. If you have run one, I want to see it.
 
 ## How we measured
 
-For readers who like to check the working. We have tried to say plainly what we did, and just as plainly what it does not show.
+For anyone who wants to check the work: what we did, and what it does not show.
 
 * **Data.** 500 chat histories from the LongMemEval benchmark, with the questions asked about them. Each history is a long, multi-session chat, and each question depends on facts from earlier sessions.
 * **Metric.** Session recall at five: the share of questions where every session needed to answer the question appears in the top five retrieved sessions. This measures the search step only. No language model judges an answer in these results.
