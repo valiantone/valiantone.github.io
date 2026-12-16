@@ -10,25 +10,25 @@ tags = ["agents", "memory", "knowledge-graphs", "evaluation"]
 
 [extra]
 featured = false
-reading_time = 7
+reading_time = 6
 author = "Zubin J"
 +++
 
-**Agent memory, part 1.** This part covers the index. [Part 2](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/) covers the mapping.
+*Part 1 of a short series on agent memory: the index. Part 2 is [The vector step is where agent memory goes wrong](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/), about the mapping.*
 
 *A vector index answers "what looks like this?" An agent has to answer "what was true when I asked?" Those are different questions, and most memory stacks only answer the first.*
 
-Here is a failure every team building agents meets sooner or later. A rule changes on 1 April. On 12 May, someone asks an agent which version applied. The agent finds the rule, finds the right document, and quotes the old version back with total confidence.
+Ask a memory-backed agent which rule applied on a given date. It will usually find a rule. It may even find the right document. Then it picks the passage that reads most like the question, and that passage may have stopped applying last spring.
 
-Nothing was made up. The agent retrieved the passage closest in meaning to the question and presented it as current. A wrong answer in good grammar is the hardest kind to catch, and this one has a simple cause. The index answered a different question from the one that was asked.
+That failure is easy to miss, because the answer reads fluently, and a wrong answer in good grammar is the hardest kind to catch. The agent is not making things up. It is retrieving what is closest in meaning and presenting it as current. Nobody lied. The index simply answered a different question than the one you asked.
 
 ## Memory is becoming infrastructure
 
-The clearest statement of the problem I have read is [the MemOS paper](https://arxiv.org/abs/2507.03724). Its authors argue that language models' "lack of well-defined memory management" holds back long-context reasoning, personalization and consistency. Their answer is to treat memory as a system resource. Its basic unit, the MemCube, carries content plus metadata such as provenance and versioning.
+The most useful framing I have read comes from [the MemOS paper](https://arxiv.org/abs/2507.03724). It argues that large language models lack well-defined memory management, and it proposes treating memory as a manageable system resource. Its basic unit carries content plus metadata such as provenance and versioning, and memories can be composed, migrated and fused over time.
 
-They are blunt about retrieval. Retrieval-augmented generation, they write, is "a stateless patching mechanism" without unified versioning, provenance or temporal awareness. Their example could have come from our own runs: it "may cite outdated and new regulations simultaneously without reconciliation."
+I agree with the framing, and it changes the questions. Once memory is a resource, you stop asking how to find a passage and start asking operational questions. Who wrote this? When did it become true? When did it stop? What replaced it? Which of two conflicting records wins, and why?
 
-So a vector index is not a first draft of memory. It is one part of it. Once memory is treated as a resource, the questions change. You stop asking how to find a passage. You start asking who wrote it, when it became true, when it stopped, what replaced it, and which of two conflicting records wins. A vector index answers the first kind of question. It was never built for the rest.
+A vector index can help with the first part of that. It was never designed to answer the rest.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -98,11 +98,9 @@ So a vector index is not a first draft of memory. It is one part of it. Once mem
 <figcaption>Figure 1. A vector index answers one of five questions. The other four need the system around it. Schematic, no data.</figcaption>
 </figure>
 
-Where we part ways with MemOS is scope. The paper sets out a broad architecture: three kinds of memory, plaintext, activation-based and parameter-level, with shared rules for how they are represented, scheduled and changed over time. Our runs can speak to two narrower places any such architecture still has to get right. One is knowing which record was true on a given date. The other is the moment a record is written and linked. This post is about the first. Part 2 is about the second.
-
 ## Similarity is one operation
 
-A vector index ranks passages by how close they are in meaning to a query. It does not read dates. It does not know that a record was superseded, or that a term ended on a Friday. Nothing in the ranking carries the idea that a fact is true only for a while.
+A vector index ranks by how close a passage is in meaning to a query. It does not read dates. It does not know that a record was superseded, or that a term ended on a Friday. Nothing in the ranking carries the idea that a fact has a window of validity.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -226,19 +224,19 @@ A vector index ranks passages by how close they are in meaning to a query. It do
 
 Graph stores built on top of vectors inherit the same blindness unless someone writes the time rules in. [Zep's paper](https://arxiv.org/abs/2501.13956) makes the point from the other side. Its engine, [Graphiti](https://github.com/getzep/graphiti), keeps two timelines, one for when events happened and one for when the system learned about them, and it marks edges invalid when newer information contradicts them.
 
-Those are design choices, and they cost something to maintain. The point is that the research treats time as a first-class problem, not a retrieval detail.
+Those are design choices, and they cost something to maintain. The point is that the literature treats time as a first-class problem, not a retrieval detail.
 
 ## The benchmarks say the same
 
-[LongMemEval](https://arxiv.org/abs/2410.10813) tests five long-term memory abilities in chat assistants: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. Its authors report that commercial chat assistants and long-context models showed about a 30 percent drop in accuracy when they had to remember information across sustained interactions.
+[LongMemEval](https://arxiv.org/abs/2410.10813) tests five long-term memory abilities in chat assistants: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. Its authors report that commercial chat assistants and long-context models showed about a 30 percent accuracy drop when they had to remember information across sustained interactions.
 
 Two of those five abilities are about time. They are also the two a similarity ranking has the least to say about.
 
-Zep's results, like the benchmark rankings in the MemOS paper, are reported by the people who built the systems. Read them as a direction, not a verdict.
+Vendor papers report their own results, and the Zep numbers are self-reported. I would read them as a direction, not a verdict.
 
 ## What our runs showed
 
-We ran ninety questions over a public-record corpus. Sixty-two of them depended on time: which record was valid on a given date, or which term had been replaced by a later one. Our own code scored every answer from the run records, and no outside testers were involved. This is a smaller and different run from the 500-history benchmark in [part 2](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/). That one measures search. This one asks what happens when time matters.
+We ran ninety questions over a public-record corpus. Sixty-two of them depended on time: which record was valid on a given date, or which term had been replaced by a later one. Our own code scored every answer from the run records, and no outside testers were involved. This is a smaller and different run from the 500-history benchmark in our companion piece, [The vector step is where agent memory goes wrong](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/). That one measures search. This one asks what happens when time matters.
 
 **Share answered correctly, time-dependent questions**
 
@@ -246,7 +244,7 @@ We ran ninety questions over a public-record corpus. Sixty-two of them depended 
 - [Mem0](https://github.com/mem0ai/mem0): about 56 percent
 - A third memory layer, ours and not yet released: about 89 percent
 
-Two caveats before anyone quotes these numbers. With 62 questions, one answer is worth about 1.6 points, so a gap of a few points is noise. This gap is not a few points. And the third layer is ours, which is why it stays unnamed here. A number from a system nobody can try yet is a vendor number. Read it the way I asked you to read Zep's.
+Two honest notes on those numbers. With 62 questions, one answer is worth about 1.6 points, so a gap of a few points is noise. This gap is not a few points. And the third layer is ours, which is why it stays unnamed: this post is about the problem, and a number from a system nobody can try yet is a vendor number. Read it the way I asked you to read Zep's.
 
 On the questions that did not depend on time, the first two stacks did as well as the third or better. The gap opened on time.
 
@@ -256,9 +254,9 @@ We did not measure the failure many teams worry about first: a bad entity merge 
 
 ## What this does not prove
 
-The runs support a narrower claim than the thesis we started with. The thesis is that the mapping from vectors to a graph is the bottleneck: the step where records are matched to entities and linked. These runs did not measure that step. They measured time, and time failed in both stacks while a third layer did much better.
+The runs support a narrower claim than the thesis we started with. The thesis is that vector-to-graph mapping is the bottleneck: the step where records are matched to entities and linked into a graph. These runs did not measure that step. They measured time, and time failed in both stacks while a third layer did much better.
 
-That is evidence the time problem is architectural. It is not evidence that the mapping is the cause. The third layer could have won on time for reasons unrelated to mapping, and the stacks that lost could have lost for other reasons.
+That is evidence that the time problem is architectural. It is not evidence that the mapping step is the cause. The third layer could have won on time for reasons unrelated to mapping, and the stacks that lost could have lost for reasons unrelated to it.
 
 To test the claim properly, a run would need to record entity-match precision and recall, duplicate nodes, wrong merges, and whether the vector and graph stores still agree after an update. None of those was captured here. Until they are, the mapping thesis stays a hypothesis, and the time result stands on its own.
 
@@ -383,11 +381,9 @@ None of that is exotic, and none of it is what a vector index was built to do. A
 <figcaption>Figure 3. One memory record and what each field is for. Fields 1 and 2 are stored with the record. Rules 3 and 4 belong to the memory around it. Schematic, no data.</figcaption>
 </figure>
 
-Storing the fields is the easy half. MemOS gives each memory provenance and versioning, and that is the right start. Deciding which version applied on a given date is still a rule someone has to write and test. So is choosing between two records that disagree, and so is knowing when to say "not in memory". Those three, plus the mapping in part 2, are the open work.
-
 Similarity tells you what to look at. An agent still has to know what was true when it asked.
 
-We are building a memory system of our own, so weigh my opinions accordingly. This post is about the problem that system has to solve, and I would rather you argue with the problem than take my word for the product.
+We are building a memory system of our own, so weigh my opinions accordingly. This post is about the problem it has to solve, and I would rather you argue with the problem than take my word for the product.
 
 ## Sources
 
