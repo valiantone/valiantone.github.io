@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="Session recall with a hash embedder and with potion-base-8M">
+<defs>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffafda"/><stop offset="100%" stop-color="#40ffb5"/></linearGradient>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#ffafda"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#40ffb5"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#032b22"/>
+<line x1="800" y1="24" x2="800" y2="676" stroke="url(#hair)" stroke-width="1.5"/>
+<text x="400" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Session recall, LongMemEval</text>
+<text x="1200" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Only the vector step changes</text>
+<g transform="translate(1532,54)" fill="none" stroke="#efede7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -8 L 0 10"/><path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/><path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/><path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/><path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/><path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/><path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/><circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/><circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/></g>
+<line x1="170" y1="560" x2="630" y2="560" stroke="#efede7" stroke-width="1.5"/>
+<rect x="190" y="464.6" width="180" height="95.4" fill="none" stroke="#efede7" stroke-width="2"/>
+<rect x="430" y="235.5" width="180" height="324.5" fill="#ffafda"/>
+<text x="280" y="452.62" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="18" fill="#efede7">25.1%</text>
+<text x="520" y="223.48000000000002" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="18" fill="#efede7">85.4%</text>
+<text x="280" y="592" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Hash embedder</text>
+<text x="280" y="614" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">64 numbers per text</text>
+<text x="520" y="592" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">potion-base-8M</text>
+<text x="520" y="614" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">256 numbers</text>
+<text x="520" y="636" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">no language model</text>
+<text x="1000" y="330" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Same store.</text>
+<text x="1000" y="370" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Same questions.</text>
+<text x="1000" y="410" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Same scoring.</text>
+<text x="1000" y="470" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Only the embedder changes between the two bars.</text>
+<text x="800" y="682" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="13" fill="#efede7">Source: our benchmark run, LongMemEval-S. Session recall at five: every needed session found.</text>
+</svg>
