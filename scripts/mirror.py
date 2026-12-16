@@ -44,12 +44,49 @@ def load_post(path):
     return tomllib.loads(parts[1]), parts[2].lstrip("\n")
 
 
+# Inline SVG figures cannot be shown off-site, so a mirror swaps each figure block for the PNG
+# of the same figure, served from this repo. Files: figure-sources/png/<name>-light.png.
+# A post with figures must be listed here, or the mirror stops rather than send raw SVG.
+FIGURE_FILES = {
+    "vector-step-agent-memory": [
+        "fig1-write-and-read",
+        "fig2-vector-step",
+        "fig3-calls-and-model-swing",
+        "fig4-layer-outside-model",
+    ],
+}
+FIGURE_BASE = "https://raw.githubusercontent.com/valiantone/valiantone.github.io/main/figure-sources/png"
+FIGURE_BLOCK = re.compile(r'<figure class="fig-inline">.*?</figure>', re.S)
+FIGURE_CAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
+
+
+def swap_figures(body, slug):
+    blocks = list(FIGURE_BLOCK.finditer(body))
+    if not blocks:
+        return body
+    names = FIGURE_FILES.get(slug)
+    if names is None or len(names) != len(blocks):
+        raise ValueError(
+            f"{len(blocks)} inline figure(s) and no matching PNG list in FIGURE_FILES; add the PNGs and list them"
+        )
+    out, last = [], 0
+    for match, name in zip(blocks, names):
+        caption = FIGURE_CAPTION.search(match.group(0))
+        text = re.sub(r"\s+", " ", caption.group(1)).strip() if caption else name
+        out.append(body[last:match.start()])
+        out.append(f"![{text}]({FIGURE_BASE}/{name}-light.png)\n\n*{text}*")
+        last = match.end()
+    out.append(body[last:])
+    return "".join(out)
+
+
 SERIES_NOTE = re.compile(r"\A\s*(\*Part (\d+) of [^\n]*\*)\s*\n", re.S)
 
 
 def render_body(body, slug, title=None):
     if SHORTCODE.search(body):
         raise ValueError("contains Zola shortcodes; replace them with plain markdown before mirroring")
+    body = swap_figures(body, slug)
     # Root-relative links and images (/images/x.png) need the blog domain to work off-site.
     body = re.sub(r"\]\((/[^)]*)\)", lambda m: f"]({BASE_URL}{m.group(1)})", body)
     # A series note at the top ("*Part 2 of a short series ... Part 1 is [..](..).*") moves to the
