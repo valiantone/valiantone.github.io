@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="Write time and question time, one schematic">
+<defs>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffafda"/><stop offset="100%" stop-color="#40ffb5"/></linearGradient>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#ffafda"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#40ffb5"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#032b22"/>
+<line x1="800" y1="24" x2="800" y2="676" stroke="url(#hair)" stroke-width="1.5"/>
+<text x="400" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Write time, once per record</text>
+<text x="1200" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Question time, reads what was stored</text>
+<g transform="translate(1532,54)" fill="none" stroke="#efede7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -8 L 0 10"/><path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/><path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/><path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/><path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/><path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/><path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/><circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/><circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/></g>
+<rect x="260" y="104" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="400.0" y="143.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">One chat message</text>
+<path d="M400 172 L400 216" fill="none" stroke="#ffafda" stroke-width="2" stroke-linecap="square" marker-end="url(#aw)"/>
+<rect x="260" y="220" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="400.0" y="259.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Model maps it</text>
+<path d="M400 288 L400 332" fill="none" stroke="#ffafda" stroke-width="2" stroke-linecap="square"/>
+<path d="M400 332 L230 332 L230 374" fill="none" stroke="#ffafda" stroke-width="2" stroke-linecap="square" marker-end="url(#aw)"/>
+<path d="M400 332 L570 332 L570 374" fill="none" stroke="#ffafda" stroke-width="2" stroke-linecap="square" marker-end="url(#aw)"/>
+<rect x="90" y="378" width="280" height="88" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="230.0" y="416.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Graph store:</text>
+<text x="230.0" y="438.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">entities and links</text>
+<rect x="430" y="378" width="280" height="88" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="570.0" y="416.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Vector store:</text>
+<text x="570.0" y="438.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">text as numbers</text>
+<path d="M230 466 L230 490" fill="none" stroke="#efede7" stroke-width="2" stroke-linecap="square"/>
+<path d="M570 466 L570 490" fill="none" stroke="#efede7" stroke-width="2" stroke-linecap="square"/>
+<path d="M230 490 L856 490" fill="none" stroke="#efede7" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="856" y="468" width="124" height="44" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="918.0" y="495.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Stores</text>
+<text x="400" y="530" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">written together</text>
+<rect x="1060" y="104" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="1200.0" y="143.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">A question</text>
+<path d="M1200 172 L1200 216" fill="none" stroke="#40ffb5" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="1060" y="220" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="1200.0" y="259.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Search</text>
+<path d="M980 490 L1020 490 L1020 254 L1056 254" fill="none" stroke="#40ffb5" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<path d="M1200 288 L1200 334" fill="none" stroke="#40ffb5" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="1060" y="338" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="1200.0" y="377.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Top five records</text>
+<path d="M1200 406 L1200 452" fill="none" stroke="#40ffb5" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="1060" y="456" width="280" height="68" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="1200.0" y="495.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">Reader</text>
+<text x="1200" y="564" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">The reader only sees what search returns.</text>
+</svg>

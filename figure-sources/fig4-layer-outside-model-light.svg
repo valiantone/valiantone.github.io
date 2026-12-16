@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="The mapping inside the model, against the mapping in a layer">
+<defs>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffafda"/><stop offset="100%" stop-color="#9fe3c8"/></linearGradient>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#bf1370"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#00634d"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#efede7"/>
+<line x1="800" y1="24" x2="800" y2="676" stroke="url(#hair)" stroke-width="1.5"/>
+<text x="400" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#032b22">Mapping inside the model</text>
+<text x="1200" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#032b22">Mapping in a layer you own</text>
+<g transform="translate(1532,54)" fill="none" stroke="#032b22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -8 L 0 10"/><path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/><path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/><path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/><path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/><path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/><path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/><circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/><circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/></g>
+<rect x="190" y="120" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="400.0" y="157.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Model maps each record</text>
+<path d="M400 184 L400 236" fill="none" stroke="#bf1370" stroke-width="2" stroke-linecap="square" marker-end="url(#aw)"/>
+<rect x="190" y="236" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="400.0" y="262.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Links and vectors</text>
+<text x="400.0" y="284.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">inside the store</text>
+<path d="M400 300 L400 352" fill="none" stroke="#00634d" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="190" y="352" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="400.0" y="389.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Search returns what was written</text>
+<path d="M400 416 L400 468" fill="none" stroke="#00634d" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="190" y="468" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="400.0" y="505.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Reader</text>
+<rect x="990" y="120" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="1200.0" y="157.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Records in</text>
+<path d="M1200 184 L1200 236" fill="none" stroke="#bf1370" stroke-width="2" stroke-linecap="square" marker-end="url(#aw)"/>
+<rect x="990" y="236" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="1200.0" y="262.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Layer holds the links,</text>
+<text x="1200.0" y="284.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">owned and testable</text>
+<path d="M1200 300 L1200 352" fill="none" stroke="#00634d" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="990" y="352" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="1200.0" y="389.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Search over the layer</text>
+<path d="M1200 416 L1200 468" fill="none" stroke="#00634d" stroke-width="2" stroke-linecap="square" marker-end="url(#ar)"/>
+<rect x="990" y="468" width="420" height="64" fill="none" stroke="#032b22" stroke-width="2"/>
+<text x="1200.0" y="505.0" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#032b22">Reader, called when needed</text>
+<text x="800" y="610" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22">Same records. The difference is where the mapping lives.</text>
+</svg>
