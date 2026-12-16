@@ -14,6 +14,8 @@ reading_time = 11
 author = "Zubin J"
 +++
 
+*Part 2 of a short series on agent memory: the mapping. Part 1 is [Agents need a memory OS. A vector index is one part of it.](https://blog.bifunctional.xyz/posts/vector-search-finds-what-looks-similar/), about the index.*
+
 Ask a memory-backed agent what a supplier was paid last quarter, and it answers from whatever its store could find. Whether that answer is right depends on a step most people never look at: the moment the record was written.
 
 Most memory tools for agents work the same way. They turn each piece of text into a vector, a list of numbers that places the text near similar text. Some also build a graph of people, companies and events on top. At question time they search that store and hand the results to a language model, which writes the answer.

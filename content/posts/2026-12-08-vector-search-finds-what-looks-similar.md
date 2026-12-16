@@ -14,6 +14,8 @@ reading_time = 6
 author = "Zubin J"
 +++
 
+*Part 1 of a short series on agent memory: the index. Part 2 is [The vector step is where agent memory goes wrong](https://blog.bifunctional.xyz/posts/vector-step-agent-memory/), about the mapping.*
+
 *A vector index answers "what looks like this?" An agent has to answer "what was true when I asked?" Those are different questions, and most memory stacks only answer the first.*
 
 Ask a memory-backed agent which rule applied on a given date. It will usually find a rule. It may even find the right document. Then it picks the passage that reads most like the question, and that passage may have stopped applying last spring.
