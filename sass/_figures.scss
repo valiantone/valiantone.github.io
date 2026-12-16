@@ -439,3 +439,35 @@
   }
 }
 
+/* Inline SVG figures: one light and one dark drawing, swapped by the theme toggle. */
+.prose .fig-inline {
+  margin: 2.25rem 0;
+}
+/* Let the drawings run wider than the text column on large screens so labels stay readable. */
+@media (min-width: 900px) {
+  .prose .fig-inline {
+    width: min(1040px, calc(100vw - 4rem));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+/* On phones, keep the drawing at a readable size and let it scroll sideways. */
+.prose .fig-inline .fig-art-wrap {
+  overflow-x: auto;
+}
+.prose .fig-inline .fig-art-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+.prose .fig-inline .fig-art-wrap .fig-dark { display: none; }
+html[data-theme="dark"] .prose .fig-inline .fig-art-wrap .fig-light { display: none; }
+html[data-theme="dark"] .prose .fig-inline .fig-art-wrap .fig-dark { display: block; }
+.prose .fig-inline figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(var(--color-text-base), 0.72);
+}
