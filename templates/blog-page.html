@@ -74,7 +74,7 @@
       <div class="post-meta">
         <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%b %-d, %Y") }}</time>
         <span>·</span>
-        <span>{{ page.reading_time }} min read</span>
+        <span>{{ page.extra.reading_time | default(value=page.reading_time) }} min read</span>
         <span>·</span>
         <span>by {{ author }}</span>
       </div>
