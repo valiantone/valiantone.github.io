@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="Calls per history and the Cognee swing between two model stacks">
+<defs>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffafda"/><stop offset="100%" stop-color="#40ffb5"/></linearGradient>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#ffafda"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#40ffb5"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#032b22"/>
+<line x1="800" y1="24" x2="800" y2="676" stroke="url(#hair)" stroke-width="1.5"/>
+<text x="400" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Calls per history</text>
+<text x="1200" y="62" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="30" fill="#efede7">Same tool, two model stacks</text>
+<g transform="translate(1532,54)" fill="none" stroke="#efede7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -8 L 0 10"/><path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/><path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/><path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/><path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/><path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/><path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/><circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/><circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/></g>
+<text x="60" y="175" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">Cognee, default</text>
+<rect x="290" y="153" width="50.9" height="34" fill="#ffafda"/>
+<rect x="340.9" y="153" width="249.1" height="34" fill="#efede7" fill-opacity="0.35"/>
+<text x="602.0" y="175" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">48 chat / 235 embed</text>
+<text x="60" y="255" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">Cognee, matched</text>
+<rect x="290" y="233" width="51.9" height="34" fill="#ffafda"/>
+<rect x="341.9" y="233" width="199.3" height="34" fill="#efede7" fill-opacity="0.35"/>
+<text x="553.2367491166078" y="255" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">49 chat / 188 embed</text>
+<text x="60" y="335" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">Mem0, matched</text>
+<rect x="290" y="313" width="50.9" height="34" fill="#ffafda"/>
+<rect x="340.9" y="313" width="146.3" height="34" fill="#efede7" fill-opacity="0.35"/>
+<text x="499.17314487632507" y="335" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">48 chat / 138 embed</text>
+<text x="60" y="415" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">OpenViking</text>
+<rect x="290" y="393" width="110.2" height="34" fill="#ffafda"/>
+<rect x="400.2" y="393" width="231.1" height="34" fill="#efede7" fill-opacity="0.35"/>
+<text x="643.3427561837456" y="415" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">104 chat / 218 embed</text>
+<text x="60" y="495" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">HotMem</text>
+<rect x="290" y="473" width="3" height="34" fill="#efede7"/>
+<text x="304" y="495" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">0 (embeds locally)</text>
+<rect x="60" y="552" width="14" height="14" fill="#ffafda"/>
+<text x="84" y="564" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">chat calls</text>
+<rect x="300" y="552" width="14" height="14" fill="#efede7" fill-opacity="0.35"/>
+<text x="324" y="564" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">embedding calls</text>
+<line x1="960" y1="560" x2="1500" y2="560" stroke="#efede7" stroke-width="1.5"/>
+<rect x="1010" y="193.7" width="150" height="366.3" fill="#ffafda"/>
+<rect x="1250" y="367.7" width="150" height="192.3" fill="none" stroke="#efede7" stroke-width="2"/>
+<text x="1085" y="181.68" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="18" fill="#efede7">96%</text>
+<text x="1325" y="355.72" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="18" fill="#efede7">51%</text>
+<text x="1085" y="592" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Default models</text>
+<text x="1085" y="614" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Luna +</text>
+<text x="1085" y="636" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">OpenAI embeddings</text>
+<text x="1325" y="592" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Matched models</text>
+<text x="1325" y="614" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">gpt-oss-120b +</text>
+<text x="1325" y="636" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="14" fill="#efede7">Titan embeddings</text>
+<text x="800" y="668" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="13" fill="#efede7">Both models changed between the two bars, so the swing cannot be pinned on one.</text>
+<text x="800" y="690" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="13" fill="#efede7">Source: our benchmark run, 500 histories. Calls are proxy totals divided by 500.</text>
+</svg>
