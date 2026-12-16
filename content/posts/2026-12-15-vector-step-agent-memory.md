@@ -12,6 +12,7 @@ tags = ["agent-memory", "vector-search", "graph-rag", "benchmarks", "ai-agents"]
 featured = false
 reading_time = 11
 author = "Zubin J"
+mirror = ["devto"]
 +++
 
 *Part 2 of a short series on agent memory: the mapping. Part 1 is [Agents need a memory OS. A vector index is one part of it.](https://blog.bifunctional.xyz/posts/vector-search-finds-what-looks-similar/), about the index.*
