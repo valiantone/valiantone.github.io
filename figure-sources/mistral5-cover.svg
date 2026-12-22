@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="You cannot rerun 60% of the index: Mistral 5 Flash and Nano, on my own tests" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="hairlineGrad" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="1120" y2="0">
+<stop offset="0%" stop-color="#ffafda"/>
+<stop offset="100%" stop-color="#9fe3c8"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="630" fill="#efede7"/>
+<g transform="translate(1102, 68)" fill="none" stroke="#032b22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 0 -8 L 0 10"/>
+<path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/>
+<path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/>
+<path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/>
+<path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/>
+<path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/>
+<path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/>
+<circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/>
+<circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/>
+</g>
+<text font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="86" letter-spacing="-1" fill="#032b22" x="80" y="166">You cannot rerun 60% of the index</text>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="30" fill="#032b22" x="80" y="228">Mistral 5 Flash and Nano, on my own tests</text>
+<rect fill="#bf1370" x="80" y="292" width="624" height="88"/>
+<rect fill="none" stroke="#032b22" stroke-width="2" x="704" y="292" width="416" height="88"/>
+<g>
+<circle cx="704" cy="380" r="8" fill="#efede7" stroke="#032b22" stroke-width="2"/>
+<circle cx="704" cy="380" r="3" fill="#ffafda"/>
+</g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="28" fill="#032b22" x="80" y="428" text-anchor="start">private tests 60%</text>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="28" fill="#032b22" x="1120" y="428" text-anchor="end">the rest 40%</text>
+<line x1="80" y1="518" x2="1120" y2="518" stroke="url(#hairlineGrad)" stroke-width="1.5"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="22" fill="#032b22" x="80" y="564">Frequently Bayesian · Zubin J</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="Cost of 1,000 correct answers: horizontal bar chart comparing nine AI models from $0 to $3, showing promotional paid price and list price for Mistral 5 Nano and Mistral 5 Flash" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="hairlineGrad" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="648">
+<stop offset="0%" stop-color="#ffafda"/>
+<stop offset="100%" stop-color="#9fe3c8"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#efede7"/>
+<text font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="32" fill="#032b22" x="800" y="62" text-anchor="middle">Cost of 1,000 correct answers</text>
+<g transform="translate(1532, 54)" fill="none" stroke="#032b22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 0 -8 L 0 10"/>
+<path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/>
+<path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/>
+<path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/>
+<path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/>
+<path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/>
+<path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/>
+<circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/>
+<circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/>
+</g>
+<g>
+<rect x="572" y="92" width="22" height="12" fill="#bf1370"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="604" y="103">paid, 50% promotion</text>
+<rect x="842" y="93" width="16" height="10" fill="#efede7" stroke="#bf1370" stroke-width="2"/>
+<rect x="864" y="93" width="16" height="10" fill="#efede7" stroke="#032b22" stroke-width="2"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="890" y="103">list price</text>
+</g>
+<g>
+<line x1="736" y1="136" x2="736" y2="576" stroke="#032b22" stroke-width="1" opacity="0.1"/>
+<line x1="1076" y1="136" x2="1076" y2="576" stroke="#032b22" stroke-width="1" opacity="0.1"/>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="157" text-anchor="end">Mistral 5 Nano</text>
+<rect fill="#bf1370" x="396" y="141" width="170" height="22"/>
+<rect fill="#efede7" stroke="#bf1370" stroke-width="2" x="567" y="142" width="168" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="752" y="157">
+<tspan>$0.50</tspan><tspan > / </tspan><tspan>$1.00</tspan>
+</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="203" text-anchor="end">gpt-oss-120b*</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="188" width="168" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="582" y="203">$0.50</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="249" text-anchor="end">DeepSeek V4.1 Flash 1214</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="234" width="202" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="616" y="249">$0.60</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="295" text-anchor="end">Mistral 5 Flash</text>
+<rect fill="#bf1370" x="396" y="279" width="306" height="22"/>
+<rect fill="#efede7" stroke="#bf1370" stroke-width="2" x="703" y="280" width="304" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="1024" y="295">
+<tspan>$0.90</tspan><tspan > / </tspan><tspan>$1.80</tspan>
+</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="341" text-anchor="end">DeepSeek V4.1 Flash 1017</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="326" width="304" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="718" y="341">$0.90</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="387" text-anchor="end">Qwen4 35B</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="372" width="440" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="854" y="387">$1.30</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="433" text-anchor="end">Nemotron 3 Super</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="418" width="712" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="1126" y="433">$2.10</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="479" text-anchor="end">GLM-5.3 Flash</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="464" width="916" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="1330" y="479">$2.70</text>
+</g>
+<g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="372" y="525" text-anchor="end">Gemma 4 31B*</text>
+<rect fill="#efede7" stroke="#032b22" stroke-width="2" x="397" y="510" width="950" height="20"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#032b22" x="1364" y="525">$2.80</text>
+</g>
+<line x1="396" y1="136" x2="396" y2="576" stroke="url(#hairlineGrad)" stroke-width="1.5"/>
+<g>
+<line x1="396" y1="576" x2="1416" y2="576" stroke="#032b22" stroke-width="1" opacity="0.35"/>
+<line x1="396" y1="570" x2="396" y2="582" stroke="#032b22" stroke-width="1" opacity="0.5"/>
+<line x1="736" y1="570" x2="736" y2="582" stroke="#032b22" stroke-width="1" opacity="0.5"/>
+<line x1="1076" y1="570" x2="1076" y2="582" stroke="#032b22" stroke-width="1" opacity="0.5"/>
+<line x1="1416" y1="570" x2="1416" y2="582" stroke="#032b22" stroke-width="1" opacity="0.5"/>
+<circle cx="736" cy="576" r="2.5" fill="#ffafda"/>
+<circle cx="1076" cy="576" r="2.5" fill="#ffafda"/>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="396" y="606" text-anchor="middle">$0</text>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="736" y="606" text-anchor="middle">$1</text>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="1076" y="606" text-anchor="middle">$2</text>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="1416" y="606" text-anchor="middle">$3</text>
+</g>
+<text font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#032b22" x="396" y="656">* Incomplete runs, so these two are rough.</text>
+</svg>

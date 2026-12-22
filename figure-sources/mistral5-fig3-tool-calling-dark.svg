@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="Tool-calling scores of ten models with 95 percent intervals">
+<defs>
+<linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="630"><stop offset="0%" stop-color="#ffafda"/><stop offset="100%" stop-color="#40ffb5"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1600" height="700" fill="#032b22"/>
+<text x="800" y="56" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="32" fill="#efede7">Tool calling: requests right, of 40</text>
+<line x1="420.0" y1="92" x2="420.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="420.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">50%</text>
+<line x1="612.0" y1="92" x2="612.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="612.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">60%</text>
+<line x1="804.0" y1="92" x2="804.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="804.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">70%</text>
+<line x1="996.0" y1="92" x2="996.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="996.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">80%</text>
+<line x1="1188.0" y1="92" x2="1188.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="1188.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">90%</text>
+<line x1="1380.0" y1="92" x2="1380.0" y2="592" stroke="#efede7" stroke-opacity="0.18" stroke-width="1"/>
+<text x="1380.0" y="618" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="16" fill="#efede7">100%</text>
+<text x="60" y="124" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">Gemma 4 31B</text>
+<line x1="998.6" y1="118" x2="1330.4" y2="118" stroke="#efede7" stroke-width="2"/>
+<circle cx="1236.0" cy="118" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="124" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">37</text>
+<text x="60" y="174" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" font-weight="600" fill="#efede7">Mistral 5 Flash</text>
+<line x1="878.6" y1="168" x2="1275.2" y2="168" stroke="#ffafda" stroke-width="4"/>
+<circle cx="1140.0" cy="168" r="9" fill="#ffafda" stroke="#ffafda" stroke-width="2"/>
+<text x="1480" y="174" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" font-weight="600" fill="#efede7">35</text>
+<text x="60" y="224" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" font-weight="600" fill="#efede7">Mistral 5 Nano</text>
+<line x1="878.6" y1="218" x2="1275.2" y2="218" stroke="#ffafda" stroke-width="4"/>
+<circle cx="1140.0" cy="218" r="9" fill="#ffafda" stroke="#ffafda" stroke-width="2"/>
+<text x="1480" y="224" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" font-weight="600" fill="#efede7">35</text>
+<text x="60" y="274" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">GLM-5.3 Flash</text>
+<line x1="878.6" y1="268" x2="1275.2" y2="268" stroke="#efede7" stroke-width="2"/>
+<circle cx="1140.0" cy="268" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="274" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">35</text>
+<text x="60" y="324" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">gpt-oss-120b</text>
+<line x1="878.6" y1="318" x2="1275.2" y2="318" stroke="#efede7" stroke-width="2"/>
+<circle cx="1140.0" cy="318" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="324" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">35</text>
+<text x="60" y="374" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">Nemotron 3 Super</text>
+<line x1="821.8" y1="368" x2="1244.4" y2="368" stroke="#efede7" stroke-width="2"/>
+<circle cx="1092.0" cy="368" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="374" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">34</text>
+<text x="60" y="424" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">Mistral Large 4</text>
+<line x1="766.6" y1="418" x2="1212.1" y2="418" stroke="#efede7" stroke-width="2"/>
+<circle cx="1044.0" cy="418" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="424" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">33</text>
+<text x="60" y="474" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">Qwen4 35B</text>
+<line x1="766.6" y1="468" x2="1212.1" y2="468" stroke="#efede7" stroke-width="2"/>
+<circle cx="1044.0" cy="468" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="474" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">33</text>
+<text x="60" y="524" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">DeepSeek V4.1 Flash 1214</text>
+<line x1="766.6" y1="518" x2="1212.1" y2="518" stroke="#efede7" stroke-width="2"/>
+<circle cx="1044.0" cy="518" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="524" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">33</text>
+<text x="60" y="574" text-anchor="start" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">DeepSeek V4.1 Flash 1017</text>
+<line x1="712.7" y1="568" x2="1178.4" y2="568" stroke="#efede7" stroke-width="2"/>
+<circle cx="996.0" cy="568" r="9" fill="#032b22" stroke="#efede7" stroke-width="2"/>
+<text x="1480" y="574" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="19" fill="#efede7">32</text>
+<text x="800" y="652" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">Dot: share of requests right in most runs. Line: 95% interval. All lines overlap.</text>
+<text x="800" y="682" text-anchor="middle" font-family="'IBM Plex Mono', Menlo, monospace" font-size="15" fill="#efede7">Source: our test, 24 shop tools, 40 requests, 5 runs each (3 for Large 4), 21 and 22 December 2026.</text>
+<g transform="translate(1532,54)" fill="none" stroke="#efede7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -8 L 0 10"/><path d="M 0 -8 C -3 -15, -7 -17, -9 -16"/><path d="M 0 -8 C 3 -15, 7 -17, 9 -16"/><path d="M 0 -4 C -12 -14, -22 -10, -18 0 C -14 6, -4 3, 0 0"/><path d="M 0 -4 C 12 -14, 22 -10, 18 0 C 14 6, 4 3, 0 0"/><path d="M 0 1 C -10 2, -16 10, -10 14 C -5 16, -2 9, 0 6"/><path d="M 0 1 C 10 2, 16 10, 10 14 C 5 16, 2 9, 0 6"/><circle cx="-10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/><circle cx="10" cy="-4" r="1.5" fill="#ffafda" stroke="none"/></g>
+</svg>
