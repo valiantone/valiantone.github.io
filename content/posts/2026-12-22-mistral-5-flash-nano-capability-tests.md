@@ -39,9 +39,9 @@ Artificial Analysis, whose Intelligence Index is the scoreboard Mistral had quot
 
 First of six became fifth of six, in about a day.
 
-Before anyone lights a torch: the new exam flattened everybody. The best score by any model fell from 77% to 35.2%. The two tests ask for different things, and down at 2% the gaps are too thin to rank anyone by. Flash didn't get worse at physics on Friday. But "best open model at physics" turned out to need a second half to the sentence: "on this exam".
+Before anyone lights a torch: the new exam flattened everybody. The best score by any model fell from 77% to 35.2%. The two tests ask for different things, and down at 2% the gaps are too thin to rank anyone by. Flash didn't get worse at physics on Friday. But "best open model at physics" turned out to be missing three words: "on this exam".
 
-That is the trouble with this launch, and with nearly every AI launch. I found no sign that anyone cheated. I found a page full of victories, and a lot of them I had no way to check.
+That is the trouble with this launch and, I suspect, with most AI launches. I found no sign that anyone cheated. I found a page full of victories, and a lot of them I had no way to check.
 
 So I checked what I could.
 
@@ -154,7 +154,7 @@ I can't be smug about it. I made the same mistake.
 
 ## What $3.40 buys
 
-My laboratory had a spending cap of $5. Between 18 and 22 December, I ran Flash and Nano against the open models I could already use. For each test, the questions, the scoring and the rules for reading the result were written down and committed before the full run. Code did all the scoring. No model graded another model's homework.
+The announcement says that testing and benchmarking the models is allowed, so I took Mistral up on it. My laboratory had a spending cap of $5. Between 18 and 22 December, I ran Flash and Nano against the open models I could already use. For each test, the questions, the scoring and the rules for reading the result were written down and committed before the full run. Code did all the scoring. No model graded another model's homework.
 
 | Test | Size | What it asks |
 |---|---|---|
@@ -449,13 +449,13 @@ Then the announcement kept talking.
 
 Mistral says Flash is "clearly outperforming every US-built open-weight model".
 
-Start with Mistral's own chart. The closest US rival there is Amazon Ergo, at 38.0 against 40.4 for Flash. That's a lead of 2.4 points. On the new version it's 37 against 35. It is a lead. "Clearly" is doing some heavy lifting.
+Start with Mistral's own chart. The closest US rival there is Amazon Ergo, at 38.0 against 40.4 for Flash. The gap is 2.4 points. On the new version it's 37 against 35. That's a lead. The adverb is extra.
 
 There's a footnote to "US-built", too. Mistral says it pre-trained these models together with the team behind Nemotron, which belongs to NVIDIA, in California. Mistral did the post-training. It says so openly, with thanks. But if you were planning to wave a European flag over Flash, check the stitching.
 
 Now my numbers. Here is everyone on the four general tests. The sandbox column counts single runs, three for each goal.
 
-| Model | Public (75) | Fresh (20) | Sandbox runs (36) | Tools (40) |
+| Model | Public (75) | Fresh (20) | Sandbox (36) | Tools (40) |
 |---|---|---|---|---|
 | **Mistral 5 Flash** | 67 | 15 | 36 | 35 |
 | **Mistral 5 Nano** | 64 | 15 | 35 | 35 |
@@ -488,7 +488,7 @@ The other three tests showed no clear lead over the US models that I can credit 
 
 ## The number that fooled me
 
-This is where I stop pointing at other people's charts.
+I've been hard on Mistral's numbers. It's only fair to show you mine.
 
 Tool calling is where a model stops talking and does something. You hand it a list of functions, such as "find order" or "cancel order". It has to pick the right one and fill in the details. If you build agents, this matters more than contest math.
 
@@ -636,11 +636,11 @@ The most common mistake was a polite one. Asked to cancel an order, a model woul
 
 If I had stopped after round one, I'd have published two wrong conclusions, both backed by real numbers.
 
-Now go back to Mistral's page. On one of its internal benchmarks, 301 long tasks scored against its own rubric, Flash beats Large 4 by 45 points. That may be completely right. Those tasks are different from mine, and there are a lot more of them. But I have held a large private gap between those same two models in my own hands, and watched it all but vanish when the tools changed. I could find that out because I could run the second test. For theirs, you can't.
+Now go back to Mistral's page. On one of its internal benchmarks, 301 long tasks scored against its own rubric, Flash beats Large 4 by 45 points. That may be completely right. Those tasks are different from mine, and there are a lot more of them. But I have held a large private gap between those same two models in my own hands, and watched it all but vanish when the tools changed. I could find that out because I could run a second test. With theirs, I can't.
 
-## The bargain has an expiry date
+## The bargain ends on New Year's Eve
 
-Mistral says Nano delivers more intelligence per dollar than any open model today. Until New Year's Eve, on my tests, it comes close.
+Mistral says Nano delivers more intelligence per dollar than any open model today. On my tests, that's nearly true, for as long as the sale lasts.
 
 I paid half price for both Mistral models. OpenRouter, the service I used to reach them, had a 50% discount that ends on 31 December 2026. The model pages I checked on 22 December showed the discount but not the end date.
 
@@ -868,8 +868,6 @@ At the sale price, Nano shares the cheapest spot. At list price it costs more pe
 
 The sale flattered me as well. I had predicted that Flash would cost at most one eighth of Large 4 per correct answer on my private tests. At the price I paid, it passed on all three. At list price it would have failed on two. If you compare models during a promotion, do the math twice.
 
-Two details for anyone who wants to check mine. OpenRouter also offers a second, cheaper endpoint for both models, which I didn't use. By my calculation, at its undiscounted price Nano would still cost more per correct answer than DeepSeek 1214 and gpt-oss. And the host matters: the same DeepSeek 1017 tokens cost about 6.5 times more at the first provider I used than at the second. The table uses the cheaper one.
-
 ## The case against me
 
 If I were Mistral, I'd start here. You can't check my numbers either. The test files and raw results are in a private repository, and I'm not publishing them with this post. After several thousand words about locked rooms, I'm aware of how that sounds. Treat this as one person's report. The method is at the end, so you can run something similar yourself.
@@ -899,8 +897,6 @@ We could ask for more, and none of it is expensive. When a lab shows you a chart
 
 Then stop waiting for the answers and write your own exam. Take 40 real requests from your own work. Write down the correct answer to each one before you run anything. Run every model several times. Then do it all again with a second set, because the first set may only be telling you about itself. That second set cost me my best headline. It was cheap at the price.
 
-By the way, the announcement says that testing and benchmarking the models is allowed. I'm holding them to that.
-
 The labs have the GPUs, the charts and the chonks. You have the work. Grade them on it.
 
 ## How I measured
@@ -912,13 +908,14 @@ The labs have the GPUs, the charts and the chonks. You have the work. Grade them
 - **Intervals.** Wilson 95% intervals. Repeated runs of the same goal are not independent, so for the sandbox I trust the goals more than the runs.
 - **Paired comparisons.** Exact McNemar test. Flash against DeepSeek 1214 was planned: 6 to 6, p = 1.000. The US comparisons were made after the fact: p = 0.012 for gpt-oss and Nemotron, p = 0.0003 for Gemma, before correcting for seven comparisons.
 - **Cost.** What OpenRouter billed, including repeated calls, divided by the number of correct answers. The list-price column doubles the Mistral figures, which matches Mistral's published prices.
+- **Endpoints.** OpenRouter also offers a second, cheaper endpoint for both models, which I didn't use. By my calculation, at its undiscounted price Nano would still cost more per correct answer than DeepSeek 1214 and gpt-oss. The host matters too: the same DeepSeek 1017 tokens cost about 6.5 times more at the first provider I used than at the second. The cost table uses the cheaper one.
 - **Private tests.** Seven further tests used my own material, with DeepSeek 1017 on another host. This post uses them only where it says so.
 
 ## Sources
 
-1. Artificial Analysis. *Announcing Artificial Analysis Intelligence Index v5.1*, 18 December 2026. Scores, private test sets and weights. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>
-2. Artificial Analysis. *Mistral 5 Flash*, model page. <https://artificialanalysis.ai/models/mistral-5-0-flash>
-3. Mistral AI. *Mistral 5. Nano and Flash*, 17 December 2026. Claims, charts, sizes and list prices. <https://mistral.ai/news/mistral-5>
-4. Mistral AI. *Mistral 5 Flash Preview*, model card. <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview>
-5. OpenRouter. *Mistral 5 Flash* and *Mistral 5 Nano*, prices read on 22 December 2026. <https://openrouter.ai/mistralai/mistral-5-flash> and <https://openrouter.ai/mistralai/mistral-5-nano>
-6. Artificial Analysis. *FrontierPhysics Benchmark*, scores read on 23 December 2026. <https://artificialanalysis.ai/evaluations/frontierphysics>
+1. Artificial Analysis. *Announcing Artificial Analysis Intelligence Index v5.1*, 18 December 2026. Scores, private test sets and weights. [Read the article](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1)
+2. Artificial Analysis. *Mistral 5 Flash*, model page. [See the model page](https://artificialanalysis.ai/models/mistral-5-0-flash)
+3. Mistral AI. *Mistral 5. Nano and Flash*, 17 December 2026. Claims, charts, sizes and list prices. [Read the announcement](https://mistral.ai/news/mistral-5)
+4. Mistral AI. *Mistral 5 Flash Preview*, model card. [See the model card](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)
+5. OpenRouter. *Mistral 5 Flash* and *Mistral 5 Nano*, prices read on 22 December 2026. [Flash](https://openrouter.ai/mistralai/mistral-5-flash) and [Nano](https://openrouter.ai/mistralai/mistral-5-nano)
+6. Artificial Analysis. *FrontierPhysics Benchmark*, scores read on 23 December 2026. [See the scores](https://artificialanalysis.ai/evaluations/frontierphysics)
