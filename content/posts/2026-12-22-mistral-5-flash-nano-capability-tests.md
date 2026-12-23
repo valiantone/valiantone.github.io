@@ -36,11 +36,11 @@ Artificial Analysis, whose Intelligence Index is the scoreboard Mistral had quot
 | Amazon Ergo | 38 | 1.4% |
 | Inkling 2 Small | 35 | 2.5% |
 
-*Old scores from Mistral's announcement. New scores from [Artificial Analysis](https://artificialanalysis.ai/evaluations/frontierphysics), read on 23 December. Mistral's chart doesn't say which DeepSeek release it used. The new score is for release 1214.*
+*Old scores from Mistral's announcement. New scores from [Artificial Analysis](https://artificialanalysis.ai/evaluations/frontierphysics), read on 23 December. Both DeepSeek scores are for release 1214.*
 
 First of six became fifth of six, in about a day.
 
-Before anyone lights a torch: the new exam flattened everybody. The best score by any model fell from 77% to 35.2%. The two tests ask for different things, and down at 2% the gaps are too thin to rank anyone by. Flash didn't get worse at physics on Friday. But "best open model at physics" turned out to be missing three words: "on this exam".
+Before anyone lights a torch: the new exam flattened everybody. The best score by any model fell from 77% to 35.2%. The two tests ask for different things, and down at 2% the gaps are too thin to rank anyone by. Flash didn't get worse at physics on Friday. But Mistral's claim began with two words, "On CritPt", and they were carrying all of it.
 
 That is the trouble with this launch and, I suspect, with most AI launches. I found no sign that anyone cheated. I found a page full of victories, and a lot of them I had no way to check.
 
