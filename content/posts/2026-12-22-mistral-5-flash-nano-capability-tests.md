@@ -878,7 +878,7 @@ The rest of the charge sheet:
 
 - **Both Mistral models are previews.** Later versions may behave differently.
 - **The samples are small.** With 12 to 75 items per test, only a large gap would show clearly.
-- **An AI assistant wrote some of the tests.** It wrote the shop tools and requests, the sandbox goals and the program that generated the fresh problems. The expected answers were fixed before the runs and scored by code, but the choice of tasks can still carry a bias.
+- **My AI assistant works for a competitor.** I used Claude, made by Anthropic, which competes with Mistral. It helped me write this post, and it wrote some of the tests: the shop tools and requests, the sandbox goals and the program that generated the fresh problems. No Claude model was among the ones I tested. The expected answers were fixed before the runs and scored by code, but the choice of tasks can still carry a bias.
 - **Public questions may be in training data.** MMLU-Pro and AIME 2025 have been online for a long time. The fresh problems are a partial check, not a cure.
 - **I used default settings.** The index uses maximum reasoning. I also ran everything at temperature 0, while Mistral's model card recommends 1.0. Either choice could move the scores.
 - **Output limits shaped some results.** On the public benchmarks I repeated cut-off answers with a higher limit, a rule I added after the first run and before the repeat. Before that, Flash had 63 and DeepSeek 1017 had 62.
