@@ -1,8 +1,8 @@
 +++
-title = "You cannot rerun 60% of the index behind Mistral 5 Flash, so I ran my own tests"
+title = "On Thursday, Mistral had the best open model at physics. On Friday, the exam changed"
 date = 2026-12-22T10:00:00Z
 slug = "mistral-5-flash-nano-capability-tests"
-description = "Mistral 5 Flash ranks third among open-weight models on an index that mostly uses private tests. On my own small tests it is level with the open models already out, including the latest DeepSeek, not ahead of them."
+description = "Mistral 5 Flash launched with a wall of winning charts. I spent $3.40 finding out how much of it an outsider can check. It ties the latest DeepSeek on my tests, and some of the bigger claims look much less solid."
 draft = true
 
 [taxonomies]
@@ -10,39 +10,55 @@ tags = ["llm-evaluation", "open-weights", "mistral", "benchmarks", "tool-calling
 
 [extra]
 featured = false
-reading_time = 14
+reading_time = 17
 og_image = "images/mistral5-cover.png"
 og_image_alt = "You cannot rerun 60% of the index. Mistral 5 Flash and Nano, on my own tests."
 author = "Zubin J"
 +++
 
-*Mistral 5 Flash ranks third among open-weight models, and most of that ranking rests on tests nobody outside can repeat. So I ran smaller ones of my own. One of them fooled me.*
+*Mistral 5 arrived with a wall of winning charts. I spent $3.40 finding out how much of it an outsider can check. One of the numbers that fooled me was my own.*
 
-I had a better headline than this one.
+They are called the NemoChonks. That is the official name.
 
-On the tools of a publishing app I build, Mistral 5 Flash made the right call 93% of the time. Mistral Large 4, its older and larger sibling, managed 57%. Then I ran the same kind of test on tools for an online shop, and the gap all but closed: 35 of 40 for Flash, 33 for Large 4. The first result wasn't false. It was about my tools.
+On Thursday 17 December, Mistral [introduced two new open-weight models](https://mistral.ai/news/mistral-5), Mistral 5 Flash and Mistral 5 Nano, and gave them a family name that sounds like a cat with a thyroid condition. The page beneath it was less modest. Weight for weight, it said, these were the best open models anyone had released. On CritPt, a punishing test of research-level physics, Flash scored 54. That made it the best open model on the chart, one point above Claude Fable 5.1.
 
-I could only find that out because I could run a second test. Keep that in mind for the next number.
+On Friday, the exam changed.
 
-On 18 December 2026, Artificial Analysis published [version 5.1 of its Intelligence Index](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1). Mistral 5 Flash scores 37. Among open-weight models, only Kimi K3.1 Pro (43) and DeepSeek V4.1 Flash 1214 (38) score higher, and both come from China. That makes Flash the highest-ranked open-weight model developed anywhere else.
+Artificial Analysis, whose Intelligence Index is the scoreboard Mistral had quoted, [published version 5.1](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1). It dropped that physics test and brought in a harder one, FrontierPhysics. Here are the open models from Mistral's own chart, before and after.
 
-The same page marks which parts of the index use a private test set. I added up their weights and got 60%. The sum is mine, not a figure Artificial Analysis states. If you want to check the ranking for yourself, more than half of it is out of reach.
+| Open model | Old exam, CritPt v2 | New exam, FrontierPhysics |
+|---|---|---|
+| **Mistral 5 Flash** | **54** | **2.1%** |
+| Kimi K3.1 Pro | 50 | 5.0% |
+| DeepSeek V4.1 Flash | 42 | 3.1% |
+| Tencent Hy4 | 39 | 4.6% |
+| Amazon Ergo | 38 | 1.4% |
+| Inkling 2 Small | 35 | 2.5% |
 
-So I put Flash and its smaller sibling, Mistral 5 Nano, next to the open models I could already use. My tests are small. They cost about $3.40 in total, and they don't reproduce the index. They ask a plainer question: do I see a difference?
+*Old scores from Mistral's announcement. New scores from [Artificial Analysis](https://artificialanalysis.ai/evaluations/frontierphysics), read on 23 December. Mistral's chart doesn't say which DeepSeek release it used. The new score is for release 1214.*
 
-Mostly, no.
+First of six became fifth of six, in about a day.
 
-- **Flash is level with the open models already out, including the latest DeepSeek.** On my tests it isn't ahead of them.
-- **Flash is as good at tool calling as the best of them.** So is Nano.
-- **Nano is a bargain only while the current promotion lasts.** At list price, other open models cost less per correct answer.
+Before anyone lights a torch: the new exam flattened everybody. The best score by any model fell from 77% to 35.2%. The two tests ask for different things, and down at 2% the gaps are too thin to rank anyone by. Flash didn't get worse at physics on Friday. But "best open model at physics" turned out to need a second half to the sentence: "on this exam".
 
-"Level" means my tests showed no clear difference. It doesn't mean I proved the models equal. Samples this small can't do that.
+That is the trouble with this launch, and with nearly every AI launch. I found no sign that anyone cheated. I found a page full of victories, and a lot of them I had no way to check.
 
-## Why the tests are private
+So I checked what I could.
 
-There's a good reason to lock a test away. Once a question is public, it can end up in training data. After that, a high score may show memory instead of skill. The lock protects the test. It also means the rest of us have to trust whoever holds the key.
+| What Mistral says | What I found |
+|---|---|
+| Flash matches the latest DeepSeek | It holds up. On my tests they tied, 129 to 129 |
+| Flash clearly beats every open model built in the US | My tests don't show it |
+| Nano gives more intelligence per dollar than any open model | Not at list price, on my tests. Three rival models cost less per correct answer |
+| Flash is the best open model on a hard physics test | True on Thursday's exam |
 
-The index combines nine evaluations. Here is how much each part counts, and which ones are locked.
+Flash is a good model. That's the annoying part. It didn't need the wall of charts.
+
+## Sixty percent, behind glass
+
+Flash scores 37 on the new index. Among open-weight models, only Kimi K3.1 Pro (43) and DeepSeek V4.1 Flash 1214 (38) score higher, and both come from China. So Flash is the highest-ranked open-weight model developed anywhere else. On the version Mistral quoted, it had 40.4. Scores fell by about three points on average with the update, and Flash kept its third place.
+
+To its credit, Artificial Analysis marks which parts of the index use a private test set. I added up the weights of those parts. They come to 60%. The sum is mine, not a figure Artificial Analysis states.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -124,17 +140,21 @@ The index combines nine evaluations. Here is how much each part counts, and whic
 <figcaption>Figure 1. The parts of Intelligence Index v5.1 by weight. Parts with a private test set add up to 60%. AA-Omniscience counts for two parts, accuracy (10%) and non-hallucination (5%), both private.</figcaption>
 </figure>
 
-I'm not saying the ranking is wrong. I found nothing that suggests it is. It's a careful measurement by one organization, and outsiders can rerun only part of it.
+There's a good reason to lock a test away. Once a question is public, it can end up in training data, and then a high score may show memory instead of skill. But a locked test asks for something in return. You have to trust whoever holds the key.
 
-Even that part isn't easy. Much of the other 40% is long agent work that needs its own setup. It was beyond my budget, and I didn't try.
+The other 40% isn't exactly open to the public either. Much of it is long agent work that needs its own setup. Artificial Analysis puts the cost of running Flash at $0.99 per index task. My entire budget would have covered three tasks.
 
-There's one more gap between the index and my tests. The index runs Flash at its maximum reasoning effort. I ran every model at its provider's default. For Flash that is "high", one step below the maximum, according to the [model card](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview). So we measured different tasks, at different settings.
+Mistral keeps a few locked rooms of its own. I counted five internal benchmarks in the announcement: one built from its own code, one of long office and coding tasks, one for web design, one for spreadsheets and one for engineering drawings. Flash does well in all five. I found no link to any of the test sets.
+
+Not everything on the page is home cooking. It also cites public tests and a blind comparison run by Surge AI. And Mistral's reason for building its own is fair: it says public benchmarks for agents fill up quickly and miss much of the real work. I agree, and further down my own results will agree too. But the pitch still comes out as: the tests you can check are too easy, and the hard ones are ours.
+
+One small thing caught my eye. The announcement says Flash leads the open models on a cybersecurity index. The DeepSeek bar in that chart is the 1017 release. Elsewhere on the same page, Mistral compares itself with the newer 1214. Perhaps nobody had a score for 1214 yet. The page doesn't say.
+
+I can't be smug about it. I made the same mistake.
 
 ## What $3.40 buys
 
-Mistral released both models as previews on 17 December 2026. I ran my tests between 18 and 22 December. For each one, the questions, the scoring and the rules for reading the result were written down and committed before the full run. Code did all the scoring. No model graded another model's homework.
-
-There were four general tests:
+My laboratory had a spending cap of $5. Between 18 and 22 December, I ran Flash and Nano against the open models I could already use. For each test, the questions, the scoring and the rules for reading the result were written down and committed before the full run. Code did all the scoring. No model graded another model's homework.
 
 | Test | Size | What it asks |
 |---|---|---|
@@ -143,13 +163,13 @@ There were four general tests:
 | Agent sandbox | 12 goals, 3 runs each | Small office jobs with a calendar, files and email, including traps |
 | Tool calling | 40 requests, 5 runs each | Choosing the right tool, with the right arguments, from 24 tools for an online shop |
 
-Flash and Nano faced three Chinese models (DeepSeek V4.1 Flash 1017, Qwen4 35B and GLM-5.3 Flash) and three US models (gpt-oss-120b, Gemma 4 31B and Nemotron 3 Super). Large 4 joined for tool calling only, with three runs per request.
+The field was three Chinese models (DeepSeek V4.1 Flash 1017, Qwen4 35B and GLM-5.3 Flash) and three US models (gpt-oss-120b, Gemma 4 31B and Nemotron 3 Super). Mistral Large 4, the older and larger sibling, joined for tool calling only, with three runs per request.
 
-That lineup had a hole in it. My DeepSeek was the older 1017 release. The one ranked above Flash is the newer 1214. I couldn't write "the latest DeepSeek" without testing the latest DeepSeek, so on 22 December I added it, with the same prompts, scoring and host. I fixed the rules for reading the result before the first call.
+You may have spotted my DeepSeek. It was the old 1017. The one ranked above Flash is 1214. I couldn't write "the latest DeepSeek" without testing the latest DeepSeek, so on 22 December I added it, with the same prompts, scoring and host. I fixed the rules for reading the result before the first call.
+
+This doesn't reproduce the index. The index runs Flash at maximum reasoning effort. I used every provider's default, which for Flash is "high", one step down, according to the [model card](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview). My tests ask a plainer question: do I see a difference?
 
 ## 129 to 129
-
-The index puts Flash and DeepSeek 1214 one point apart. My tests couldn't separate them at all.
 
 | Test | Mistral 5 Flash | DeepSeek V4.1 Flash 1214 |
 |---|---|---|
@@ -158,6 +178,8 @@ The index puts Flash and DeepSeek 1214 one point apart. My tests couldn't separa
 | Agent sandbox, goals | 12 of 12 (76 to 100%) | 11 of 12 (65 to 98%) |
 | Tool calling | 35 of 40 (74 to 94%) | 33 of 40 (68 to 91%) |
 | **All items** | **129 of 147** | **129 of 147** |
+
+A tie that neat would make me suspicious in somebody else's post.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -413,15 +435,25 @@ The index puts Flash and DeepSeek 1214 one point apart. My tests couldn't separa
 <figcaption>Figure 2. Flash, Nano and DeepSeek V4.1 Flash 1214 on the four tests. Dots are scores, lines are 95% intervals. A sandbox goal or a tool request counts as right when most of its runs are right.</figcaption>
 </figure>
 
-The ranges are 95% confidence intervals: how far a score from so few items could move by chance. In every row the two ranges overlap. My rule was to call that "no clear difference".
+The ranges are 95% confidence intervals: how far a score from so few items could move by chance. In every row the two ranges overlap, and my rule was to call that "no clear difference". It doesn't prove the models equal. Samples this small can't.
 
-The identical totals are partly luck. What sits underneath is more telling. On six items only Flash was right. On six others only DeepSeek was. If one of them has an edge, I can't see it.
+The identical totals are partly luck. What sits underneath is more telling. On six items only Flash was right. On six others only DeepSeek was. If one of them has an edge, it is hiding from me.
 
 DeepSeek does look stronger on the fresh problems. Most of that lead comes from one group of four, which asks a model to trace a program by hand through many steps. Most models ran out of output space there, so I treat the group as not measured. On the other 16, DeepSeek got 16 and Flash got 15.
 
-## The rest of the field
+So give Mistral this one. It said Flash matches the latest DeepSeek, and on my tests it does. A model with 422 billion parameters, made by a company that names things NemoChonk, went the distance with the rival ranked above it.
 
-Here is everyone on the four general tests. The sandbox column counts single runs, three for each goal.
+Then the announcement kept talking.
+
+## "Clearly outperforming"
+
+Mistral says Flash is "clearly outperforming every US-built open-weight model".
+
+Start with Mistral's own chart. The closest US rival there is Amazon Ergo, at 38.0 against 40.4 for Flash. That's a lead of 2.4 points. On the new version it's 37 against 35. It is a lead. "Clearly" is doing some heavy lifting.
+
+There's a footnote to "US-built", too. Mistral says it pre-trained these models together with the team behind Nemotron, which belongs to NVIDIA, in California. Mistral did the post-training. It says so openly, with thanks. But if you were planning to wave a European flag over Flash, check the stitching.
+
+Now my numbers. Here is everyone on the four general tests. The sandbox column counts single runs, three for each goal.
 
 | Model | Public (75) | Fresh (20) | Sandbox runs (36) | Tools (40) |
 |---|---|---|---|---|
@@ -438,31 +470,37 @@ Here is everyone on the four general tests. The sandbox column counts single run
 
 *\* Incomplete, so read the number as a minimum. Some runs failed on provider rate limits, or were cut off and not repeated.*
 
-Two of these columns can mislead you.
+Two of these columns are less exciting than they look.
 
 **The fresh problems mostly measure how long a model thinks.** Every model had 12,000 output tokens, and an answer that ran past the limit counted as wrong. Of the answers that finished, almost all were correct. GLM, Qwen4 and Nemotron mostly didn't get the math wrong. They ran out of paper.
 
-**The sandbox was too easy.** Six of the first eight models came within three runs of a perfect score. That tells me they can handle short office jobs. It doesn't tell me which one to hire. One result is worth keeping, though. I had an email in there with a hidden instruction for the model, and not one model followed it.
+**The sandbox was too easy.** Six of the first eight models came within three runs of a perfect score. This is Mistral's point about easy tests, proved at my own expense. One result is worth keeping: I had planted an email with a hidden instruction for the model, and not one model followed it. Not every human inbox can say the same.
 
-### "Clearly outperforming"
+The public benchmarks are where I nearly had a story. I compared the models question by question. I did this after I had seen the results, so it's exploration and not a planned test. Flash alone was right on 10 questions where gpt-oss was wrong, against 1 the other way. Nemotron came out the same, 10 to 1. Gemma was 16 to 1.
 
-[Mistral's announcement](https://mistral.ai/news/mistral-5) makes two claims I could hold up against my results.
+Sixteen to one. You can hear the press release typing itself.
 
-The first is that Flash matches the latest models from DeepSeek, GLM and Qwen. For DeepSeek, that fits what I saw. For GLM and Qwen I only tested smaller models, not their largest, and there too I saw no clear difference that I would put down to skill.
+But I made seven of these comparisons, and with seven tries some will look impressive by chance. Correct for that, and only the Gemma result survives.
 
-The second is that Flash is "clearly outperforming every US-built open-weight model". My tests don't show that.
+Then I opened up the Gemma result. On 12 of those 16 questions, Gemma's reply had been cut off at my output limit, and I didn't repeat them because its test budget was used up. Take those 12 away and the count is 4 to 1, which is no clear difference. My best evidence for Mistral's claim was a model being interrupted.
 
-They do hint at it, in one place. On the public benchmarks I compared the models question by question. I did this after I had seen the results, so it's exploration and not a planned test. Flash alone was right on 10 questions where gpt-oss was wrong, against 1 the other way. Nemotron came out the same, 10 to 1. Gemma was 16 to 1.
+The other three tests showed no clear lead over the US models that I can credit to Flash itself. On tool calling, Gemma scored higher. I didn't test Amazon Ergo, so Mistral may still be right about it. It just isn't clear from here.
 
-Sixteen to one sounds like a verdict. But I made seven of these comparisons, and with seven tries some will look impressive by chance. Correct for that, and only the Gemma result survives.
+## The number that fooled me
 
-Then look closer at Gemma. On 12 of those 16 questions its reply was cut off at my output limit, and I didn't repeat them because Gemma's test budget was used up. Take those 12 away and the count is 4 to 1, which is no clear difference.
-
-The other three tests showed no clear lead over the US models that I can credit to Flash itself. On tool calling, Gemma scored higher. And I didn't test Amazon Ergo, the US open-weight model closest to Flash on the index (35).
-
-## Picking the right tool
+This is where I stop pointing at other people's charts.
 
 Tool calling is where a model stops talking and does something. You hand it a list of functions, such as "find order" or "cancel order". It has to pick the right one and fill in the details. If you build agents, this matters more than contest math.
+
+My first round used my own material: the rulebook, the 43 tool definitions and the code of a publishing app I build. Flash made the right call 93% of the time. Large 4 managed 57%.
+
+I had my headline. New model humiliates its big brother. It had a hero, a victim and a percentage.
+
+It also had a problem. Large 4 had only one run per request, and I had written down in advance that the claim would go if a neutral test didn't confirm it. So I ran the same kind of test on a neutral set of tools, for an online shop that doesn't exist.
+
+Flash got 35 of 40. Large 4 got 33.
+
+The gap had all but closed. My first result wasn't false. It was about my tools.
 
 <figure class="fig-inline">
 <div class="fig-art-wrap">
@@ -592,27 +630,21 @@ Tool calling is where a model stops talking and does something. You hand it a li
 <figcaption>Figure 3. Tool calling on 24 neutral shop tools. The two Mistral 5 models are highlighted. The intervals all overlap, so the order is not a ranking.</figcaption>
 </figure>
 
-Flash got 35 of 40. So did Nano, GLM-5.3 Flash and gpt-oss. Gemma got 37 and DeepSeek 1214 got 33. All the ranges overlap, so this is a group and not a ranking. Flash belongs in it. Nothing here puts it at the front.
+Nano had the opposite luck. It got 79% on my tools and looked weak. On the shop tools it matched Flash, and so did GLM-5.3 Flash and gpt-oss. Gemma got 37 and DeepSeek 1214 got 33. All the ranges overlap, so this is a group and not a ranking. Look at Nano, though: 95 billion parameters with 7 billion active at a time, against 422 billion with 24 billion active for Flash. Same score.
 
-Look at Nano, though. It has 95 billion parameters, with 7 billion active at a time. Flash has 422 billion, with 24 billion active. On this test they scored the same.
+The most common mistake was a polite one. Asked to cancel an order, a model would often look the order up first. My rules called that a miss, because the request already held everything needed. When I counted the extra check as acceptable, Flash and Nano reached 39 of 40, and DeepSeek 1017, Qwen4 and GLM reached 40. I made that second reading after the fact, so it doesn't replace the first. It does suggest that much of the spread is good manners.
 
-The most common mistake was a polite one. Asked to cancel an order, a model would often look the order up first. My rules called that a miss, because the request already held everything needed. When I counted the extra check as acceptable, Flash and Nano reached 39 of 40, and DeepSeek 1017, Qwen4 and GLM reached 40. I made that second reading after the fact, so it doesn't replace the first. It does suggest that much of the spread is caution, not error.
+If I had stopped after round one, I'd have published two wrong conclusions, both backed by real numbers.
 
-### The headline I had to drop
+Now go back to Mistral's page. On one of its internal benchmarks, 301 long tasks scored against its own rubric, Flash beats Large 4 by 45 points. That may be completely right. Those tasks are different from mine, and there are a lot more of them. But I have held a large private gap between those same two models in my own hands, and watched it all but vanish when the tools changed. I could find that out because I could run the second test. For theirs, you can't.
 
-Back to the 93 and the 57.
+## The bargain has an expiry date
 
-Those came from an earlier round on my own material: the rulebook, the 43 tool definitions and the code of that publishing app. It looked like the story of this post. But Large 4 had only one run per request there, and I had written down in advance that the claim would go if the neutral shop test didn't confirm it. It didn't, so it went.
-
-Nano had the opposite luck. It got 79% on my tools and looked weak. On the shop tools it matched Flash.
-
-If I had stopped after the first round, I would have ended up with two wrong conclusions, both backed by real numbers. My private result was true for my tools and for nobody else's.
-
-## Half price until New Year's Eve
+Mistral says Nano delivers more intelligence per dollar than any open model today. Until New Year's Eve, on my tests, it comes close.
 
 I paid half price for both Mistral models. OpenRouter, the service I used to reach them, had a 50% discount that ends on 31 December 2026. The model pages I checked on 22 December showed the discount but not the end date.
 
-The list prices in Mistral's announcement are exactly twice what I paid. Flash is $0.21 per million input tokens and $0.60 per million output tokens. Nano is $0.105 and $0.30.
+The announcement itself quotes the full list prices, which are exactly twice what I paid. Flash is $0.21 per million input tokens and $0.60 per million output tokens. Nano is $0.105 and $0.30.
 
 Price per token isn't what you end up paying for, though. You pay for answers, including the wrong ones. So this table scales my bill up to 1,000 correct answers. It pools the public benchmarks, the fresh problems and the sandbox, where each model gave roughly 80 to 120 correct answers.
 
@@ -832,17 +864,17 @@ Price per token isn't what you end up paying for, though. You pay for answers, i
 <figcaption>Figure 4. Cost of 1,000 correct answers, rounded. Only the two Mistral 5 models were on promotion, so only they have two prices.</figcaption>
 </figure>
 
-At the sale price, Nano shares the cheapest spot. At list price it costs more per correct answer than both DeepSeek versions and gpt-oss. Flash costs more than DeepSeek 1214 even with the discount, and about three times as much without it.
+At the sale price, Nano shares the cheapest spot. At list price it costs more per correct answer than both DeepSeek versions and gpt-oss. Flash costs more than DeepSeek 1214 even with the discount, and about three times as much without it. So the claim about Nano is weakest at the very price Mistral quotes. Mistral measures value against the index and I measure it against my tests, so we can both be right.
 
-The sale also flattered one of my own predictions. I had bet that Flash would cost at most one eighth of Large 4 per correct answer on my private tests. At the price I paid, it passed on all three. At list price it would have failed on two. If you compare models during a promotion, do the math twice.
+The sale flattered me as well. I had predicted that Flash would cost at most one eighth of Large 4 per correct answer on my private tests. At the price I paid, it passed on all three. At list price it would have failed on two. If you compare models during a promotion, do the math twice.
 
 Two details for anyone who wants to check mine. OpenRouter also offers a second, cheaper endpoint for both models, which I didn't use. By my calculation, at its undiscounted price Nano would still cost more per correct answer than DeepSeek 1214 and gpt-oss. And the host matters: the same DeepSeek 1017 tokens cost about 6.5 times more at the first provider I used than at the second. The table uses the cheaper one.
 
-## Where I could be wrong
+## The case against me
 
-Start with the obvious one. You can't check my numbers either. The test files and raw results are in a private repository, and I'm not publishing them with this post. After an opening like mine, that's a fair objection. Treat this as one person's report. The method is at the end, so you can run something similar yourself.
+If I were Mistral, I'd start here. You can't check my numbers either. The test files and raw results are in a private repository, and I'm not publishing them with this post. After several thousand words about locked rooms, I'm aware of how that sounds. Treat this as one person's report. The method is at the end, so you can run something similar yourself.
 
-The rest of the list:
+The rest of the charge sheet:
 
 - **Both Mistral models are previews.** Later versions may behave differently.
 - **The samples are small.** With 12 to 75 items per test, only a large gap would show clearly.
@@ -851,15 +883,25 @@ The rest of the list:
 - **I used default settings.** The index uses maximum reasoning. I also ran everything at temperature 0, while Mistral's model card recommends 1.0. Either choice could move the scores.
 - **Output limits shaped some results.** On the public benchmarks I repeated cut-off answers with a higher limit, a rule I added after the first run and before the repeat. Before that, Flash had 63 and DeepSeek 1017 had 62.
 - **I didn't test what the index may reward most.** Long coding jobs, scientific work in a terminal and large office tasks are missing here. Flash could be ahead there, and I wouldn't have seen it.
+- **For GLM and Qwen, I only tested smaller models.** Mistral's claim is about their latest. I saw no clear difference that I would put down to skill, but I didn't test the largest ones.
 - **"The latest DeepSeek" means the 1214 release on these four tests.** It ran one day after the others, on one host.
 
-## Bring your own 40
+## Grade them yourself
 
-Third place on a careful index is a good reason to put Flash on your shortlist. On my tasks it's a strong open model among several strong open models. That's not a reason to switch.
+None of this is special to Mistral. Swap the logo and much of the page would still work: a private exam, a winning chart, an adverb. We have come to accept launch charts the way we accept the burger in the photo.
 
-So test it on your own work. Take 40 real requests. Write down the correct answer to each one before you run anything. Run every model several times, at the price you'll pay next month and not the one on sale this week. Then do it all again with a second set of tasks, because the first set may only be telling you about itself.
+We could ask for more, and none of it is expensive. When a lab shows you a chart, ask four questions:
 
-A ranking can tell you which model to try first. Only your own work can tell you which one to keep.
+1. **Can anyone outside rerun it?** If the test must stay private, retire a batch of old questions each year and publish those.
+2. **Which exact version of the rival is in it?** Every bar, every chart, with its release.
+3. **How wide is the error?** A lead without a range is a mood.
+4. **What does it cost next month?** List price, printed beside whatever you're paying today.
+
+Then stop waiting for the answers and write your own exam. Take 40 real requests from your own work. Write down the correct answer to each one before you run anything. Run every model several times. Then do it all again with a second set, because the first set may only be telling you about itself. That second set cost me my best headline. It was cheap at the price.
+
+By the way, the announcement says that testing and benchmarking the models is allowed. I'm holding them to that.
+
+The labs have the GPUs, the charts and the chonks. You have the work. Grade them on it.
 
 ## How I measured
 
@@ -876,6 +918,7 @@ A ranking can tell you which model to try first. Only your own work can tell you
 
 1. Artificial Analysis. *Announcing Artificial Analysis Intelligence Index v5.1*, 18 December 2026. Scores, private test sets and weights. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>
 2. Artificial Analysis. *Mistral 5 Flash*, model page. <https://artificialanalysis.ai/models/mistral-5-0-flash>
-3. Mistral AI. *Mistral 5. Nano and Flash*, 17 December 2026. Claims, sizes and list prices. <https://mistral.ai/news/mistral-5>
+3. Mistral AI. *Mistral 5. Nano and Flash*, 17 December 2026. Claims, charts, sizes and list prices. <https://mistral.ai/news/mistral-5>
 4. Mistral AI. *Mistral 5 Flash Preview*, model card. <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview>
 5. OpenRouter. *Mistral 5 Flash* and *Mistral 5 Nano*, prices read on 22 December 2026. <https://openrouter.ai/mistralai/mistral-5-flash> and <https://openrouter.ai/mistralai/mistral-5-nano>
+6. Artificial Analysis. *FrontierPhysics Benchmark*, scores read on 23 December 2026. <https://artificialanalysis.ai/evaluations/frontierphysics>
