@@ -9,6 +9,7 @@ draft = false
 tags = ["llm-evaluation", "open-weights", "mistral", "benchmarks", "tool-calling"]
 
 [extra]
+mirror = ["devto"]
 featured = false
 reading_time = 17
 og_image = "images/mistral5-cover.png"

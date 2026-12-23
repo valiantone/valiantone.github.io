@@ -54,6 +54,12 @@ FIGURE_FILES = {
         "fig3-calls-and-model-swing",
         "fig4-layer-outside-model",
     ],
+    "mistral-5-flash-nano-capability-tests": [
+        "mistral5-fig1-index-weights",
+        "mistral5-fig2-capabilities",
+        "mistral5-fig3-tool-calling",
+        "mistral5-fig4-cost",
+    ],
 }
 FIGURE_BASE = "https://raw.githubusercontent.com/valiantone/valiantone.github.io/main/figure-sources/png"
 FIGURE_BLOCK = re.compile(r'<figure class="fig-inline">.*?</figure>', re.S)
