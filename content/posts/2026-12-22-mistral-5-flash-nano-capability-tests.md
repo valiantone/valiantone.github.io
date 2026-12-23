@@ -1,9 +1,9 @@
 +++
 title = "On Thursday, Mistral had the best open model at physics. On Friday, the exam changed"
-date = 2026-12-22T10:00:00Z
+date = 2026-12-23T10:00:00Z
 slug = "mistral-5-flash-nano-capability-tests"
 description = "Mistral 5 Flash launched with a wall of winning charts. I spent $3.40 finding out how much of it an outsider can check. It ties the latest DeepSeek on my tests, and some of the bigger claims look much less solid."
-draft = true
+draft = false
 
 [taxonomies]
 tags = ["llm-evaluation", "open-weights", "mistral", "benchmarks", "tool-calling"]
