@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" role="img" aria-label="Three parts: streams feed a monitor, the monitor finds the moment in a digital brain, and the relay connects to the brain to show it">
+<title>Three parts: streams feed a monitor, the monitor finds the moment in a digital brain, and the relay connects to the brain to show it</title>
+<defs>
+<radialGradient id="bgA" cx="0.82" cy="0.12" r="0.75"><stop offset="0" stop-color="#2D1F5B" stop-opacity="0.95"/><stop offset="1" stop-color="#0A0B1B" stop-opacity="0"/></radialGradient>
+<radialGradient id="bgB" cx="0.12" cy="0.85" r="0.7"><stop offset="0" stop-color="#1E2259" stop-opacity="0.9"/><stop offset="1" stop-color="#0A0B1B" stop-opacity="0"/></radialGradient>
+<linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00DCF0"/><stop offset="0.35" stop-color="#3486FF"/><stop offset="0.65" stop-color="#9959F5"/><stop offset="1" stop-color="#FF19C8"/></linearGradient>
+<linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D1F5B"/><stop offset="1" stop-color="#221338"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mk-cy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#86E8FF"/></marker>
+<marker id="mk-pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#FF19C8"/></marker>
+<marker id="mk-pp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#FCF6F3"/></marker>
+<marker id="mk-mu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#BABFDE"/></marker>
+<marker id="mk-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#00DCF0"/></marker>
+<marker id="mk-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3486FF"/></marker>
+<marker id="mk-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#9959F5"/></marker>
+<marker id="dot-cy" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#86E8FF"/></marker>
+</defs>
+<rect width="1600" height="760" fill="#0A0B1B"/>
+<rect width="1600" height="760" fill="url(#bgA)"/>
+<rect width="1600" height="760" fill="url(#bgB)"/>
+<circle cx="428.9" cy="509.7" r="0.9" fill="#FCF6F3" opacity="0.53"/>
+<circle cx="1368.6" cy="478.7" r="0.9" fill="#FCF6F3" opacity="0.24"/>
+<circle cx="1332.5" cy="551.3" r="0.7" fill="#BABFDE" opacity="0.26"/>
+<circle cx="1083.6" cy="728.6" r="1.1" fill="#FCF6F3" opacity="0.24"/>
+<circle cx="1252.9" cy="651.8" r="1.1" fill="#BABFDE" opacity="0.57"/>
+<circle cx="1492.0" cy="585.6" r="1.1" fill="#86E8FF" opacity="0.62"/>
+<circle cx="779.6" cy="558.5" r="1.5" fill="#86E8FF" opacity="0.64"/>
+<circle cx="1013.5" cy="488.7" r="1.1" fill="#86E8FF" opacity="0.55"/>
+<circle cx="883.5" cy="553.9" r="0.9" fill="#BABFDE" opacity="0.54"/>
+<circle cx="712.8" cy="153.6" r="0.9" fill="#FCF6F3" opacity="0.46"/>
+<circle cx="420.1" cy="351.6" r="1.1" fill="#BABFDE" opacity="0.64"/>
+<circle cx="918.9" cy="415.0" r="0.9" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="231.9" cy="331.3" r="1.5" fill="#BABFDE" opacity="0.20"/>
+<circle cx="683.4" cy="637.3" r="0.9" fill="#FCF6F3" opacity="0.45"/>
+<circle cx="1105.1" cy="341.6" r="1.1" fill="#FCF6F3" opacity="0.57"/>
+<circle cx="1163.8" cy="205.9" r="1.1" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="1001.0" cy="394.2" r="0.9" fill="#FCF6F3" opacity="0.56"/>
+<circle cx="356.0" cy="462.1" r="0.7" fill="#86E8FF" opacity="0.49"/>
+<circle cx="907.6" cy="157.5" r="0.9" fill="#FCF6F3" opacity="0.59"/>
+<circle cx="885.2" cy="660.4" r="0.9" fill="#FCF6F3" opacity="0.41"/>
+<circle cx="946.5" cy="594.9" r="0.7" fill="#BABFDE" opacity="0.61"/>
+<circle cx="1023.4" cy="398.6" r="0.9" fill="#86E8FF" opacity="0.26"/>
+<circle cx="494.3" cy="218.3" r="0.7" fill="#BABFDE" opacity="0.46"/>
+<circle cx="1341.5" cy="55.0" r="1.1" fill="#86E8FF" opacity="0.28"/>
+<circle cx="892.0" cy="402.9" r="1.5" fill="#FCF6F3" opacity="0.53"/>
+<circle cx="486.7" cy="52.2" r="0.9" fill="#FCF6F3" opacity="0.33"/>
+<circle cx="1083.4" cy="624.4" r="1.1" fill="#BABFDE" opacity="0.49"/>
+<circle cx="577.6" cy="201.0" r="1.1" fill="#BABFDE" opacity="0.30"/>
+<circle cx="570.3" cy="56.7" r="1.5" fill="#BABFDE" opacity="0.24"/>
+<circle cx="1197.5" cy="449.9" r="0.7" fill="#86E8FF" opacity="0.30"/>
+<circle cx="770.3" cy="418.2" r="1.1" fill="#FCF6F3" opacity="0.34"/>
+<circle cx="699.8" cy="125.9" r="0.7" fill="#FCF6F3" opacity="0.38"/>
+<circle cx="270.6" cy="245.6" r="1.5" fill="#86E8FF" opacity="0.22"/>
+<circle cx="227.5" cy="282.7" r="1.5" fill="#BABFDE" opacity="0.22"/>
+<circle cx="854.0" cy="120.5" r="0.7" fill="#86E8FF" opacity="0.28"/>
+<circle cx="1396.3" cy="547.8" r="0.7" fill="#FCF6F3" opacity="0.66"/>
+<circle cx="1079.6" cy="92.8" r="1.1" fill="#FCF6F3" opacity="0.37"/>
+<circle cx="1264.7" cy="179.6" r="0.9" fill="#FCF6F3" opacity="0.46"/>
+<circle cx="1447.5" cy="338.4" r="1.5" fill="#FCF6F3" opacity="0.62"/>
+<circle cx="1412.3" cy="110.8" r="0.9" fill="#86E8FF" opacity="0.47"/>
+<circle cx="491.2" cy="703.3" r="1.1" fill="#86E8FF" opacity="0.24"/>
+<circle cx="110.2" cy="51.3" r="0.7" fill="#FCF6F3" opacity="0.46"/>
+<circle cx="447.8" cy="93.7" r="1.1" fill="#BABFDE" opacity="0.28"/>
+<circle cx="1538.0" cy="502.0" r="1.1" fill="#FCF6F3" opacity="0.25"/>
+<circle cx="505.0" cy="727.3" r="1.5" fill="#BABFDE" opacity="0.33"/>
+<circle cx="1238.6" cy="345.1" r="0.7" fill="#FCF6F3" opacity="0.47"/>
+<circle cx="455.4" cy="188.5" r="0.9" fill="#86E8FF" opacity="0.41"/>
+<circle cx="1559.6" cy="563.3" r="1.5" fill="#BABFDE" opacity="0.33"/>
+<circle cx="740.1" cy="661.4" r="1.5" fill="#FCF6F3" opacity="0.58"/>
+<circle cx="1129.7" cy="612.0" r="0.7" fill="#FCF6F3" opacity="0.44"/>
+<circle cx="801.2" cy="117.7" r="0.7" fill="#FCF6F3" opacity="0.35"/>
+<circle cx="1393.2" cy="377.9" r="0.7" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="1433.1" cy="513.9" r="0.7" fill="#FCF6F3" opacity="0.59"/>
+<circle cx="1079.0" cy="238.7" r="0.9" fill="#FCF6F3" opacity="0.57"/>
+<circle cx="689.1" cy="555.6" r="0.9" fill="#BABFDE" opacity="0.21"/>
+<circle cx="174.7" cy="251.4" r="0.7" fill="#BABFDE" opacity="0.65"/>
+<circle cx="1426.8" cy="487.1" r="0.7" fill="#BABFDE" opacity="0.32"/>
+<circle cx="815.4" cy="38.9" r="1.1" fill="#FCF6F3" opacity="0.67"/>
+<circle cx="1288.2" cy="611.9" r="1.1" fill="#FCF6F3" opacity="0.53"/>
+<circle cx="939.7" cy="210.0" r="0.9" fill="#FCF6F3" opacity="0.56"/>
+<circle cx="948.6" cy="69.5" r="0.9" fill="#FCF6F3" opacity="0.59"/>
+<circle cx="1379.6" cy="296.8" r="1.5" fill="#BABFDE" opacity="0.23"/>
+<circle cx="1353.0" cy="399.1" r="1.1" fill="#86E8FF" opacity="0.39"/>
+<circle cx="221.9" cy="174.0" r="1.1" fill="#BABFDE" opacity="0.49"/>
+<circle cx="1209.2" cy="682.2" r="1.1" fill="#FCF6F3" opacity="0.69"/>
+<circle cx="719.5" cy="317.4" r="0.7" fill="#FCF6F3" opacity="0.33"/>
+<circle cx="35.0" cy="402.7" r="1.1" fill="#FCF6F3" opacity="0.42"/>
+<circle cx="894.7" cy="37.9" r="0.7" fill="#FCF6F3" opacity="0.53"/>
+<circle cx="1502.1" cy="418.2" r="0.9" fill="#86E8FF" opacity="0.28"/>
+<circle cx="54.1" cy="518.8" r="0.7" fill="#FCF6F3" opacity="0.32"/>
+<circle cx="900.8" cy="648.5" r="1.5" fill="#FCF6F3" opacity="0.60"/>
+<circle cx="1343.7" cy="138.5" r="0.7" fill="#86E8FF" opacity="0.51"/>
+<circle cx="829.0" cy="394.7" r="0.9" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="686.8" cy="325.1" r="0.9" fill="#86E8FF" opacity="0.34"/>
+<circle cx="921.6" cy="417.8" r="1.1" fill="#86E8FF" opacity="0.57"/>
+<circle cx="356.1" cy="617.5" r="0.7" fill="#FCF6F3" opacity="0.22"/>
+<circle cx="213.9" cy="556.8" r="0.9" fill="#FCF6F3" opacity="0.51"/>
+<circle cx="184.3" cy="375.1" r="0.7" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="916.3" cy="324.1" r="1.5" fill="#FCF6F3" opacity="0.44"/>
+<circle cx="1325.4" cy="117.4" r="1.5" fill="#FCF6F3" opacity="0.55"/>
+<polygon points="44,18 1582,18 1582,716 1556,742 18,742 18,44" fill="none" stroke="#555C89" stroke-width="1" stroke-linejoin="miter" />
+<text x="60" y="62" font-family="'Space Grotesk', system-ui, sans-serif" font-size="30" font-weight="700" fill="#FCF6F3" text-anchor="start" >Three parts: brain, monitor, relay</text>
+<text x="1540" y="58" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="end" letter-spacing="1" >DETACHABLE SIGNAL RELAYS // PART 1</text>
+<line x1="60" y1="86" x2="1540" y2="86" stroke="#555C89" stroke-width="1"/>
+<line x1="60" y1="86" x2="160" y2="86" stroke="#86E8FF" stroke-width="2"/>
+<text x="60" y="720" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="start" letter-spacing="0.4" >Arrows are our reading of the model  ·  the monitor is a design, not running code</text>
+<rect x="1432.2" y="702" width="107.8" height="26" rx="3" fill="#221338" stroke="#FCF6F3" stroke-width="1.5"/><text x="1486.1000000000001" y="720" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FCF6F3" text-anchor="middle" >OUR READING</text>
+<text x="70" y="150" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" letter-spacing="1.2" >STREAMS AND SUBSTREAMS</text>
+<polygon points="80,190 320,190 320,252 310,262 70,262 70,200" fill="#15163D" stroke="#86E8FF" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="92" y="222" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="600" fill="#FCF6F3" text-anchor="start" >agent output</text>
+<path d="M 92 244 q 14 -14 28 0 t 28 0 t 28 0 t 28 0 t 28 0" fill="none" stroke="#86E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 322 226 C 380 226, 380 300, 440 300" fill="none" stroke="#86E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk-cy)" />
+<polygon points="80,290 320,290 320,352 310,362 70,362 70,300" fill="#15163D" stroke="#9959F5" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="92" y="322" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="600" fill="#FCF6F3" text-anchor="start" >HotMem events</text>
+<path d="M 92 344 q 14 -14 28 0 t 28 0 t 28 0 t 28 0 t 28 0" fill="none" stroke="#9959F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 322 326 C 380 326, 380 300, 440 300" fill="none" stroke="#9959F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk-s3)" />
+<polygon points="80,390 320,390 320,452 310,462 70,462 70,400" fill="#15163D" stroke="#FF19C8" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="92" y="422" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="600" fill="#FCF6F3" text-anchor="start" >partial results</text>
+<path d="M 92 444 q 14 -14 28 0 t 28 0 t 28 0 t 28 0 t 28 0" fill="none" stroke="#FF19C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 322 426 C 380 426, 380 300, 440 300" fill="none" stroke="#FF19C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk-pk)" />
+<polygon points="466,220 750,220 750,364 734,380 450,380 450,236" fill="#15163D" stroke="#86E8FF" stroke-width="2.5" stroke-linejoin="miter" />
+<circle cx="506" cy="276" r="26" fill="none" stroke="url(#ringg)" stroke-width="5" opacity="1.0"/>
+<circle cx="506" cy="276" r="8" fill="#86E8FF"/>
+<text x="556" y="272" font-family="'Space Grotesk', system-ui, sans-serif" font-size="28" font-weight="700" fill="#FCF6F3" text-anchor="start" >Monitor</text>
+<text x="556" y="298" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="start" >separate from the relay</text>
+<text x="474" y="338" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="#FCF6F3" text-anchor="start" >watches the streams</text>
+<text x="474" y="360" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="#FCF6F3" text-anchor="start" >finds discoveries and interruptions</text>
+<polygon points="920,130 1540,130 1540,410 1520,430 900,430 900,150" fill="#221338" stroke="#9959F5" stroke-width="2.5" stroke-linejoin="miter" />
+<text x="928" y="182" font-family="'Space Grotesk', system-ui, sans-serif" font-size="32" font-weight="700" fill="#FCF6F3" text-anchor="start" >Digital brain</text>
+<text x="928" y="210" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="400" fill="#BABFDE" text-anchor="start" >the container: one place for what agents and people keep</text>
+<polygon points="938,250 1112,250 1112,370 1102,380 928,380 928,260" fill="#15163D" stroke="#86E8FF" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="946" y="286" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="600" fill="#FCF6F3" text-anchor="start" >thoughts</text>
+<line x1="946" y1="312" x2="1078" y2="312" stroke="#86E8FF" stroke-width="3" opacity="0.7"/>
+<line x1="946" y1="334" x2="1056" y2="334" stroke="#86E8FF" stroke-width="3" opacity="0.7"/>
+<line x1="946" y1="356" x2="1034" y2="356" stroke="#86E8FF" stroke-width="3" opacity="0.7"/>
+<polygon points="1138,250 1312,250 1312,370 1302,380 1128,380 1128,260" fill="#15163D" stroke="#FF19C8" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="1146" y="286" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="600" fill="#FCF6F3" text-anchor="start" >ideas</text>
+<line x1="1146" y1="312" x2="1278" y2="312" stroke="#FF19C8" stroke-width="3" opacity="0.7"/>
+<line x1="1146" y1="334" x2="1256" y2="334" stroke="#FF19C8" stroke-width="3" opacity="0.7"/>
+<line x1="1146" y1="356" x2="1234" y2="356" stroke="#FF19C8" stroke-width="3" opacity="0.7"/>
+<polygon points="1338,250 1512,250 1512,370 1502,380 1328,380 1328,260" fill="#15163D" stroke="#9959F5" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="1346" y="286" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="600" fill="#FCF6F3" text-anchor="start" >agent memories</text>
+<line x1="1346" y1="312" x2="1478" y2="312" stroke="#9959F5" stroke-width="3" opacity="0.7"/>
+<line x1="1346" y1="334" x2="1456" y2="334" stroke="#9959F5" stroke-width="3" opacity="0.7"/>
+<line x1="1346" y1="356" x2="1434" y2="356" stroke="#9959F5" stroke-width="3" opacity="0.7"/>
+<polygon points="1076,500 1390,500 1390,654 1374,670 1060,670 1060,516" fill="#15163D" stroke="#FF19C8" stroke-width="2.5" stroke-linejoin="miter" />
+<rect x="1082" y="524" width="96" height="96" rx="4" fill="#1E2259" stroke="#BFC6D8" stroke-width="2"/>
+<rect x="1096" y="538" width="24" height="24" rx="2" fill="#FFB300"/><polygon points="1108.0,542.0 1115.0,550.0 1108.0,558.0 1101.0,550.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="1096" y1="580" x2="1160" y2="580" stroke="#FCF6F3" stroke-width="3" opacity="0.8"/>
+<line x1="1096" y1="596" x2="1144" y2="596" stroke="#555C89" stroke-width="3"/>
+<text x="1200" y="562" font-family="'Space Grotesk', system-ui, sans-serif" font-size="30" font-weight="700" fill="#FCF6F3" text-anchor="start" >Relay</text>
+<text x="1200" y="592" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#FCF6F3" text-anchor="start" >the surface that shows</text>
+<text x="1200" y="613" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#FCF6F3" text-anchor="start" >the moment and asks</text>
+<text x="1200" y="634" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#FCF6F3" text-anchor="start" >for attention</text>
+<line x1="752" y1="300" x2="896" y2="300" stroke="#86E8FF" stroke-width="2.5" marker-end="url(#mk-cy)" marker-start="url(#mk-cy)"/>
+<text x="824" y="284" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#86E8FF" text-anchor="middle" >finds the moment</text>
+<path d="M 1225 500 L 1225 438" fill="none" stroke="#FF19C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk-pk)" />
+<text x="1240" y="464" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FF58D6" text-anchor="start" >connects to</text>
+<text x="70" y="560" font-family="'Space Grotesk', system-ui, sans-serif" font-size="26" font-weight="600" fill="#FCF6F3" text-anchor="start" >The brain holds. The monitor watches. The relay shows.</text>
+<text x="70" y="598" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#BABFDE" text-anchor="start" >The relay can move to another screen without moving the brain,</text>
+<text x="70" y="622" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#BABFDE" text-anchor="start" >and the monitor can run with no screen at all.</text>
+</svg>

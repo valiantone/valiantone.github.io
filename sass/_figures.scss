@@ -456,9 +456,16 @@
 .prose .fig-inline .fig-art-wrap {
   overflow-x: auto;
 }
-.prose .fig-inline .fig-art-wrap svg {
+.prose .fig-inline .fig-art-wrap svg,
+.prose .fig-inline .fig-art-wrap img {
   width: 100%;
   min-width: 720px;
+  height: auto;
+  display: block;
+}
+.prose .fig-inline .fig-art-wrap img { max-width: none; margin: 0; }
+.prose .fig-inline video {
+  width: 100%;
   height: auto;
   display: block;
 }
@@ -471,3 +478,39 @@ html[data-theme="dark"] .prose .fig-inline .fig-art-wrap .fig-dark { display: bl
   line-height: 1.5;
   color: rgba(var(--color-text-base), 0.72);
 }
+
+/* Side quests: a story that leaves the main text (solid edge) and comes back later (dashed edge). */
+.prose .quest {
+  --quest: 0, 160, 180;
+  margin: 2rem 0;
+  padding: 1rem 1.25rem 0.9rem;
+  border: 1px solid rgba(var(--quest), 0.45);
+  border-left: 4px solid rgb(var(--quest));
+  border-radius: 0 6px 6px 0;
+  background: rgba(var(--quest), 0.06);
+  scroll-margin-top: 1.5rem;
+}
+.prose .quest-return { border-style: dashed; border-left-style: solid; }
+.prose .quest-2 { --quest: 52, 134, 255; }
+.prose .quest-3 { --quest: 153, 89, 245; }
+.prose .quest-4 { --quest: 232, 20, 180; }
+.prose .quest p { margin: 0 0 0.85rem; }
+.prose .quest .quest-tag {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.35rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+.prose .quest .quest-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.prose .quest .quest-link { margin: 0; font-size: 0.82rem; }
