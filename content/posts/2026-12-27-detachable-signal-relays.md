@@ -14,6 +14,7 @@ reading_time = 10
 og_image = "images/detachable-relays/cover.png"
 og_image_alt = "Detachable Signal Relays, part 1. An illustration of a card leaving a player window and landing on a second screen. The card asks: rerun clean, or roll back?"
 author = "Zubin J"
+mirror = ["substack"]
 +++
 
 ## The screen we were promised
