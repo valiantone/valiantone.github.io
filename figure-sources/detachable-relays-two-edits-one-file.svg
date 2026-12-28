@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Simulated scenario: two scripted agents rewrite the same lines of api/events.ts on separate branches, a branch rule holds one push, a card asks which branch keeps the file, and a scripted decision closes it">
+<title>Simulated scenario: two scripted agents rewrite the same lines of api/events.ts on separate branches, a branch rule holds one push, a card asks which branch keeps the file, and a scripted decision closes it</title>
+<defs>
+<radialGradient id="bgA" cx="0.82" cy="0.12" r="0.75"><stop offset="0" stop-color="#2D1F5B" stop-opacity="0.95"/><stop offset="1" stop-color="#0A0B1B" stop-opacity="0"/></radialGradient>
+<radialGradient id="bgB" cx="0.12" cy="0.85" r="0.7"><stop offset="0" stop-color="#1E2259" stop-opacity="0.9"/><stop offset="1" stop-color="#0A0B1B" stop-opacity="0"/></radialGradient>
+<linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00DCF0"/><stop offset="0.35" stop-color="#3486FF"/><stop offset="0.65" stop-color="#9959F5"/><stop offset="1" stop-color="#FF19C8"/></linearGradient>
+<linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D1F5B"/><stop offset="1" stop-color="#221338"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mk-cy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#86E8FF"/></marker>
+<marker id="mk-pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#FF19C8"/></marker>
+<marker id="mk-pp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#FCF6F3"/></marker>
+<marker id="mk-mu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#BABFDE"/></marker>
+<marker id="mk-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#00DCF0"/></marker>
+<marker id="mk-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3486FF"/></marker>
+<marker id="mk-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#9959F5"/></marker>
+<marker id="dot-cy" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#86E8FF"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#0A0B1B"/>
+<rect width="1600" height="900" fill="url(#bgA)"/>
+<rect width="1600" height="900" fill="url(#bgB)"/>
+<circle cx="743.0" cy="343.6" r="0.9" fill="#FCF6F3" opacity="0.63"/>
+<circle cx="39.9" cy="452.3" r="0.7" fill="#86E8FF" opacity="0.48"/>
+<circle cx="979.6" cy="64.4" r="1.5" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="726.1" cy="639.1" r="0.9" fill="#FCF6F3" opacity="0.32"/>
+<circle cx="200.9" cy="455.3" r="0.7" fill="#BABFDE" opacity="0.59"/>
+<circle cx="1396.4" cy="801.9" r="0.9" fill="#FCF6F3" opacity="0.56"/>
+<circle cx="679.5" cy="103.7" r="1.1" fill="#FCF6F3" opacity="0.40"/>
+<circle cx="556.2" cy="66.3" r="0.7" fill="#BABFDE" opacity="0.23"/>
+<circle cx="613.4" cy="443.0" r="0.7" fill="#FCF6F3" opacity="0.41"/>
+<circle cx="1425.9" cy="124.1" r="0.7" fill="#FCF6F3" opacity="0.58"/>
+<circle cx="334.4" cy="745.8" r="1.1" fill="#FCF6F3" opacity="0.65"/>
+<circle cx="235.1" cy="800.8" r="0.7" fill="#BABFDE" opacity="0.47"/>
+<circle cx="335.2" cy="87.8" r="0.9" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="253.9" cy="819.4" r="0.7" fill="#FCF6F3" opacity="0.33"/>
+<circle cx="1082.2" cy="745.7" r="1.1" fill="#FCF6F3" opacity="0.26"/>
+<circle cx="1116.4" cy="828.8" r="0.9" fill="#FCF6F3" opacity="0.51"/>
+<circle cx="96.3" cy="337.4" r="0.7" fill="#86E8FF" opacity="0.25"/>
+<circle cx="1387.8" cy="337.1" r="0.9" fill="#BABFDE" opacity="0.30"/>
+<circle cx="1488.2" cy="656.4" r="1.5" fill="#86E8FF" opacity="0.20"/>
+<circle cx="202.0" cy="216.2" r="1.1" fill="#86E8FF" opacity="0.61"/>
+<circle cx="503.0" cy="269.3" r="0.7" fill="#FCF6F3" opacity="0.39"/>
+<circle cx="893.1" cy="390.1" r="1.1" fill="#FCF6F3" opacity="0.48"/>
+<circle cx="132.1" cy="574.2" r="0.7" fill="#BABFDE" opacity="0.45"/>
+<circle cx="1502.0" cy="500.8" r="0.9" fill="#86E8FF" opacity="0.29"/>
+<circle cx="1328.6" cy="247.5" r="0.7" fill="#FCF6F3" opacity="0.33"/>
+<circle cx="282.9" cy="131.0" r="0.9" fill="#FCF6F3" opacity="0.22"/>
+<circle cx="723.7" cy="690.7" r="1.1" fill="#FCF6F3" opacity="0.68"/>
+<circle cx="576.0" cy="148.1" r="1.1" fill="#FCF6F3" opacity="0.68"/>
+<circle cx="1181.1" cy="278.6" r="0.7" fill="#FCF6F3" opacity="0.41"/>
+<circle cx="249.5" cy="502.0" r="1.5" fill="#FCF6F3" opacity="0.53"/>
+<circle cx="452.2" cy="531.7" r="1.5" fill="#86E8FF" opacity="0.25"/>
+<circle cx="104.6" cy="474.2" r="0.9" fill="#FCF6F3" opacity="0.28"/>
+<circle cx="1246.1" cy="751.7" r="0.9" fill="#FCF6F3" opacity="0.44"/>
+<circle cx="940.9" cy="488.2" r="0.7" fill="#FCF6F3" opacity="0.47"/>
+<circle cx="943.1" cy="250.4" r="0.7" fill="#FCF6F3" opacity="0.49"/>
+<circle cx="931.3" cy="396.0" r="1.1" fill="#FCF6F3" opacity="0.64"/>
+<circle cx="913.8" cy="832.6" r="0.7" fill="#FCF6F3" opacity="0.56"/>
+<circle cx="188.9" cy="617.6" r="1.5" fill="#FCF6F3" opacity="0.45"/>
+<circle cx="1010.6" cy="74.5" r="0.7" fill="#86E8FF" opacity="0.32"/>
+<circle cx="736.3" cy="341.8" r="1.5" fill="#FCF6F3" opacity="0.22"/>
+<circle cx="949.3" cy="545.2" r="1.5" fill="#BABFDE" opacity="0.49"/>
+<circle cx="154.3" cy="58.7" r="0.9" fill="#FCF6F3" opacity="0.23"/>
+<circle cx="576.4" cy="425.0" r="1.5" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="146.0" cy="101.1" r="1.1" fill="#FCF6F3" opacity="0.43"/>
+<circle cx="721.7" cy="154.8" r="1.5" fill="#BABFDE" opacity="0.62"/>
+<circle cx="193.6" cy="323.0" r="0.9" fill="#BABFDE" opacity="0.59"/>
+<circle cx="325.9" cy="215.8" r="0.7" fill="#FCF6F3" opacity="0.26"/>
+<circle cx="1474.7" cy="850.0" r="1.1" fill="#FCF6F3" opacity="0.57"/>
+<circle cx="750.0" cy="468.5" r="1.1" fill="#FCF6F3" opacity="0.32"/>
+<circle cx="424.8" cy="465.0" r="0.9" fill="#FCF6F3" opacity="0.42"/>
+<circle cx="1483.6" cy="48.7" r="0.7" fill="#BABFDE" opacity="0.23"/>
+<circle cx="416.9" cy="745.4" r="0.9" fill="#FCF6F3" opacity="0.54"/>
+<circle cx="233.6" cy="62.7" r="0.9" fill="#86E8FF" opacity="0.59"/>
+<circle cx="1418.7" cy="811.8" r="1.1" fill="#FCF6F3" opacity="0.21"/>
+<circle cx="706.6" cy="379.9" r="1.1" fill="#BABFDE" opacity="0.48"/>
+<circle cx="1386.5" cy="779.7" r="1.5" fill="#FCF6F3" opacity="0.24"/>
+<circle cx="493.4" cy="422.0" r="1.5" fill="#BABFDE" opacity="0.39"/>
+<circle cx="537.4" cy="79.5" r="0.7" fill="#FCF6F3" opacity="0.36"/>
+<circle cx="71.4" cy="207.3" r="1.1" fill="#FCF6F3" opacity="0.67"/>
+<circle cx="162.3" cy="848.9" r="1.5" fill="#FCF6F3" opacity="0.55"/>
+<circle cx="1217.9" cy="93.7" r="1.5" fill="#BABFDE" opacity="0.31"/>
+<circle cx="1149.9" cy="671.7" r="0.7" fill="#BABFDE" opacity="0.56"/>
+<circle cx="468.4" cy="478.1" r="0.7" fill="#FCF6F3" opacity="0.21"/>
+<circle cx="1448.3" cy="65.3" r="0.9" fill="#86E8FF" opacity="0.28"/>
+<circle cx="177.9" cy="722.2" r="1.5" fill="#BABFDE" opacity="0.39"/>
+<circle cx="933.3" cy="759.4" r="1.1" fill="#86E8FF" opacity="0.67"/>
+<circle cx="341.1" cy="798.6" r="0.9" fill="#FCF6F3" opacity="0.49"/>
+<circle cx="44.6" cy="604.7" r="0.7" fill="#86E8FF" opacity="0.44"/>
+<circle cx="1363.2" cy="598.8" r="0.7" fill="#86E8FF" opacity="0.34"/>
+<circle cx="826.1" cy="432.2" r="0.9" fill="#FCF6F3" opacity="0.37"/>
+<circle cx="1182.1" cy="322.0" r="0.7" fill="#86E8FF" opacity="0.66"/>
+<circle cx="70.4" cy="186.6" r="0.7" fill="#BABFDE" opacity="0.27"/>
+<circle cx="354.6" cy="486.2" r="1.5" fill="#FCF6F3" opacity="0.46"/>
+<circle cx="1322.3" cy="507.6" r="0.7" fill="#FCF6F3" opacity="0.67"/>
+<circle cx="1132.1" cy="446.8" r="0.7" fill="#86E8FF" opacity="0.60"/>
+<circle cx="643.8" cy="419.4" r="0.9" fill="#FCF6F3" opacity="0.66"/>
+<circle cx="1514.8" cy="101.3" r="1.1" fill="#86E8FF" opacity="0.64"/>
+<circle cx="1211.8" cy="844.1" r="0.9" fill="#FCF6F3" opacity="0.67"/>
+<circle cx="861.3" cy="593.1" r="0.9" fill="#FCF6F3" opacity="0.23"/>
+<circle cx="1345.0" cy="518.1" r="0.9" fill="#86E8FF" opacity="0.34"/>
+<polygon points="44,18 1582,18 1582,856 1556,882 18,882 18,44" fill="none" stroke="#555C89" stroke-width="1" stroke-linejoin="miter" />
+<text x="60" y="62" font-family="'Space Grotesk', system-ui, sans-serif" font-size="30" font-weight="700" fill="#FCF6F3" text-anchor="start" >Two edits, one file</text>
+<text x="1540" y="58" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="end" letter-spacing="1" >DETACHABLE SIGNAL RELAYS // PART 1</text>
+<line x1="60" y1="86" x2="1540" y2="86" stroke="#555C89" stroke-width="1"/>
+<line x1="60" y1="86" x2="160" y2="86" stroke="#86E8FF" stroke-width="2"/>
+<text x="60" y="860" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="start" letter-spacing="0.4" >Scripted agents, no live Codex or Claude session  ·  nothing was actually overwritten</text>
+<rect x="1377.6" y="842" width="162.4" height="26" rx="3" fill="#221338" stroke="#FCF6F3" stroke-width="1.5"/><text x="1458.8" y="860" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FCF6F3" text-anchor="middle" >SIMULATED SCENARIO</text>
+<text x="90" y="195" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#BABFDE" text-anchor="start" >release/1.4</text>
+<line x1="200" y1="190" x2="1510" y2="190" stroke="#BABFDE" stroke-width="3"/>
+<text x="90" y="275" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#86E8FF" text-anchor="start" >Codex</text>
+<path d="M 250 190 C 280 190, 280 270, 320 270 L 800 270" fill="none" stroke="#86E8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="258" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="400" fill="#86E8FF" text-anchor="start" >codex/events-route</text>
+<text x="90" y="355" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="700" fill="#FF19C8" text-anchor="start" >Claude</text>
+<path d="M 330 190 C 360 190, 360 350, 400 350 L 800 350" fill="none" stroke="#FF19C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="338" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="400" fill="#FF19C8" text-anchor="start" >claude/route-trace</text>
+<polygon points="814,232 1200,232 1200,374 1186,388 800,388 800,246" fill="#15163D" stroke="#FFB300" stroke-width="2.5" stroke-linejoin="miter" />
+<rect x="820" y="250" width="24" height="24" rx="2" fill="#FFB300"/><polygon points="832.0,254.0 839.0,262.0 832.0,270.0 825.0,262.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="854" y="268" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FFB300" text-anchor="start" letter-spacing="1" >THE FILE</text>
+<text x="820" y="308" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts</text>
+<text x="820" y="336" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="400" fill="#BABFDE" text-anchor="start" >handleEvent(), lines 40–88</text>
+<text x="820" y="366" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="400" fill="#FCF6F3" text-anchor="start" >both rewrite it: a merge would conflict</text>
+<line x1="780" y1="270" x2="800" y2="284" stroke="#86E8FF" stroke-width="2.5" marker-end="url(#mk-cy)"/>
+<line x1="780" y1="350" x2="800" y2="344" stroke="#FF19C8" stroke-width="2.5" marker-end="url(#mk-pk)"/>
+<circle cx="780" cy="270" r="6" fill="#86E8FF"/><circle cx="780" cy="350" r="6" fill="#FF19C8"/>
+<polygon points="1274,232 1510,232 1510,374 1496,388 1260,388 1260,246" fill="#15163D" stroke="#D53232" stroke-width="2.5" stroke-linejoin="miter" />
+<rect x="1278" y="250" width="24" height="24" rx="2" fill="#D53232"/><line x1="1290.0" y1="254.0" x2="1290.0" y2="264.0" stroke="#FCF6F3" stroke-width="3" stroke-linecap="round"/><circle cx="1290.0" cy="269.0" r="1.9" fill="#FCF6F3"/>
+<text x="1312" y="268" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >BRANCH RULE</text>
+<text x="1278" y="308" font-family="'Space Grotesk', system-ui, sans-serif" font-size="17" font-weight="600" fill="#FCF6F3" text-anchor="start" >One writer</text>
+<text x="1278" y="334" font-family="'Space Grotesk', system-ui, sans-serif" font-size="17" font-weight="600" fill="#FCF6F3" text-anchor="start" >per file.</text>
+<text x="1278" y="362.0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#BABFDE" text-anchor="start" >Claude’s push is held</text>
+<line x1="1200" y1="310.0" x2="1260" y2="310.0" stroke="#D53232" stroke-width="2.5" marker-end="url(#mk-pp)"/>
+<text x="90" y="452" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" letter-spacing="1.5" >WHAT THE RELAY SHOWS, IN ORDER</text>
+<polygon points="102,475 310,475 310,713 298,725 90,725 90,487" fill="#15163D" stroke="#555C89" stroke-width="1.3" stroke-linejoin="miter" />
+<text x="106" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >1</text>
+<rect x="106" y="520" width="22" height="22" rx="2" fill="#FFB300"/><polygon points="117.0,523.0 124.0,531.0 117.0,539.0 110.0,531.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="136" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFB300" text-anchor="start" letter-spacing="1" >DISCOVERY</text>
+<text x="106" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Codex ·</text>
+<text x="106" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts</text>
+<text x="106" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >status · Codex</text>
+<text x="106" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<line x1="312" y1="600" x2="328" y2="600" stroke="#555C89" stroke-width="2"/>
+<polygon points="342,475 550,475 550,713 538,725 330,725 330,487" fill="#15163D" stroke="#555C89" stroke-width="1.3" stroke-linejoin="miter" />
+<text x="346" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >2</text>
+<rect x="346" y="520" width="22" height="22" rx="2" fill="#FFB300"/><polygon points="357.0,523.0 364.0,531.0 357.0,539.0 350.0,531.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="376" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFB300" text-anchor="start" letter-spacing="1" >DISCOVERY</text>
+<text x="346" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Claude · tracing</text>
+<text x="346" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >callers</text>
+<text x="346" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >discovery · Claude</text>
+<text x="346" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<line x1="552" y1="600" x2="568" y2="600" stroke="#555C89" stroke-width="2"/>
+<polygon points="582,475 790,475 790,713 778,725 570,725 570,487" fill="#15163D" stroke="#555C89" stroke-width="1.3" stroke-linejoin="miter" />
+<text x="586" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >3</text>
+<rect x="586" y="520" width="22" height="22" rx="2" fill="#FFB300"/><polygon points="597.0,523.0 604.0,531.0 597.0,539.0 590.0,531.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="616" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFB300" text-anchor="start" letter-spacing="1" >DISCOVERY</text>
+<text x="586" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Overlap in</text>
+<text x="586" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts</text>
+<text x="586" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >discovery · Codex</text>
+<text x="586" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<line x1="792" y1="600" x2="808" y2="600" stroke="#555C89" stroke-width="2"/>
+<polygon points="822,475 1030,475 1030,713 1018,725 810,725 810,487" fill="#15163D" stroke="#D53232" stroke-width="2.5" stroke-linejoin="miter" />
+<text x="826" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >4</text>
+<rect x="826" y="520" width="22" height="22" rx="2" fill="#D53232"/><line x1="837.0" y1="523.0" x2="837.0" y2="533.0" stroke="#FCF6F3" stroke-width="3" stroke-linecap="round"/><circle cx="837.0" cy="538.0" r="1.9" fill="#FCF6F3"/>
+<text x="856" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >CRITICAL</text>
+<text x="826" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Write conflict ·</text>
+<text x="826" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts</text>
+<text x="826" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >alert · Claude</text>
+<text x="826" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<line x1="1032" y1="600" x2="1048" y2="600" stroke="#555C89" stroke-width="2"/>
+<polygon points="1062,475 1270,475 1270,713 1258,725 1050,725 1050,487" fill="#15163D" stroke="#86E8FF" stroke-width="2.5" stroke-linejoin="miter" />
+<text x="1066" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >5</text>
+<rect x="1066" y="520" width="22" height="22" rx="2" fill="#FFB300"/><polygon points="1077.0,523.0 1084.0,531.0 1077.0,539.0 1070.0,531.0" fill="none" stroke="#15163D" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1096" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFB300" text-anchor="start" letter-spacing="1" >DISCOVERY</text>
+<text x="1066" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Which branch</text>
+<text x="1066" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >keeps</text>
+<text x="1066" y="635" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts?</text>
+<text x="1066" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >question · Claude</text>
+<text x="1066" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<line x1="1272" y1="600" x2="1288" y2="600" stroke="#555C89" stroke-width="2"/>
+<polygon points="1302,475 1510,475 1510,713 1498,725 1290,725 1290,487" fill="#15163D" stroke="#69BE6B" stroke-width="1.3" stroke-linejoin="miter" />
+<text x="1306" y="505" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#BABFDE" text-anchor="start" >6</text>
+<rect x="1306" y="520" width="22" height="22" rx="2" fill="#69BE6B"/><polyline points="1311.0,531.0 1315.0,536.0 1324.0,526.0" fill="none" stroke="#15163D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1336" y="537" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#69BE6B" text-anchor="start" letter-spacing="1" >POSITIVE</text>
+<text x="1306" y="585" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >Codex keeps</text>
+<text x="1306" y="610" font-family="'Space Grotesk', system-ui, sans-serif" font-size="19" font-weight="700" fill="#FCF6F3" text-anchor="start" >api/events.ts</text>
+<text x="1306" y="692" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="400" fill="#BABFDE" text-anchor="start" >decision · scripted</text>
+<text x="1306" y="712" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FCF6F3" text-anchor="start" letter-spacing="1" >SIMULATED</text>
+<text x="90" y="770" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="400" fill="#FCF6F3" text-anchor="start" >Card 4 is the branch rule at work. Card 5 asks a person. Card 6 is a scripted decision: no answer was read from the screen.</text>
+</svg>

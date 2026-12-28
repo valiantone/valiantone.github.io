@@ -1,0 +1,30 @@
+/* Screenshots, drawings and video that are exactly as wide as the text. */
+.prose .plate { margin: 2rem 0; padding: 0; }
+.prose .plate img,
+.prose .plate video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.prose .plate figcaption {
+  margin-top: 0.7rem;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+/* Side stories: a square picture beside the text, or above it on a phone. */
+.article-body .side-story { display: grid; grid-template-columns: 236px 1fr; gap: 24px; align-items: center; margin: 36px 0; padding: 20px; background-color: var(--card); border: 1px solid var(--border); border-radius: 10px; scroll-margin-top: 24px; }
+.article-body .side-story img { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: 0; border: 0; border-radius: 6px; }
+.article-body .side-story p { margin: 0; }
+.article-body .side-story .side-story-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 1.5; }
+.article-body .side-story .side-story-label b { color: var(--text); font-weight: 600; }
+.article-body .side-story .side-story-label span { color: var(--text); }
+.article-body .side-story h3 { margin: 6px 0 10px; font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 600; color: var(--text); }
+.article-body .side-story .side-story-text { font-size: 13.5px; line-height: 1.7; }
+.article-body .side-story .side-story-link { margin-top: 12px; font-size: 13px; }
+@media (max-width: 640px) { .article-body .side-story { grid-template-columns: 1fr; gap: 18px; padding: 14px; } }
+.article-body .side-story .side-story-link a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
