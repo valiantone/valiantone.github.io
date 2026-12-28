@@ -22,8 +22,15 @@ In films, the interface for an AI is never the point. It is just there, and it l
 
 The real ones feel different. They feel handmade, and not in a good way. They feel unfinished, and the gap between what we imagined and what we have causes a quiet frustration.
 
-> **Side story: the screen that looks finished (part 1 of 2).**
-> The films did not just predict gadgets. They predicted how it would feel to use them, complete and calm. Most of what we use for AI today distributes content and pushes a company's product to the centre. That is our view, and we have not tried to prove it. This post is one handmade attempt to build the other thing. We will come back to whether it feels finished at the end.
+<aside class="side-story" id="finished-screen-1" aria-labelledby="finished-screen-1-title">
+<img src="/images/detachable-relays/finished-screen-1.webp" width="800" height="800" loading="lazy" alt="A screen that is only half built. The left side is finished. The right side is a dashed outline, and its tiles float away.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 1 of 2</span></p>
+<h3 id="finished-screen-1-title">The screen that looks finished</h3>
+<p class="side-story-text">The films did not just predict gadgets. They predicted how it would feel to use them, complete and calm. Most of what we use for AI today distributes content and pushes a company's product to the centre. That is our view, and we have not tried to prove it. This post is one handmade attempt to build the other thing. We will come back to whether it feels finished at the end.</p>
+<p class="side-story-link"><a href="#finished-screen-2">Jump to part 2</a></p>
+</div>
+</aside>
 
 So here is the thing we built.
 
@@ -45,8 +52,15 @@ A personal computer used to hold one person's work. Now it holds that person, a 
 
 When many writers share a folder, things go wrong quietly. One agent switches the branch under another. Two edit the same file. A result is written before its check has finished. The damage often shows up later, far from its cause.
 
-> **Side story: the workspace as a digital brain (part 1 of 2).**
-> Think of the workspace as one thing, not a pile of folders. Call it a digital brain: a container that holds your thoughts, your ideas, and the memories your agents surface, in one place. Whatever watches the work and whatever shows it can both point at that one container. We will use that idea again when the screen comes off the desk.
+<aside class="side-story" id="digital-brain-1" aria-labelledby="digital-brain-1-title">
+<img src="/images/detachable-relays/digital-brain-1.webp" width="800" height="800" loading="lazy" alt="Four loose pieces in different shapes and colours float above a box. The box has an empty slot for each one.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 1 of 2</span></p>
+<h3 id="digital-brain-1-title">The workspace as a digital brain</h3>
+<p class="side-story-text">Think of the workspace as one thing, not a pile of folders. Call it a digital brain: a container that holds your thoughts, your ideas, and the memories your agents surface, in one place. Whatever watches the work and whatever shows it can both point at that one container. We will use that idea again when the screen comes off the desk.</p>
+<p class="side-story-link"><a href="#digital-brain-2">Jump to part 2</a></p>
+</div>
+</aside>
 
 <figure class="plate">
 <a href="/images/detachable-relays/one-folder-many-writers.webp"><img src="/images/detachable-relays/one-folder-many-writers.webp" width="1600" height="720" loading="lazy" alt="Diagram of one shared folder with several writers: a person, task agents and an orchestrator."></a>
@@ -64,8 +78,15 @@ So the log is not what matters. A discovery is. By a discovery we mean the curat
 <figcaption>The same event two ways: the plain card, and the raw line under it. Simulated.</figcaption>
 </figure>
 
-> **Side story: the early sign (part 1 of 2).**
-> Some discoveries are hidden until something looks for them. Here is how it could work. A monitor reads the event memories that agents leave behind, and it notices the early signs of a race condition before the blocker arrives. It writes a short narrative of how the race built up and the steps that led to it. If the fix is easy, like a merge conflict, it applies the fix and leaves the evidence behind as a memory trace. If the fix needs a person, it hands over. We come back to what happens then in the next section.
+<aside class="side-story" id="early-sign-1" aria-labelledby="early-sign-1-title">
+<img src="/images/detachable-relays/early-sign-1.webp" width="800" height="800" loading="lazy" alt="Five calm streams run side by side. One of them has a small ripple in it.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 1 of 2</span></p>
+<h3 id="early-sign-1-title">The early sign</h3>
+<p class="side-story-text">Some discoveries are hidden until something looks for them. Here is how it could work. A monitor reads the event memories that agents leave behind, and it notices the early signs of a race condition before the blocker arrives. It writes a short narrative of how the race built up and the steps that led to it. If the fix is easy, like a merge conflict, it applies the fix and leaves the evidence behind as a memory trace. If the fix needs a person, it hands over. We come back to what happens then in the next section.</p>
+<p class="side-story-link"><a href="#early-sign-2">Jump to part 2</a></p>
+</div>
+</aside>
 
 ## When it needs a person
 
@@ -78,13 +99,27 @@ That is an interruption, and it is the moment worth a person's attention. Everyt
 <figcaption>The branch rule: two writers, one file. Simulated.</figcaption>
 </figure>
 
-> **Side story: the early sign (part 2 of 2): the smoke test.**
-> Here is an illustration, not a recorded event. A coding agent starts a smoke test, then keeps making code changes in parallel. The smoke test comes back with a GitHub or AWS token that needs refreshing. That is a landmine. If the person sees it in time, they can refresh the token in the background, and queue another smoke test just before the real run would have gone through. That is the opportunity. The turn is rescued without a blocker. The only difference was seeing the signal before the turn ended.
+<aside class="side-story" id="early-sign-2" aria-labelledby="early-sign-2-title">
+<img src="/images/detachable-relays/early-sign-2.webp" width="800" height="800" loading="lazy" alt="A ripple is held inside a bright ring, just before it reaches a red mine. A second path goes safely around the mine.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 2 of 2</span></p>
+<h3 id="early-sign-2-title">The early sign: the smoke test</h3>
+<p class="side-story-text">Here is an illustration, not a recorded event. A coding agent starts a smoke test, then keeps making code changes in parallel. The smoke test comes back with a GitHub or AWS token that needs refreshing. That is a landmine. If the person sees it in time, they can refresh the token in the background, and queue another smoke test just before the real run would have gone through. That is the opportunity. The turn is rescued without a blocker. The only difference was seeing the signal before the turn ended.</p>
+<p class="side-story-link"><a href="#early-sign-1">Back to part 1</a></p>
+</div>
+</aside>
 
 Who does the seeing? Not the agents, because they are busy. Something has to watch.
 
-> **Side story: the monitor first (part 1 of 2).**
-> A monitor is a process that watches the streams of partial results, and the smaller streams inside them, and turns them into insight. It is useful before any screen exists. It is the thing that notices an agent has stopped and needs a person. Remember it: it will have the last word in this post.
+<aside class="side-story" id="monitor-first-1" aria-labelledby="monitor-first-1-title">
+<img src="/images/detachable-relays/monitor-first-1.webp" width="800" height="800" loading="lazy" alt="A small light hangs above many streams and shines down on them. One stream has stopped inside the light.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 1 of 2</span></p>
+<h3 id="monitor-first-1-title">The monitor first</h3>
+<p class="side-story-text">A monitor is a process that watches the streams of partial results, and the smaller streams inside them, and turns them into insight. It is useful before any screen exists. It is the thing that notices an agent has stopped and needs a person. Remember it: it will have the last word in this post.</p>
+<p class="side-story-link"><a href="#monitor-first-2">Jump to part 2</a></p>
+</div>
+</aside>
 
 ## The relay is detachable
 
@@ -97,8 +132,15 @@ So the player pops out of the browser. By default it listens on no port. A detac
 <figcaption>The Detach control and the pop-out player. Captured in a desktop browser, with the simulated stream.</figcaption>
 </figure>
 
-> **Side story: the workspace as a digital brain (part 2 of 2).**
-> This is where the container from earlier pays off. The relay is a window onto the digital brain. The monitor watches the streams and finds the moments. The relay shows them. Three parts, kept separate: the brain holds, the monitor watches, the relay shows.
+<aside class="side-story" id="digital-brain-2" aria-labelledby="digital-brain-2-title">
+<img src="/images/detachable-relays/digital-brain-2.webp" width="800" height="800" loading="lazy" alt="The same box with all four pieces in their slots. Light rises from the box.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 2 of 2</span></p>
+<h3 id="digital-brain-2-title">The workspace as a digital brain</h3>
+<p class="side-story-text">This is where the container from earlier pays off. The relay is a window onto the digital brain. The monitor watches the streams and finds the moments. The relay shows them. Three parts, kept separate: the brain holds, the monitor watches, the relay shows.</p>
+<p class="side-story-link"><a href="#digital-brain-1">Back to part 1</a></p>
+</div>
+</aside>
 
 <figure class="plate">
 <a href="/images/detachable-relays/three-parts.webp"><img src="/images/detachable-relays/three-parts.webp" width="1600" height="760" loading="lazy" alt="Diagram of the three parts: the digital brain holds, the monitor watches, the relay shows."></a>
@@ -117,11 +159,25 @@ Floating, forgotten hardware can become a dedicated place for low-running tasks.
 
 The outcome is simple. The relay shows what the agents found and what they need, on a glanceable screen, while you stay passive.
 
-> **Side story: the monitor first (part 2 of 2).**
-> Back to the monitor. Its last job is the one you see. When it catches a blocker, it explains it on the card in plain words: what led up to it, what it did about it, and what is left for you. The card is the monitor's narrative, shown where you can read it in a second.
+<aside class="side-story" id="monitor-first-2" aria-labelledby="monitor-first-2-title">
+<img src="/images/detachable-relays/monitor-first-2.webp" width="800" height="800" loading="lazy" alt="The same light now shines on one clear card. The card has three lines: what happened, what was done, and what is left.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 2 of 2</span></p>
+<h3 id="monitor-first-2-title">The monitor first</h3>
+<p class="side-story-text">Back to the monitor. Its last job is the one you see. When it catches a blocker, it explains it on the card in plain words: what led up to it, what it did about it, and what is left for you. The card is the monitor's narrative, shown where you can read it in a second.</p>
+<p class="side-story-link"><a href="#monitor-first-1">Back to part 1</a></p>
+</div>
+</aside>
 
-> **Side story: the screen that looks finished (part 2 of 2).**
-> At the start we said the real interfaces feel unfinished. A glance at this one should feel complete: one card, one question, nothing to decode. If it does, the gap has closed a little. And once connected hardware can post bulletins, the uses are open, and we will return to that at the end of the series.
+<aside class="side-story" id="finished-screen-2" aria-labelledby="finished-screen-2-title">
+<img src="/images/detachable-relays/finished-screen-2.webp" width="800" height="800" loading="lazy" alt="The same screen, now complete. It shows one card with one question mark and two answers.">
+<div>
+<p class="side-story-label"><b>Side story</b><span>Part 2 of 2</span></p>
+<h3 id="finished-screen-2-title">The screen that looks finished</h3>
+<p class="side-story-text">At the start we said the real interfaces feel unfinished. A glance at this one should feel complete: one card, one question, nothing to decode. If it does, the gap has closed a little. And once connected hardware can post bulletins, the uses are open, and we will return to that at the end of the series.</p>
+<p class="side-story-link"><a href="#finished-screen-1">Back to part 1</a></p>
+</div>
+</aside>
 
 <figure class="plate">
 <a href="/images/detachable-relays/the-last-question.webp"><img src="/images/detachable-relays/the-last-question.webp" width="1800" height="1148" loading="lazy" alt="The demo's last card: Rerun clean, or roll back? Two answers can be picked, with the note: Pick the answer you would give. Nothing is sent."></a>
