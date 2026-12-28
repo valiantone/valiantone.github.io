@@ -10,7 +10,7 @@ tags = ["ai-agents", "interfaces", "developer-tools", "old-hardware", "git"]
 
 [extra]
 featured = false
-reading_time = 6
+reading_time = 10
 og_image = "images/detachable-relays/cover.png"
 og_image_alt = "Detachable Signal Relays, part 1. An illustration of a card leaving a player window and landing on a second screen. The card asks: rerun clean, or roll back?"
 author = "Zubin J"
@@ -44,6 +44,18 @@ An old tablet sits on a desk. It wakes. The header reads CODEX + CLAUDE. Cards s
 <figcaption>The demo clip, 55 seconds. Simulated stream, scripted agents.</figcaption>
 </figure>
 
+Here is what you just watched, a little slower.
+
+It is late. Codex is checking the whole project, which means running 412 tests. A test is a small program that asks one question: does this still work? One of them fails. That happens. Codex runs it again, and this time it passes.
+
+Good news, then. Except that Codex runs it a third time, and it fails.
+
+Nobody has touched the code. That is the strange part. The whole point of a test is that the same code gets the same answer, and this one has given two answers in three runs. If you have ever had a bike that rattles all week and goes silent the moment you reach the repair shop, you know the feeling. The fault is real. It just will not hold still while you look at it.
+
+The screen turns red. Codex stops. Claude, working on the same project, stops too. Then the last card comes up, and nobody moves, because the question on it is not for either of them. It is for you.
+
+Keep that test in mind. We will come back to why it could not make up its mind.
+
 Everything in that demo is a simulated stream with scripted agents. No live Codex or Claude session feeds it. The clip says "simulated" from its first frame to its last. It was recorded in a desktop browser, not on the tablet. The rest of this post is about why it exists, and why an old tablet is enough.
 
 ## One folder, many writers
@@ -51,6 +63,14 @@ Everything in that demo is a simulated stream with scripted agents. No live Code
 A personal computer used to hold one person's work. Now it holds that person, a few task agents, and long-running orchestrators, all writing into the same local folders at once. Nobody planned the local machine to be a scratch pad for work in progress. It became one anyway.
 
 When many writers share a folder, things go wrong quietly. One agent switches the branch under another. Two edit the same file. A result is written before its check has finished. The damage often shows up later, far from its cause.
+
+It has already happened to us. On Sunday 13 December, at 11:52 in the morning, the draft of one article was saved into the branch of another. A branch is a separate line of work, kept apart so that one job cannot disturb the next. There were three files, 279 lines in all, and nothing was wrong with any of them. They were just in the wrong room.
+
+Git, the tool that keeps the record, did not complain. It had no reason to. It was asked to save three files, and it saved three files. It noted the time to the second. It did not note that anything was odd.
+
+We moved the draft to a branch of its own that same afternoon, and nothing was lost. But when we went back to see how it had happened, the record could only take us so far. It carries two names, a person's and an agent's. It does not say which of them had the wrong branch open.
+
+That was one draft, on one quiet Sunday, with somebody there to notice. Now fill the folder with writers and leave it running all night.
 
 <aside class="side-story" id="digital-brain-1" aria-labelledby="digital-brain-1-title">
 <img src="/images/detachable-relays/digital-brain-1.webp" width="800" height="800" loading="lazy" alt="Four loose pieces in different shapes and colours float above a box. The box has an empty slot for each one.">
@@ -77,6 +97,14 @@ So the log is not what matters. A discovery is. By a discovery we mean the curat
 <a href="/images/detachable-relays/same-event-two-ways.webp"><img src="/images/detachable-relays/same-event-two-ways.webp" width="1780" height="598" loading="lazy" alt="One card from the simulated demo. The plain version reads: Fail, pass, fail. No code changed between the runs. The files they read did. Below it is the raw line the agent reported: events.batch.spec: fail, pass, fail."></a>
 <figcaption>The same event two ways: the plain card, and the raw line under it. Simulated.</figcaption>
 </figure>
+
+This is the test from the beginning, the one that could not make up its mind. The raw line says *fail, pass, fail*. Every word of it is true, and it sends you to the wrong place. A failing test makes you search the code for a mistake, and there is no mistake in the code.
+
+The other half of the answer was in the other agent's log. While Codex was running the tests, Claude was renaming the files those tests read. In Claude's log, that looks like an ordinary evening of tidying up.
+
+Picture two friends sharing one notebook. One is reading it aloud to check it. The other is still changing the names on the page. Twice, the reader reaches the page in the middle of a change and stumbles. Once, by pure luck, the page happens to be complete. Programmers call this a race condition: the result depends on who gets there first.
+
+Neither agent made a mistake. Codex knew that the test kept failing. Claude knew that the files were changing. Each of them held half of the answer, and neither knew that there was another half. Put the two side by side and the mystery is over in a sentence. That sentence is the card.
 
 <aside class="side-story" id="early-sign-1" aria-labelledby="early-sign-1-title">
 <img src="/images/detachable-relays/early-sign-1.webp" width="800" height="800" loading="lazy" alt="Five calm streams run side by side. One of them has a small ripple in it.">
@@ -151,9 +179,19 @@ So the player pops out of the browser. By default it listens on no port. A detac
 
 The relay needs very little. It shows cards and calls for attention. That is why an old tablet is enough.
 
+You may well have one. It is in a drawer, under a charger that no longer fits anything. It was somebody's favourite thing once. Then it got slow, a newer one arrived, and nobody had the heart to throw it away.
+
+The idea of putting one back to work is not ours alone. In October, Tarek Sadi showed [an old Kindle Fire from the junk box, turned into a command centre for agents](https://www.linkedin.com/posts/saditarek_had-a-super-old-kindle-fire-in-my-junk-box-ugcPost-7518312780265979905-KfEn/). That post is what set us off.
+
+What we like about a forgotten tablet is that nothing else is competing for it. No email arrives on it. Nobody is halfway through a film. It can sit on the desk, stay quiet all day, and earn its place in the one minute when it lights up.
+
 Our first target is a Fire HDX. In our first try, the receiver ran on it, slightly laggy. We have not measured speed, battery, or reliability yet, so this post makes no claim about them.
 
 Floating, forgotten hardware can become a dedicated place for low-running tasks.
+
+Before we finish, here is what is real today. The player works in a desktop browser, and so does the control that detaches it. An early version of the relay has run on one old tablet. The night you watched is a script. The monitor, the part that would notice all of this for real, is still a design. Nothing we run today can catch two real agents in a race.
+
+So what we have is a screen with a story playing on it. It shows what the screen should say. The next job is to build the thing that says it.
 
 ## What the screen is for
 
@@ -169,6 +207,8 @@ The outcome is simple. The relay shows what the agents found and what they need,
 </div>
 </aside>
 
+On our night, what is left for you fits into one question: rerun clean, or roll back? To rerun clean is to give the tests their own set of files, which nobody else is changing. To roll back is to undo the renaming first. Either one ends the race. Which is better depends on what you need tonight, and no log can tell you that.
+
 <aside class="side-story" id="finished-screen-2" aria-labelledby="finished-screen-2-title">
 <img src="/images/detachable-relays/finished-screen-2.webp" width="800" height="800" loading="lazy" alt="The same screen, now complete. It shows one card with one question mark and two answers.">
 <div>
@@ -183,6 +223,14 @@ The outcome is simple. The relay shows what the agents found and what they need,
 <a href="/images/detachable-relays/the-last-question.webp"><img src="/images/detachable-relays/the-last-question.webp" width="1800" height="1148" loading="lazy" alt="The demo's last card: Rerun clean, or roll back? Two answers can be picked, with the note: Pick the answer you would give. Nothing is sent."></a>
 <figcaption>The final card. Simulated.</figcaption>
 </figure>
+
+This is the first post in a series, and each of the others picks up something this one leaves open.
+
+The screen needs something to do the watching. How small can that be and still be trusted? That one comes next. After it come the agents and daemons, the programs that work quietly in the background, and what they should be allowed to decide while you are not looking.
+
+Then there is everything the agents remember. When the work is done and they are sitting there with nothing to do, is there anything in those memories worth waking you for? We are calling that post *Do agents dream of electric sheep?*, with apologies to Philip K. Dick.
+
+And at the end we come back here, to this player and this tablet, to see what they have become.
 
 The tablet goes back on the desk. The question for the comments: what would your old hardware watch for?
 
