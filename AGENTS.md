@@ -22,6 +22,17 @@ Then act on the answer:
 - **dev.to:** call `set_mirrors` with `devto` on the post's card, and add `[extra] mirror = ["devto"]` to the post's front matter. Commit and push as a separate PR, as this repo's rules require. PostPilot makes the dev.to draft. Publishing live on dev.to is the owner's step, by hand.
 - **Substack or HackerNoon:** call `set_mirrors` with the platform. PostPilot writes the copy for hand import. Open the copy with `open`, so the user can select all, copy and paste it into the platform. Then call `record_mirror` with `awaiting hand import`. Do not publish to either platform without a yes from the user for that specific post and platform. If the user asks you to use the browser, confirm first.
 
+## Who pushes: the bifunctional-foxy bot
+
+Every write to this repository on GitHub is made by the `bifunctional-foxy` GitHub App bot, not by the owner's personal account: pushing branches, opening and updating pull requests, issues, labels and comments.
+
+- Run each such command through the local helper `as-foxy`, installed at `~/.local/bin/as-foxy` on the owner's Mac. Examples: `as-foxy git push origin my-branch`, `as-foxy gh pr create`.
+- The helper gets a one-hour token for this repository only. Never print the token, and never write it or the app's key to a file, a commit or chat.
+- Use any permission the app holds that the task needs. The app's permissions do not replace the owner's approval: the hard rules below still apply.
+- If `as-foxy` is missing or fails, stop and tell the owner. Do not fall back to `gh`, SSH or a saved login.
+- Commits keep the owner's git identity as author, with any co-author line the tool adds.
+- Merging is the owner's step.
+
 ## Hard rules
 
 - Never print, store, or commit a key, token, cookie or password. The dev.to key lives in the owner's macOS Keychain, set from NordPass, and nowhere in this repo.
