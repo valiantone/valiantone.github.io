@@ -31,7 +31,7 @@ Every write to this repository on GitHub is made by the `bifunctional-foxy` GitH
 - Use any permission the app holds that the task needs. The app's permissions do not replace the owner's approval: the hard rules below still apply.
 - If `as-foxy` is missing or fails, stop and tell the owner. Do not fall back to `gh`, SSH or a saved login.
 - Commits keep the owner's git identity as author, with any co-author line the tool adds.
-- Merging is the owner's step.
+- Merging: the owner merges, or authorizes the agent to. With the owner's yes for that pull request, the agent may merge it, as the bot. Without that yes, it does not merge.
 
 ## Hard rules
 
